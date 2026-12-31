@@ -1,0 +1,77 @@
+---
+/* El único botón relleno de la página: rojo sólido significa «escribirme». */
+interface Props {
+  href: string;
+  label: string;
+  id?: string;
+}
+
+const { href, label, id } = Astro.props;
+---
+
+<a class="wa" id={id} href={href} target="_blank" rel="noopener noreferrer">
+  <svg
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"></path>
+    <path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.6-1.9-2-.9-.9.9a5 5 0 0 1-2.2-2.2l.9-.9-.9-2z"></path>
+  </svg>
+  {label}
+</a>
+
+<style>
+  .wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 8px 24px;
+    border-radius: var(--sv-radius);
+    background: var(--sv-red);
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    transition:
+      transform var(--sv-press),
+      background-color var(--sv-color);
+  }
+  svg {
+    flex: none;
+  }
+  .wa:focus-visible {
+    border-radius: var(--sv-radius);
+  }
+  .wa:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .wa:hover {
+      background: var(--sv-red-hover);
+    }
+  }
+  @media (max-width: 600px) {
+    .wa {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      padding-inline: 16px;
+      font-size: 1.0625rem; /* una sola línea a 320 px */
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wa:active {
+      transform: none;
+    }
+  }
+</style>

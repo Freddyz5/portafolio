@@ -1,6 +1,6 @@
 # DESIGN_SYSTEM · HLCS (Hardcode Labs Computer Systems)
 
-> **Fuente de verdad** de la identidad visual del portafolio de Freddy Tacuri.
+> **Fuente de verdad** de la identidad visual del portafolio de Freddy Tacuri. Las secciones 00–09 son del portafolio; Services tiene la suya en la 10.
 > Cualquier página o componente nuevo se construye siguiendo estas reglas.
 > Estética: terminal de película de los 80 (referencia: Alien), CRT de fósforo.
 >
@@ -273,7 +273,46 @@ bay.addEventListener('animationend', () => bay.classList.remove('denied'));
 
 ---
 
-## 10 · Tokens — copiar/pegar
+## 10 · Dos identidades, una familia
+
+El portafolio (HLCS) habla con reclutadores y equipos técnicos. **Services** (`/services`) habla con dueños de negocios, muchos desde el celular tras escanear un QR. Es **la misma pantalla, de día**: los mismos tonos con el papel cambiado. Lo que allá es fondo aquí es tinta, y lo que allá es texto claro aquí es fondo.
+
+| Se hereda | Se suaviza | Se queda en el portafolio |
+|---|---|---|
+| El rombo ◈, firma común | El rojo: de luz a tinta (`#BF0600`) | Glow, CRT, cursor y nave |
+| Los tonos cálidos | Orbitron: solo el nombre, los proyectos y la puerta | Terminal y textos en clave |
+| El cian, para el resultado de cada caso | El cian: de neón a fondo pálido | IBM Plex Mono, VT323, ámbar y glitch |
+
+**Regla de Services: rojo sólido = escribirme.** Solo el botón de WhatsApp lo lleva. Ni títulos, ni fondos, ni adornos.
+
+### Tokens `--sv-*` (en `src/modules/services/layout/ServicesLayout.astro`)
+| Token | Hex | Sale de | Uso |
+|---|---|---|---|
+| `--sv-paper` | `#FFFBFA` | — | Fondo general |
+| `--sv-blush` | `#FFE3DE` | `--red-core` | Portada, contacto, un servicio destacado |
+| `--sv-mist` | `#E4FBFB` | `--cyan-core` | Resultados, un servicio destacado |
+| `--sv-ink` | `#1F1616` | `--bg-raised` | Texto |
+| `--sv-ink-2` | `#5E4A48` | — | Texto secundario |
+| `--sv-teal` | `#1F4345` | `--cyan-muted` | Texto sobre `--sv-mist` |
+| `--sv-red` / `--sv-red-hover` | `#BF0600` / `#9E0500` | `--red-accent` | El botón |
+| `--sv-mark` | `#FF2D0F` | `--red-glow` | Solo el rombo, nunca texto |
+| `--sv-line` / `--sv-edge` | `#EBD2CD` / `#97706B` | — | Línea decorativa / límite que hay que ver (3:1) |
+| `--sv-night` | `#151111` | `--bg-base` | La puerta al portafolio |
+
+### Letra y medidas
+- **Rubik** para todo lo que se lee. Título 36–60 px / 600, secciones 28–40, texto 17/27, mínimo 16.
+- Márgenes de 20 y 32 px, secciones de 72 y 112 px, ancho máximo de 1140 px.
+- Radio 14 (botones e imágenes) y 20 (bloques). Una sola sombra, bajo la captura de la portada.
+- Botón de 56 px. La acción secundaria es un enlace subrayado, no otro botón.
+- Movimiento: al pulsar, escala 0,97 en 160 ms; color en 150 ms; barra de WhatsApp en móvil. Nada se anima al bajar.
+- Solo modo claro: el oscuro es el portafolio.
+
+### Cómo se pasa de una a otra
+Services termina en una franja oscura con el rombo; al pulsarla, el rombo viaja hasta el de la pantalla de arranque (o el del menú, si el arranque ya se vio). De vuelta, el pie del portafolio enlaza a Services.
+
+---
+
+## 11 · Tokens — copiar/pegar
 
 ```css
 :root{

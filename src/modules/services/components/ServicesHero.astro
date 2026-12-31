@@ -1,104 +1,151 @@
 ---
-/* Primera pantalla: quién soy, qué resuelvo y las dos salidas posibles. */
+/*
+  El mostrador: una franja de color cruza la portada, la persona está detrás y
+  su trabajo real se apoya en el borde. El título y el botón van primero para
+  que en un teléfono se vean sin bajar.
+*/
+import WhatsappButton from './WhatsappButton.astro';
+import { imageSrcset, imageUrl } from 'src/shared/utils/imageUrl';
+
 interface Props {
-  eyebrow: string;
-  titleLead: string;
-  titleAccent: string;
+  title: string;
   intro: string;
   note: string;
   ctaPrimary: string;
   ctaSecondary: string;
   waHref: string;
+  photoAlt: string;
+  screenshot: string;
+  screenshotAlt: string;
 }
 
-const { eyebrow, titleLead, titleAccent, intro, note, ctaPrimary, ctaSecondary, waHref } =
-  Astro.props;
+const {
+  title, intro, note, ctaPrimary, ctaSecondary, waHref, photoAlt, screenshot, screenshotAlt,
+} = Astro.props;
 ---
 
-<section class="cl-hero">
-  <p class="cl-hero__eyebrow">
-    <span class="cl-hero__rule" aria-hidden="true"></span>
-    {eyebrow}
-  </p>
+<section class="hero">
+  <div class="sv-wrap grid">
+    <div class="text">
+      <h1>{title}</h1>
+      <p class="lead">{intro}</p>
+      <div class="actions">
+        <WhatsappButton id="hero-whatsapp" href={waHref} label={ctaPrimary} />
+        <a class="sv-link secondary" href="#services">{ctaSecondary}</a>
+      </div>
+      <p class="note">{note}</p>
+    </div>
 
-  <h1 class="cl-hero__title">
-    {titleLead}<br />
-    <span class="cl-hero__title-accent">{titleAccent}</span>
-  </h1>
-
-  <p class="cl-hero__intro">{intro}</p>
-  <p class="cl-hero__note">{note}</p>
-
-  <div class="cl-hero__actions">
-    <a class="cl-btn cl-btn--accent" href={waHref} target="_blank" rel="noopener noreferrer">
-      <span>{ctaPrimary}</span>
-      <span aria-hidden="true">&#8594;</span>
-    </a>
-    <a class="cl-btn cl-btn--ghost" href="#services">
-      <span>{ctaSecondary}</span>
-      <span aria-hidden="true">&#8595;</span>
-    </a>
+    <div class="scene">
+      <img class="photo" src={imageUrl('/services/freddy-tacuri.webp')} alt={photoAlt} width="500" height="500" />
+      <img
+        class="screenshot"
+        src={imageUrl(screenshot)}
+        srcset={imageSrcset(screenshot)}
+        sizes="(max-width: 900px) 60vw, 340px"
+        alt={screenshotAlt}
+        width="1600"
+        height="885"
+      />
+    </div>
   </div>
 </section>
 
 <style>
-  .cl-hero {
-    padding: 36px var(--cl-pad) 40px;
-    animation: cl-rise 0.45s ease both;
+  .hero {
+    --counter: 64px; /* lo que la captura sobresale de la franja */
+    --photo: 236px;
+    background: linear-gradient(var(--sv-blush) calc(100% - var(--counter)), var(--sv-paper) 0);
   }
-
-  .cl-hero__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 26px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cl-muted);
+  .grid {
+    display: grid;
+    gap: 24px;
+    padding-top: 24px;
   }
-
-  .cl-hero__rule {
-    display: inline-block;
-    flex: none;
-    width: 28px;
-    height: 2px;
-    background: var(--cl-accent);
-  }
-
-  .cl-hero__title {
-    margin: 0 0 24px;
-    font-family: var(--cl-font-display);
-    font-size: clamp(32px, 9vw, 54px);
+  h1 {
+    font-size: clamp(2.25rem, 1.6rem + 2.7vw, 3.75rem);
+    font-weight: 600;
     line-height: 1.08;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    text-transform: uppercase;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
-
-  .cl-hero__title-accent {
-    color: var(--cl-accent);
-  }
-
-  .cl-hero__intro {
-    margin: 0 0 16px;
-    font-size: 16px;
-    line-height: 1.65;
+  .lead {
+    margin-top: 16px;
+    max-width: 34em;
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    line-height: 1.5;
     text-wrap: pretty;
   }
-
-  .cl-hero__note {
-    margin: 0 0 32px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--cl-muted);
-    text-wrap: pretty;
+  .actions {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 28px;
+    row-gap: 4px;
+  }
+  .note {
+    margin-top: 8px;
+    font-size: 1rem;
+    color: var(--sv-ink-2);
   }
 
-  .cl-hero__actions {
-    display: grid;
-    gap: 12px;
+  .scene {
+    position: relative;
+    max-width: 440px; /* en tablet, que la captura siga delante de la persona */
+    height: 300px;
+  }
+  .photo {
+    position: absolute;
+    right: 0;
+    /* El recorte original deja un borde irregular en el 3 % de abajo. */
+    bottom: calc(var(--counter) - 0.03 * var(--photo));
+    width: auto;
+    height: var(--photo);
+    clip-path: inset(0 0 3% 0);
+  }
+  .screenshot {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60%;
+    max-width: 340px;
+    height: auto;
+    border: 1px solid var(--sv-line);
+    border-radius: var(--sv-radius);
+    box-shadow: 0 14px 30px -12px rgb(31 22 22 / 0.35);
+  }
+
+  @media (max-width: 600px) {
+    .secondary {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (min-width: 901px) {
+    .hero {
+      --counter: 88px;
+      --photo: 424px;
+    }
+    .grid {
+      grid-template-columns: 8fr 5fr;
+      gap: 48px;
+      padding-top: 40px;
+    }
+    .text {
+      align-self: center;
+      padding-bottom: calc(var(--counter) + 48px);
+    }
+    .scene {
+      max-width: none;
+      height: 520px;
+    }
+    .photo {
+      right: -24px;
+    }
+    .screenshot {
+      width: 74%;
+    }
   }
 </style>

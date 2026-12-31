@@ -49,6 +49,24 @@ const shareImage = new URL(`${import.meta.env.BASE_URL}${image}`, Astro.site).hr
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={summary} />
     <meta name="twitter:image" content={shareImage} />
+
+    {/* Al llegar desde /services, el rombo de su puerta viaja hasta el de la
+        pantalla de arranque, o hasta el del menú si el arranque ya se vio. El
+        nombre se pone solo durante ese cruce: fijo, el rombo saldría por encima
+        del diálogo de Experiencia en su propia transición. */}
+    <script is:inline>
+      addEventListener("pagereveal", (e) => {
+        const from = window.navigation?.activation?.from?.url;
+        if (!e.viewTransition || !from || !/\/services\/?$/.test(new URL(from).pathname)) return;
+        const mark = document.querySelector(
+          document.documentElement.dataset.boot === "on" ? ".boot__mark" : "#navbar .nav-mark"
+        );
+        if (!mark) return;
+        mark.style.viewTransitionName = "hlcs-mark";
+        const clear = () => { mark.style.viewTransitionName = ""; };
+        e.viewTransition.finished.then(clear, clear);
+      });
+    </script>
   </head>
 
 	<body id="body">
@@ -223,6 +241,12 @@ const shareImage = new URL(`${import.meta.env.BASE_URL}${image}`, Astro.site).hr
 	::view-transition-new(.project-media) {
 		height: 100%;
 		object-fit: cover;
+	}
+
+	/* El rombo que cruza desde /services. */
+	::view-transition-group(hlcs-mark) {
+		animation-duration: var(--vt-morph-duration);
+		animation-timing-function: var(--vt-morph-ease);
 	}
 
 	/* Misma familia de morph que Proyectos, pero en la misma página: un .team de

@@ -1,0 +1,20 @@
+---
+/* El rombo ◈ dibujado: el glifo cambia de forma según la fuente del teléfono. */
+interface Props {
+  size: number;
+}
+
+const { size } = Astro.props;
+---
+
+<svg class="mark" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 1.5 22.5 12 12 22.5 1.5 12z" fill="none" stroke="currentColor" stroke-width="2"></path>
+  <path d="m12 7 5 5-5 5-5-5z" fill="currentColor"></path>
+</svg>
+
+<style>
+  .mark {
+    flex: none;
+    color: var(--sv-mark);
+  }
+</style>
