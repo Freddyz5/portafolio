@@ -768,14 +768,14 @@
   ],
   "projects": [
     {
-      "id": "proj-expense-control",
+      "id": "proj-palsabi",
       "featured": true,
-      "projectStatus": "active",
+      "projectStatus": "finished",
       "name": {
-        "es": "Plataforma de Control de Gastos",
-        "en": "Expense Control Platform"
+        "es": "Palsabi",
+        "en": "Palsabi"
       },
-      "startDate": "2025-04",
+      "startDate": "2026-10",
       "endDate": null,
       "status": {
         "es": "Desplegado · En evolución",
@@ -784,154 +784,120 @@
       "tags": [
         "fullstack",
         "architecture",
-        "mobile"
+        "product"
       ],
-      "priority": 1,
+      "priority": 4,
       "summary": {
-        "es": "Plataforma full stack para gestionar gastos personales y compartidos mediante tableros colaborativos, con aplicación web, app móvil y API GraphQL propia.",
-        "en": "Full stack platform for managing personal and shared expenses through collaborative boards, with a web application, mobile app, and its own GraphQL API."
+        "es": "Sitio web y panel de administración de una librería cristiana de Ecuador: catálogo con buscador, pedidos que se envían por WhatsApp y gestión completa del contenido desde un solo lugar.",
+        "en": "Website and admin panel for a Christian bookstore in Ecuador: a searchable catalog, orders sent through WhatsApp, and full content management from a single place."
       },
       "description": {
-        "es": "Proyecto personal iniciado en abril de 2025 y desarrollado en solitario, con más de 480 commits. Nació como una colaboración en la que un compañero llevaba el backend en Java y yo el frontend; cuando él dejó el proyecto por falta de tiempo, asumí el backend completo y lo reescribí sobre mi propio stack, usándolo deliberadamente como campo de práctica de arquitectura hexagonal y diseño guiado por el dominio. El resultado es un monorepo con aplicación web en Next.js, app móvil en Expo, API GraphQL y un paquete de dominio compartido, desplegado en producción.",
-        "en": "Personal project started in April 2025 and developed solo, with over 480 commits. It began as a collaboration where a teammate handled the Java backend and I handled the frontend; when he left the project for lack of time, I took over the entire backend and rewrote it on my own stack, deliberately using it as a practice ground for hexagonal architecture and domain-driven design. The result is a monorepo with a Next.js web app, an Expo mobile app, a GraphQL API, and a shared domain package, deployed to production."
+        "es": "Palsabi es una librería cristiana de Ecuador que vende sobre todo en línea. El sitio da un lugar propio a quien la descubre en Instagram o en su stand: explora los libros, arma su pedido y lo envía por WhatsApp, donde se cierra la venta. El dueño administra libros, precios, stock, portadas y el orden de la página de inicio desde un panel privado. Lo desarrollé en solitario, con más de 400 commits, como un monorepo con dos aplicaciones (web en Astro y API REST en Hono) sobre paquetes compartidos de dominio, autenticación y base de datos, con arquitectura hexagonal y desplegado en producción.",
+        "en": "Palsabi is a Christian bookstore in Ecuador that sells mostly online. The site gives people who discover it on Instagram or at its stand a place of its own: they browse the books, put together an order, and send it through WhatsApp, where the sale is closed. The owner manages books, prices, stock, covers, and the home page order from a private panel. I developed it solo, with over 400 commits, as a monorepo with two applications (an Astro website and a Hono REST API) on top of shared domain, authentication, and database packages, using hexagonal architecture and deployed to production."
       },
       "highlights": [
         {
-          "id": "hl-ec-ddd",
+          "id": "hl-ps-architecture",
           "priority": 1,
           "tags": [
-            "backend",
-            "architecture"
+            "architecture",
+            "backend"
           ],
           "text": {
-            "es": "Diseñé el paquete de dominio siguiendo arquitectura hexagonal y DDD: cada módulo con dominio, aplicación e infraestructura, objetos de valor, raíces de agregado, infraestructura de eventos de dominio, un patrón Criteria propio para filtros, orden y paginación, y separación entre repositorios de escritura y de consulta. Documenté una guía de implementación para que los módulos nuevos sigan el mismo patrón.",
-            "en": "Designed the domain package following hexagonal architecture and DDD: each module with domain, application, and infrastructure layers, value objects, aggregate roots, domain event infrastructure, a custom Criteria pattern for filtering, sorting, and pagination, and separation between write and read repositories. I documented an implementation guide so new modules follow the same pattern."
+            "es": "Diseñé el monorepo con Turborepo y Bun siguiendo arquitectura hexagonal: el paquete de dominio no conoce HTTP, el framework web ni la base de datos, y recibe sus adaptadores desde la API.",
+            "en": "Designed the monorepo with Turborepo and Bun following hexagonal architecture: the domain package knows nothing about HTTP, the web framework, or the database, and receives its adapters from the API."
           }
         },
         {
-          "id": "hl-ec-graphql",
+          "id": "hl-ps-api",
           "priority": 2,
           "tags": [
-            "backend"
+            "backend",
+            "fullstack"
           ],
           "text": {
-            "es": "Construí la API GraphQL con Yoga Server y un cliente tipado generado con genql, con autenticación JWT, protección automática de resolvers por rol y middleware de formateo que normaliza los errores de dominio y de aplicación en una estructura común.",
-            "en": "Built the GraphQL API with Yoga Server and a typed client generated with genql, including JWT authentication, automatic role-based resolver protection, and a formatting middleware that normalizes domain and application errors into a common structure."
+            "es": "Construí la API REST con Hono y validación con Zod, y la conecté a la web con un cliente tipado de extremo a extremo: si cambia una respuesta de la API, la web deja de compilar.",
+            "en": "Built the REST API with Hono and Zod validation, and connected it to the website through an end-to-end typed client: if an API response changes, the website stops compiling."
           }
         },
         {
-          "id": "hl-ec-monorepo",
+          "id": "hl-ps-catalog",
           "priority": 3,
           "tags": [
-            "architecture",
+            "frontend",
+            "product"
+          ],
+          "text": {
+            "es": "Desarrollé la portada y el catálogo en Astro sin cargar React en las páginas públicas: filtros por categoría, buscador por título, autor o ISBN que ignora tildes, páginas compartibles por colección y pedidos de uno o varios libros con el mensaje de WhatsApp ya escrito.",
+            "en": "Developed the home page and catalog in Astro without loading React on public pages: category filters, accent-insensitive search by title, author, or ISBN, shareable collection pages, and orders for one or several books with the WhatsApp message already written."
+          }
+        },
+        {
+          "id": "hl-ps-admin",
+          "priority": 4,
+          "tags": [
+            "frontend",
             "fullstack"
           ],
           "text": {
-            "es": "Estructuré el monorepo con Turborepo y Yarn: aplicación web, app móvil y API GraphQL como aplicaciones independientes, sobre paquetes compartidos de dominio, acceso a base de datos y cliente GraphQL tipado.",
-            "en": "Structured the monorepo with Turborepo and Yarn: web application, mobile app, and GraphQL API as independent apps on top of shared packages for domain, database access, and a typed GraphQL client."
+            "es": "Implementé el panel de administración con islas de React y TanStack Query para gestionar libros, colecciones, categorías y experiencias de lectores, subir portadas a Cloudflare R2 y ordenar la página de inicio.",
+            "en": "Implemented the admin panel with React islands and TanStack Query to manage books, collections, categories, and reader experiences, upload covers to Cloudflare R2, and arrange the home page."
           }
         },
         {
-          "id": "hl-ec-data-model",
-          "priority": 4,
-          "tags": [
-            "backend",
-            "architecture"
-          ],
-          "text": {
-            "es": "Migré el modelo de datos de categorías y transacciones para que pertenezcan al tablero en lugar del usuario, habilitando los tableros compartidos: refactoricé dominio, repositorios, esquema GraphQL, migraciones y frontend sin perder los datos existentes.",
-            "en": "Migrated the categories and transactions data model so they belong to the board instead of the user, enabling shared boards: I refactored domain, repositories, GraphQL schema, migrations, and frontend without losing existing data."
-          }
-        },
-        {
-          "id": "hl-ec-web",
+          "id": "hl-ps-security",
           "priority": 5,
-          "tags": [
-            "frontend"
-          ],
-          "text": {
-            "es": "Desarrollé la aplicación web en Next.js con HeroUI y Tailwind: tableros con búsqueda con debounce, CRUD de categorías y transacciones, filtros por tipo, categoría y rango de fechas, tablero de indicadores con gráficas en Recharts, tema claro/oscuro y página de ajustes de cuenta.",
-            "en": "Built the web application in Next.js with HeroUI and Tailwind: boards with debounced search, category and transaction CRUD, filters by type, category, and date range, a dashboard with Recharts charts, light/dark theme, and an account settings page."
-          }
-        },
-        {
-          "id": "hl-ec-mobile",
-          "priority": 6,
-          "tags": [
-            "mobile"
-          ],
-          "text": {
-            "es": "Construí la app móvil con Expo Router, NativeWind y Gluestack UI, reutilizando el cliente GraphQL del monorepo: autenticación, registro, recuperación de contraseña, tableros, categorías y transacciones con filtros.",
-            "en": "Built the mobile app with Expo Router, NativeWind, and Gluestack UI, reusing the monorepo's GraphQL client: authentication, registration, password recovery, boards, categories, and transactions with filters."
-          }
-        },
-        {
-          "id": "hl-ec-db",
-          "priority": 7,
           "tags": [
             "backend"
           ],
           "text": {
-            "es": "Modelé la base de datos PostgreSQL con Drizzle ORM y migraciones con tipado seguro, usando decimal.js para operaciones monetarias y evitar errores de coma flotante.",
-            "en": "Modeled the PostgreSQL database with Drizzle ORM and type-safe migrations, using decimal.js for monetary operations to avoid floating-point errors."
+            "es": "Integré la autenticación con Better Auth, con acceso limitado a correos autorizados y límites de intentos por IP y por cuenta, y añadí política de seguridad de contenido (CSP) y cabeceras de seguridad en la web y la API.",
+            "en": "Integrated authentication with Better Auth, with access restricted to authorized emails and attempt limits per IP and per account, and added a content security policy (CSP) and security headers to both the website and the API."
           }
         },
         {
-          "id": "hl-ec-cicd",
-          "priority": 8,
+          "id": "hl-ps-db",
+          "priority": 6,
           "tags": [
-            "infra"
+            "backend"
           ],
           "text": {
-            "es": "Configuré el despliegue y la entrega continua en GitHub Actions con workflows separados para web y API, versionado automático con semantic-release y despliegue en Vercel, incluyendo la API GraphQL como funciones serverless con endpoint de health check.",
-            "en": "Set up deployment and continuous delivery on GitHub Actions with separate workflows for web and API, automatic versioning with semantic-release, and Vercel deployment, including the GraphQL API as serverless functions with a health check endpoint."
+            "es": "Modelé la base de datos PostgreSQL en Neon con Drizzle ORM y migraciones versionadas.",
+            "en": "Modeled the PostgreSQL database on Neon with Drizzle ORM and versioned migrations."
           }
         },
         {
-          "id": "hl-ec-feedback",
-          "priority": 9,
+          "id": "hl-ps-delivery",
+          "priority": 7,
           "tags": [
-            "product",
-            "fullstack"
+            "infra",
+            "testing"
           ],
           "text": {
-            "es": "Implementé un canal de retroalimentación dentro del producto: los reportes de errores, mejoras e ideas se envían por webhook a Discord y se registran automáticamente en una base de Notion mediante su API.",
-            "en": "Implemented an in-product feedback channel: bug reports, improvements, and ideas are sent through a Discord webhook and automatically logged into a Notion database through its API."
+            "es": "Configuré el despliegue en Netlify con entornos de producción, desarrollo y una preview por cada pull request; escribí más de 140 pruebas automatizadas en el monorepo, los tipos y las pruebas de cada aplicación se verifican antes de publicar, y en desarrollo se omite el build de la aplicación que un cambio no afecta.",
+            "en": "Set up deployment on Netlify with production and development environments plus a preview for every pull request; I wrote over 140 automated tests across the monorepo, each application's types and tests are checked before publishing, and development builds are skipped for an application that a change does not affect."
           }
         }
       ],
       "technologies": [
         "TypeScript",
-        "Node.js",
-        "Next.js",
+        "Astro",
         "React",
-        "HeroUI",
         "Tailwind CSS",
-        "Recharts",
-        "React Native",
-        "Expo",
-        "Expo Router",
-        "NativeWind",
-        "Gluestack UI",
         "TanStack Query",
-        "Zustand",
-        "GraphQL",
-        "GraphQL Yoga",
-        "genql",
-        "JWT",
+        "Hono",
+        "Zod",
+        "Better Auth",
         "Drizzle ORM",
         "PostgreSQL",
         "Neon",
-        "decimal.js",
+        "Cloudflare R2",
         "Turborepo",
-        "Yarn",
-        "GitHub Actions",
-        "semantic-release",
-        "Vercel"
+        "Bun",
+        "Netlify"
       ],
-      "url": "https://control-gastos-web.vercel.app/",
-      "repo": "",
-      "image": "https://res.cloudinary.com/dgmgdb1hg/image/upload/v1783916116/e2msum9vm7chfqxw7smh.png"
+      "url": "https://palsabi.com",
+      "repo": ""
     },
     {
       "id": "proj-vision-craft",
@@ -1196,14 +1162,14 @@
       "image": "https://res.cloudinary.com/dgmgdb1hg/image/upload/c_crop,g_north_west,h_500,w_714,y_293/lngczdg3zgvmvzjdmgug.jpg"
     },
     {
-      "id": "proj-palsabi",
+      "id": "proj-expense-control",
       "featured": true,
-      "projectStatus": "active",
+      "projectStatus": "paused",
       "name": {
-        "es": "Palsabi",
-        "en": "Palsabi"
+        "es": "Plataforma de Control de Gastos",
+        "en": "Expense Control Platform"
       },
-      "startDate": "2026-10",
+      "startDate": "2025-04",
       "endDate": null,
       "status": {
         "es": "Desplegado · En evolución",
@@ -1212,120 +1178,154 @@
       "tags": [
         "fullstack",
         "architecture",
-        "product"
+        "mobile"
       ],
-      "priority": 4,
+      "priority": 1,
       "summary": {
-        "es": "Sitio web y panel de administración de una librería cristiana de Ecuador: catálogo con buscador, pedidos que se envían por WhatsApp y gestión completa del contenido desde un solo lugar.",
-        "en": "Website and admin panel for a Christian bookstore in Ecuador: a searchable catalog, orders sent through WhatsApp, and full content management from a single place."
+        "es": "Plataforma full stack para gestionar gastos personales y compartidos mediante tableros colaborativos, con aplicación web, app móvil y API GraphQL propia.",
+        "en": "Full stack platform for managing personal and shared expenses through collaborative boards, with a web application, mobile app, and its own GraphQL API."
       },
       "description": {
-        "es": "Palsabi es una librería cristiana de Ecuador que vende sobre todo en línea. El sitio da un lugar propio a quien la descubre en Instagram o en su stand: explora los libros, arma su pedido y lo envía por WhatsApp, donde se cierra la venta. El dueño administra libros, precios, stock, portadas y el orden de la página de inicio desde un panel privado. Lo desarrollé en solitario, con más de 400 commits, como un monorepo con dos aplicaciones (web en Astro y API REST en Hono) sobre paquetes compartidos de dominio, autenticación y base de datos, con arquitectura hexagonal y desplegado en producción.",
-        "en": "Palsabi is a Christian bookstore in Ecuador that sells mostly online. The site gives people who discover it on Instagram or at its stand a place of its own: they browse the books, put together an order, and send it through WhatsApp, where the sale is closed. The owner manages books, prices, stock, covers, and the home page order from a private panel. I developed it solo, with over 400 commits, as a monorepo with two applications (an Astro website and a Hono REST API) on top of shared domain, authentication, and database packages, using hexagonal architecture and deployed to production."
+        "es": "Proyecto personal iniciado en abril de 2025 y desarrollado en solitario, con más de 480 commits. Nació como una colaboración en la que un compañero llevaba el backend en Java y yo el frontend; cuando él dejó el proyecto por falta de tiempo, asumí el backend completo y lo reescribí sobre mi propio stack, usándolo deliberadamente como campo de práctica de arquitectura hexagonal y diseño guiado por el dominio. El resultado es un monorepo con aplicación web en Next.js, app móvil en Expo, API GraphQL y un paquete de dominio compartido, desplegado en producción.",
+        "en": "Personal project started in April 2025 and developed solo, with over 480 commits. It began as a collaboration where a teammate handled the Java backend and I handled the frontend; when he left the project for lack of time, I took over the entire backend and rewrote it on my own stack, deliberately using it as a practice ground for hexagonal architecture and domain-driven design. The result is a monorepo with a Next.js web app, an Expo mobile app, a GraphQL API, and a shared domain package, deployed to production."
       },
       "highlights": [
         {
-          "id": "hl-ps-architecture",
+          "id": "hl-ec-ddd",
           "priority": 1,
           "tags": [
-            "architecture",
-            "backend"
+            "backend",
+            "architecture"
           ],
           "text": {
-            "es": "Diseñé el monorepo con Turborepo y Bun siguiendo arquitectura hexagonal: el paquete de dominio no conoce HTTP, el framework web ni la base de datos, y recibe sus adaptadores desde la API.",
-            "en": "Designed the monorepo with Turborepo and Bun following hexagonal architecture: the domain package knows nothing about HTTP, the web framework, or the database, and receives its adapters from the API."
+            "es": "Diseñé el paquete de dominio siguiendo arquitectura hexagonal y DDD: cada módulo con dominio, aplicación e infraestructura, objetos de valor, raíces de agregado, infraestructura de eventos de dominio, un patrón Criteria propio para filtros, orden y paginación, y separación entre repositorios de escritura y de consulta. Documenté una guía de implementación para que los módulos nuevos sigan el mismo patrón.",
+            "en": "Designed the domain package following hexagonal architecture and DDD: each module with domain, application, and infrastructure layers, value objects, aggregate roots, domain event infrastructure, a custom Criteria pattern for filtering, sorting, and pagination, and separation between write and read repositories. I documented an implementation guide so new modules follow the same pattern."
           }
         },
         {
-          "id": "hl-ps-api",
+          "id": "hl-ec-graphql",
           "priority": 2,
           "tags": [
-            "backend",
-            "fullstack"
+            "backend"
           ],
           "text": {
-            "es": "Construí la API REST con Hono y validación con Zod, y la conecté a la web con un cliente tipado de extremo a extremo: si cambia una respuesta de la API, la web deja de compilar.",
-            "en": "Built the REST API with Hono and Zod validation, and connected it to the website through an end-to-end typed client: if an API response changes, the website stops compiling."
+            "es": "Construí la API GraphQL con Yoga Server y un cliente tipado generado con genql, con autenticación JWT, protección automática de resolvers por rol y middleware de formateo que normaliza los errores de dominio y de aplicación en una estructura común.",
+            "en": "Built the GraphQL API with Yoga Server and a typed client generated with genql, including JWT authentication, automatic role-based resolver protection, and a formatting middleware that normalizes domain and application errors into a common structure."
           }
         },
         {
-          "id": "hl-ps-catalog",
+          "id": "hl-ec-monorepo",
           "priority": 3,
           "tags": [
-            "frontend",
-            "product"
-          ],
-          "text": {
-            "es": "Desarrollé la portada y el catálogo en Astro sin cargar React en las páginas públicas: filtros por categoría, buscador por título, autor o ISBN que ignora tildes, páginas compartibles por colección y pedidos de uno o varios libros con el mensaje de WhatsApp ya escrito.",
-            "en": "Developed the home page and catalog in Astro without loading React on public pages: category filters, accent-insensitive search by title, author, or ISBN, shareable collection pages, and orders for one or several books with the WhatsApp message already written."
-          }
-        },
-        {
-          "id": "hl-ps-admin",
-          "priority": 4,
-          "tags": [
-            "frontend",
+            "architecture",
             "fullstack"
           ],
           "text": {
-            "es": "Implementé el panel de administración con islas de React y TanStack Query para gestionar libros, colecciones, categorías y experiencias de lectores, subir portadas a Cloudflare R2 y ordenar la página de inicio.",
-            "en": "Implemented the admin panel with React islands and TanStack Query to manage books, collections, categories, and reader experiences, upload covers to Cloudflare R2, and arrange the home page."
+            "es": "Estructuré el monorepo con Turborepo y Yarn: aplicación web, app móvil y API GraphQL como aplicaciones independientes, sobre paquetes compartidos de dominio, acceso a base de datos y cliente GraphQL tipado.",
+            "en": "Structured the monorepo with Turborepo and Yarn: web application, mobile app, and GraphQL API as independent apps on top of shared packages for domain, database access, and a typed GraphQL client."
           }
         },
         {
-          "id": "hl-ps-security",
+          "id": "hl-ec-data-model",
+          "priority": 4,
+          "tags": [
+            "backend",
+            "architecture"
+          ],
+          "text": {
+            "es": "Migré el modelo de datos de categorías y transacciones para que pertenezcan al tablero en lugar del usuario, habilitando los tableros compartidos: refactoricé dominio, repositorios, esquema GraphQL, migraciones y frontend sin perder los datos existentes.",
+            "en": "Migrated the categories and transactions data model so they belong to the board instead of the user, enabling shared boards: I refactored domain, repositories, GraphQL schema, migrations, and frontend without losing existing data."
+          }
+        },
+        {
+          "id": "hl-ec-web",
           "priority": 5,
           "tags": [
-            "backend"
+            "frontend"
           ],
           "text": {
-            "es": "Integré la autenticación con Better Auth, con acceso limitado a correos autorizados y límites de intentos por IP y por cuenta, y añadí política de seguridad de contenido (CSP) y cabeceras de seguridad en la web y la API.",
-            "en": "Integrated authentication with Better Auth, with access restricted to authorized emails and attempt limits per IP and per account, and added a content security policy (CSP) and security headers to both the website and the API."
+            "es": "Desarrollé la aplicación web en Next.js con HeroUI y Tailwind: tableros con búsqueda con debounce, CRUD de categorías y transacciones, filtros por tipo, categoría y rango de fechas, tablero de indicadores con gráficas en Recharts, tema claro/oscuro y página de ajustes de cuenta.",
+            "en": "Built the web application in Next.js with HeroUI and Tailwind: boards with debounced search, category and transaction CRUD, filters by type, category, and date range, a dashboard with Recharts charts, light/dark theme, and an account settings page."
           }
         },
         {
-          "id": "hl-ps-db",
+          "id": "hl-ec-mobile",
           "priority": 6,
           "tags": [
-            "backend"
+            "mobile"
           ],
           "text": {
-            "es": "Modelé la base de datos PostgreSQL en Neon con Drizzle ORM y migraciones versionadas.",
-            "en": "Modeled the PostgreSQL database on Neon with Drizzle ORM and versioned migrations."
+            "es": "Construí la app móvil con Expo Router, NativeWind y Gluestack UI, reutilizando el cliente GraphQL del monorepo: autenticación, registro, recuperación de contraseña, tableros, categorías y transacciones con filtros.",
+            "en": "Built the mobile app with Expo Router, NativeWind, and Gluestack UI, reusing the monorepo's GraphQL client: authentication, registration, password recovery, boards, categories, and transactions with filters."
           }
         },
         {
-          "id": "hl-ps-delivery",
+          "id": "hl-ec-db",
           "priority": 7,
           "tags": [
-            "infra",
-            "testing"
+            "backend"
           ],
           "text": {
-            "es": "Configuré el despliegue en Netlify con entornos de producción, desarrollo y una preview por cada pull request; escribí más de 140 pruebas automatizadas en el monorepo, los tipos y las pruebas de cada aplicación se verifican antes de publicar, y en desarrollo se omite el build de la aplicación que un cambio no afecta.",
-            "en": "Set up deployment on Netlify with production and development environments plus a preview for every pull request; I wrote over 140 automated tests across the monorepo, each application's types and tests are checked before publishing, and development builds are skipped for an application that a change does not affect."
+            "es": "Modelé la base de datos PostgreSQL con Drizzle ORM y migraciones con tipado seguro, usando decimal.js para operaciones monetarias y evitar errores de coma flotante.",
+            "en": "Modeled the PostgreSQL database with Drizzle ORM and type-safe migrations, using decimal.js for monetary operations to avoid floating-point errors."
+          }
+        },
+        {
+          "id": "hl-ec-cicd",
+          "priority": 8,
+          "tags": [
+            "infra"
+          ],
+          "text": {
+            "es": "Configuré el despliegue y la entrega continua en GitHub Actions con workflows separados para web y API, versionado automático con semantic-release y despliegue en Vercel, incluyendo la API GraphQL como funciones serverless con endpoint de health check.",
+            "en": "Set up deployment and continuous delivery on GitHub Actions with separate workflows for web and API, automatic versioning with semantic-release, and Vercel deployment, including the GraphQL API as serverless functions with a health check endpoint."
+          }
+        },
+        {
+          "id": "hl-ec-feedback",
+          "priority": 9,
+          "tags": [
+            "product",
+            "fullstack"
+          ],
+          "text": {
+            "es": "Implementé un canal de retroalimentación dentro del producto: los reportes de errores, mejoras e ideas se envían por webhook a Discord y se registran automáticamente en una base de Notion mediante su API.",
+            "en": "Implemented an in-product feedback channel: bug reports, improvements, and ideas are sent through a Discord webhook and automatically logged into a Notion database through its API."
           }
         }
       ],
       "technologies": [
         "TypeScript",
-        "Astro",
+        "Node.js",
+        "Next.js",
         "React",
+        "HeroUI",
         "Tailwind CSS",
+        "Recharts",
+        "React Native",
+        "Expo",
+        "Expo Router",
+        "NativeWind",
+        "Gluestack UI",
         "TanStack Query",
-        "Hono",
-        "Zod",
-        "Better Auth",
+        "Zustand",
+        "GraphQL",
+        "GraphQL Yoga",
+        "genql",
+        "JWT",
         "Drizzle ORM",
         "PostgreSQL",
         "Neon",
-        "Cloudflare R2",
+        "decimal.js",
         "Turborepo",
-        "Bun",
-        "Netlify"
+        "Yarn",
+        "GitHub Actions",
+        "semantic-release",
+        "Vercel"
       ],
-      "url": "https://palsabi.com",
-      "repo": ""
+      "url": "https://control-gastos-web.vercel.app/",
+      "repo": "",
+      "image": "https://res.cloudinary.com/dgmgdb1hg/image/upload/v1783916116/e2msum9vm7chfqxw7smh.png"
     }
   ]
 }
