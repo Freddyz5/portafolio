@@ -7,7 +7,7 @@
 */
 import { ServicesLayout, ServicesPage } from 'src/modules/services/index.ts';
 import { separateLanguages } from '../../shared/utils/languageSeparator';
-import services from '../../constants/services.json';
+import services from 'src/content/services.json';
 
 export async function getStaticPaths() {
   return [{ params: { lang: 'es' } }, { params: { lang: 'en' } }];

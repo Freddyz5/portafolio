@@ -11,7 +11,7 @@
 //   - null    -> null          (p. ej. endDate en curso)
 //   - array de objetos    -> se deja UN elemento de ejemplo, vaciado
 //   - array de primitivos -> []  (stack, keywords, technologies…)
-import resume from 'src/constants/resume.json';
+import resume from 'src/content/resume.json';
 
 // Claves cuyo valor se conserva tal cual: son contrato del schema, no datos a rellenar.
 const KEEP_VALUE = new Set(['tagVocabulary', 'stackSemantics']);

@@ -7,7 +7,7 @@ argument-hint: <url-del-repo | ruta-local | descripción-libre del proyecto>
 
 Tu tarea es tomar la entrada del usuario y producir **una entrada de proyecto** en el
 formato exacto que consume este portafolio, insertarla en
-`src/constants/resume.json` y abrir un PR en draft.
+`src/content/resume.json` y abrir un PR en draft.
 
 La entrada del usuario es:
 
@@ -126,7 +126,7 @@ Reglas:
 
 ## Paso 6 — Insertar y abrir PR
 
-1. Lee `src/constants/resume.json`, agrega el objeto al **final del array `projects`**,
+1. Lee `src/content/resume.json`, agrega el objeto al **final del array `projects`**,
    manteniendo el formato/identación existente. Verifica que el JSON siga siendo válido.
 2. No toques `src/shared/languages/es.json` ni `en.json`: no alimentan el render del
    portafolio (`getData` usa `resume.json`).
