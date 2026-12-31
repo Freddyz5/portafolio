@@ -1,3 +1,10 @@
+# [1.17.0](https://github.com/Freddyz5/portafolio/compare/v1.16.0...v1.17.0) (2026-12-31)
+
+
+### Features
+
+* agregar proyecto Palsabi al portafolio ([b72c5f0](https://github.com/Freddyz5/portafolio/commit/b72c5f071ce42037f11900a3668b243fd8afae98))
+
 # [1.16.0](https://github.com/Freddyz5/portafolio/compare/v1.15.0...v1.16.0) (2026-08-22)
 
 
