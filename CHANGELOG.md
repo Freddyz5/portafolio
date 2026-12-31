@@ -1,3 +1,12 @@
+# [1.18.0](https://github.com/Freddyz5/portafolio/compare/v1.17.0...v1.18.0) (2026-12-31)
+
+
+### Features
+
+* actualizar proyecto Palsabi en el portafolio con nuevos detalles y estado finalizado ([5c0c6bb](https://github.com/Freddyz5/portafolio/commit/5c0c6bbfcb1d19df5dfcb0545bcb6f65b659a95c))
+* agregar estado "paused" a la tarjeta de proyectos y al componente StatusBadge ([7af2fa7](https://github.com/Freddyz5/portafolio/commit/7af2fa7a44eef299b85765bfd8a2720446f341ca))
+* agregar imagen al proyecto Palsabi en el portafolio ([fe9498a](https://github.com/Freddyz5/portafolio/commit/fe9498a7c79868569b601f168d4fb190d6e72aae))
+
 # [1.17.0](https://github.com/Freddyz5/portafolio/compare/v1.16.0...v1.17.0) (2026-12-31)
 
 
