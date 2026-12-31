@@ -25,7 +25,6 @@ Este es mi portafolio profesional personal, una aplicación web moderna y altame
 - 🎨 **Animaciones Fluidas**: Interfaz interactiva con Anime.js
 - 📄 **CV Interactivo**: Currículum vitae navegable y descargable
 - 🎮 **Atajos de Teclado**: Navegación avanzada con hotkeys
-- 🔧 **Panel de Configuración**: Sistema JSON editable en tiempo real
 - 🚀 **CI/CD Automatizado**: Despliegue continuo con GitHub Actions
 
 ---
@@ -65,41 +64,53 @@ Este es mi portafolio profesional personal, una aplicación web moderna y altame
 ## 🏗️ Arquitectura del Proyecto
 
 ```
-portafolio/
-├── 📁 src/
-│   ├── 📁 modules/          # Módulos principales de la aplicación
-│   │   ├── 📁 portfolio/    # Sección de portafolio
-│   │   ├── 📁 cv/           # Currículum vitae interactivo
-│   │   └── 📁 configurations/ # Panel de administración JSON
-│   ├── 📁 pages/            # Rutas y páginas de Astro
-│   ├── 📁 shared/           # Componentes e íconos compartidos
-│   └── 📄 resume.json       # Datos centralizados del CV
-├── 📁 public/               # Recursos estáticos
-└── 📄 astro.config.mjs      # Configuración de Astro
+src/
+├── pages/                 # Solo rutas: componen los módulos
+│   └── [lang]/            # en | es
+├── modules/               # Uno por concepto; se importan desde su index.ts
+│   ├── portfolio/         # Inicio técnico y proyectos
+│   ├── terminal/          # Terminal FR-3D con archivos virtuales
+│   ├── resume/            # Currículum imprimible
+│   ├── resume-lab/        # Previsualiza variantes del currículum
+│   ├── services/          # Landing para negocios
+│   └── design-system/     # Documentación visual
+├── shared/                # Componentes, iconos y utilidades compartidos
+└── content/               # Textos y datos, en español e inglés
 ```
 
-### Módulos Principales
+La estructura sigue el blueprint registrado en `.blueprint.json`.
 
-#### 🎨 **Portfolio**
-Showcase interactivo de proyectos con:
-- Cards de proyectos con efectos glitch
-- Páginas de detalle de proyectos
-- Sección de experiencia laboral
-- Formulario de contacto con efectos personalizados
+### Rutas
 
-#### 📄 **Curriculum Vitae**
-CV interactivo con:
-- Navegación por secciones con atajos de teclado
-- Diseño profesional optimizado para impresión
-- Información multiidioma sincronizada
-- Secciones: Experiencia, Educación, Habilidades, Idiomas
+Todas existen en `/en/` y `/es/`. La raíz abre `/en/portfolio`.
 
-#### ⚙️ **Panel de Configuraciones**
-Sistema de administración que permite:
-- Editar el archivo `resume.json` en tiempo real
-- Visualización de árbol JSON navegable
-- Agregar/editar/eliminar nodos
-- Sincronización automática con el sitio
+| Ruta | Contenido |
+|---|---|
+| `/en/portfolio` | Portafolio |
+| `/en/portfolio/projects` | Proyectos |
+| `/en/portfolio/resume` | Currículum |
+| `/en/portfolio/resume/lab` | Laboratorio de currículum (sin indexar) |
+| `/en/services` | Servicios para negocios |
+| `/en/design-system` | Sistema de diseño |
+
+---
+
+## 🧰 Comandos
+
+`dev` y `build` necesitan en `.env` las variables `PUBLIC_ACCESS_KEY_EMAIL`, `PUBLIC_ACCESS_KEY` y `PUBLIC_JSON_ENDPOINT`.
+
+```bash
+# Desarrollo
+npm run dev            # servidor local en http://localhost:4321 (también npm start)
+npm run build          # compila el sitio en dist/
+npm run preview        # sirve dist/ para revisar la versión final
+npm run astro check    # comprueba los tipos
+
+# Publicación
+npm run release:test   # simula el próximo release sin publicarlo
+npm run release        # publica el release; normalmente lo ejecuta CI en prod
+npm run deploy         # sube dist/ a la rama gh-pages
+```
 
 ---
 
@@ -120,7 +131,6 @@ Sistema de administración que permite:
 ### Gestión de Contenido
 - 📝 Contenido centralizado en JSON
 - 🌍 Sistema de internacionalización (i18n)
-- 🔄 Actualización dinámica sin rebuild
 
 ### Integración Continua
 - 🤖 Despliegue automatizado con GitHub Actions
