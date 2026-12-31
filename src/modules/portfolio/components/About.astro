@@ -219,7 +219,7 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
 </style>
 
 <script>
-  import { wireDeniedGesture } from "src/shared/utils/deniedGesture";
+  import { wireDeniedGesture } from "../utils/deniedGesture";
 
   const photo = document.getElementById("about-photo");
   if (photo) wireDeniedGesture(photo);

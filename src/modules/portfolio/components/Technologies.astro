@@ -185,7 +185,7 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
 </style>
 
 <script>
-  import { wireDeniedGesture } from "src/shared/utils/deniedGesture";
+  import { wireDeniedGesture } from "../utils/deniedGesture";
 
   document.querySelectorAll<HTMLElement>(".bay").forEach(wireDeniedGesture);
 </script>

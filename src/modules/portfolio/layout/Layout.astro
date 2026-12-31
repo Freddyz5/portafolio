@@ -280,7 +280,7 @@ const { title, image, summary, url, lang, links, activeId } = Astro.props;
 
 	/* ===== Gesto de "acceso denegado" reutilizable (Tecnologías, paso C; y
 		cualquier elemento clicable sin nada que revelar, como la foto de About) =====
-		Estado transitorio disparado por JS (ver src/shared/utils/deniedGesture.ts):
+		Estado transitorio disparado por JS (ver src/modules/portfolio/utils/deniedGesture.ts):
 		debe ganarle a cualquier border-color de hover local sin depender de una
 		carrera de especificidad con el scoping de Astro (ya nos mordió más de una
 		vez) — de ahí el !important puntual, justificado porque es un flash
