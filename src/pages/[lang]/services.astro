@@ -5,8 +5,7 @@
   como projects.astro y cv.astro. Documento aislado: no monta el CRT, la
   terminal ni el cursor de fósforo del portafolio.
 */
-import ServicesLayout from '../../modules/services/layout/ServicesLayout.astro';
-import ServicesPage from '../../modules/services/ServicesPage.astro';
+import { ServicesLayout, ServicesPage } from 'src/modules/services/index.ts';
 import { separateLanguages } from '../../shared/utils/languageSeparator';
 import services from '../../constants/services.json';
 

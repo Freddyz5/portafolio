@@ -1,6 +1,5 @@
 ---
-import Layout from '../../../modules/portfolio/layout/Layout.astro';
-import Portfolio from '../../../modules/portfolio/index.astro';
+import { PortfolioLayout, PortfolioPage } from 'src/modules/portfolio/index.ts';
 import { separateLanguages } from '../../../shared/utils/languageSeparator';
 import resume from '../../../constants/resume.json';
 
@@ -17,12 +16,12 @@ const data = separateLanguages(resume, lang !== 'es' && lang !== 'en' ? 'en' : l
 const basics = data.basics;
 ---
 
-<Layout
+<PortfolioLayout
 	title={`Portfolio de ${basics.name} - ${basics.label}`}
   image={basics.image}
   summary={basics.summary}
   url={basics.url}
   lang={lang}
 >
-	<Portfolio data={data} />
-</Layout>
+	<PortfolioPage data={data} />
+</PortfolioLayout>

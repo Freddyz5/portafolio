@@ -1,6 +1,5 @@
 ---
-import LayoutCV from '../../../../modules/cv/layout/Layout.astro';
-import CV from '../../../../modules/cv/index.astro';
+import { ResumeLayout, ResumePage } from 'src/modules/cv/index.ts';
 import ButtonTranslate from 'src/shared/components/ButtonTranslateCV.astro';
 import { separateLanguages } from '../../../../shared/utils/languageSeparator';
 import resume from '../../../../constants/resume.json';
@@ -18,12 +17,12 @@ const data = separateLanguages(resume, lang !== 'es' && lang !== 'en' ? 'en' : l
 const basics = data.basics;
 ---
 
-<LayoutCV
+<ResumeLayout
   title={`Curriculum de ${basics.name} - ${basics.label}`}
   image={basics.image}
   summary={basics.summary}
   url={basics.url}
 >
   <ButtonTranslate currentLang={lang} />
-  <CV data={data} lang={lang as 'es' | 'en'} />
-</LayoutCV>
+  <ResumePage data={data} lang={lang as 'es' | 'en'} />
+</ResumeLayout>

@@ -1,9 +1,7 @@
 ---
-import Layout from 'src/modules/portfolio/layout/Layout.astro';
+import { PortfolioLayout, ProjectsPage, PROJECT_LINKS } from 'src/modules/portfolio/index.ts';
 import { separateLanguages } from '../../../shared/utils/languageSeparator';
 import resume from '../../../constants/resume.json';
-import ProjectPage from '../../../modules/portfolio/ProjectPage.astro';
-import { PROJECT_LINKS } from '../../../modules/portfolio/layout/constants/links';
 
 export async function getStaticPaths() {
   return [
@@ -26,7 +24,7 @@ const PROJECT_LINKS_ = PROJECT_LINKS.map(link => {
 });
 ---
 
-<Layout
+<PortfolioLayout
   title={`Portfolio de ${basics.name} - ${basics.label}`}
   image={basics.image}
   summary={basics.summary}
@@ -35,5 +33,5 @@ const PROJECT_LINKS_ = PROJECT_LINKS.map(link => {
   links={PROJECT_LINKS_}
   activeId="projects"
 >
-  <ProjectPage data={data} />
-</Layout>
+  <ProjectsPage data={data} />
+</PortfolioLayout>
