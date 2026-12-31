@@ -1,82 +1,120 @@
 ---
-/* Catálogo como registro numerado, no como tarjetas: una fila por servicio. */
+/*
+  Dos bloques grandes (los que llevan `drawing` en services.json) y el resto en
+  filas simples. Sin numerar: no son pasos.
+*/
+import ServiceDrawing from './ServiceDrawing.astro';
+
 interface Service {
   id: string;
-  number: string;
   name: string;
   description: string;
+  drawing?: 'web' | 'system';
 }
 
 interface Props {
   title: string;
   items: Service[];
+  drawingRows: string[];
 }
 
-const { title, items } = Astro.props;
+const { title, items, drawingRows } = Astro.props;
+const featured = items.filter((item) => item.drawing);
+const others = items.filter((item) => !item.drawing);
 ---
 
-<section id="services" class="cl-services">
-  <h2 class="cl-section-title">{title}</h2>
+<section id="services" class="services">
+  <div class="sv-wrap">
+    <h2 class="sv-title">{title}</h2>
 
-  <div class="cl-services__list">
-    {
-      items.map((item) => (
-        <article class="cl-service">
-          <span class="cl-service__number" aria-hidden="true">
-            {item.number}
-          </span>
-          <div>
-            <h3 class="cl-service__name">{item.name}</h3>
-            <p class="cl-service__text">{item.description}</p>
+    <div class="featured">
+      {featured.map((item) => (
+        <article class:list={['block', item.drawing]}>
+          <h3>{item.name}</h3>
+          <p>{item.description}</p>
+          <div class="drawing">
+            <ServiceDrawing kind={item.drawing!} rows={drawingRows} />
           </div>
         </article>
-      ))
-    }
+      ))}
+    </div>
+
+    <div class="others">
+      {others.map((item) => (
+        <article>
+          <h3>{item.name}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
   </div>
 </section>
 
 <style>
-  .cl-services {
-    border-top: var(--cl-rule) solid var(--cl-divider);
+  .services {
+    padding-block: var(--sv-section);
   }
-
-  .cl-services__list {
+  .featured {
     display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .cl-service {
-    display: grid;
-    grid-template-columns: 44px 1fr;
     gap: 16px;
-    padding: var(--cl-pad);
-    border-bottom: var(--cl-rule) solid var(--cl-divider);
+    margin-top: 28px;
   }
-
-  .cl-service:last-child {
-    border-bottom: 0;
+  .block {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 24px 0;
+    border-radius: var(--sv-radius-l);
+    overflow: hidden;
   }
-
-  .cl-service__number {
-    font-family: var(--cl-font-display);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--cl-accent-text);
+  .web {
+    background: var(--sv-blush);
   }
-
-  .cl-service__name {
-    margin: 0 0 6px;
-    font-family: var(--cl-font-display);
-    font-size: 16px;
+  .system {
+    background: var(--sv-mist);
+  }
+  h3 {
+    font-size: 1.375rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .block h3 {
+    font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem);
+  }
+  p {
+    margin-top: 8px;
+    max-width: 34em;
+    text-wrap: pretty;
+  }
+  /* El dibujo se apoya en el borde de abajo, como la captura en el mostrador. */
+  .drawing {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 28px;
+  }
+  .others {
+    margin-top: 32px;
+  }
+  .others article {
+    padding-block: 20px;
+    border-top: 1px solid var(--sv-line);
   }
 
-  .cl-service__text {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--cl-muted);
-    text-wrap: pretty;
+  @media (min-width: 901px) {
+    .featured {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .block {
+      padding: 40px 40px 0;
+    }
+    .others {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
   }
 </style>

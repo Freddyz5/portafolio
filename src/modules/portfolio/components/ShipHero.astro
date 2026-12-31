@@ -1,22 +1,82 @@
 ---
 interface Props {
   lang?: 'es' | 'en' | string;
-  extraSeconds?: number;
 }
 
-const { lang = 'es', extraSeconds = 0.5 } = Astro.props;
+const { lang = 'es' } = Astro.props;
+
+const bootLines = lang === 'en'
+  ? ["INITIALIZING SYSTEM…", "> mounting filesystem ..", "> mounting filesystem ......", "> mounting filesystem ...... ok", "> system ready. WELCOME."]
+  : ["INICIANDO SISTEMA…", "> montando sistema de archivos ..", "> montando sistema de archivos ......", "> montando sistema de archivos ...... ok", "> sistema listo. BIENVENIDO."];
 ---
 
-<div class="ship-hero" aria-hidden="true" data-lang={lang} data-extra-seconds={extraSeconds}>
-	<canvas class="ship-hero__canvas"></canvas>
-	<!-- Pantalla de carga a pantalla completa: aire de "arranque del sistema" -->
-	<div class="ship-hero__fallback" data-state="loading">
-		<div class="ship-hero__boot">
-			<span class="ship-hero__mark glow-red">◈ HLCS</span>
-			<div class="ship-hero__bar"><span class="ship-hero__fill"></span></div>
-			<span class="ship-hero__msg"></span>
-		</div>
+<!--
+  Pantalla de arranque. Es puro ambiente: no espera a la nave ni a ninguna
+  descarga. Está oculta por CSS y solo este script (en línea, corre antes de
+  pintarla) la enciende, así que sin JavaScript nunca tapa la página. Sale una
+  vez por sesión, dura 1,5 s como máximo y se salta con un toque o Escape.
+  No aparece si se llega a una sección (#contact) o con movimiento reducido.
+-->
+<script is:inline define:vars={{ bootLines }}>
+	(() => {
+		const root = document.documentElement;
+		let seen = false;
+		try {
+			seen = sessionStorage.getItem("hlcs-boot") === "1";
+			sessionStorage.setItem("hlcs-boot", "1");
+		} catch (e) {}
+		if (seen || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+		const VISIBLE_MS = 1200; // + 300 ms de fundido = 1,5 s
+		root.dataset.boot = "on";
+
+		let line = 0;
+		let timer = 0;
+		let rotation = 0;
+		const start = () => {
+			if (timer) return;
+			timer = setTimeout(dismiss, VISIBLE_MS);
+			rotation = setInterval(() => {
+				const msg = document.querySelector(".boot__msg");
+				if (msg && line < bootLines.length) msg.textContent = bootLines[line++];
+			}, VISIBLE_MS / (bootLines.length + 1));
+		};
+
+		const dismiss = () => {
+			clearInterval(rotation);
+			clearTimeout(timer);
+			removeEventListener("pointerdown", dismiss);
+			removeEventListener("keydown", onKey);
+			root.dataset.boot = "off";
+			timer = -1;
+		};
+		const onKey = (e) => {
+			if (e.key === "Escape") dismiss();
+		};
+		// El tiempo cuenta desde el primer pintado, no desde que llega el HTML: en
+		// un equipo lento se agotaría antes de verse. El tope cubre las pestañas en
+		// segundo plano, que no pintan.
+		try {
+			new PerformanceObserver(start).observe({ type: "paint", buffered: true });
+		} catch (e) {
+			start();
+		}
+		setTimeout(start, 3000);
+		addEventListener("pointerdown", dismiss);
+		addEventListener("keydown", onKey);
+	})();
+</script>
+
+<div class="boot" aria-hidden="true">
+	<div class="boot__inner">
+		<span class="boot__title glow-red"><span class="boot__mark">◈</span> HLCS</span>
+		<div class="boot__bar"><span class="boot__fill"></span></div>
+		<span class="boot__msg"></span>
 	</div>
+</div>
+
+<div class="ship-hero" aria-hidden="true">
+	<canvas class="ship-hero__canvas"></canvas>
 </div>
 
 <script>
@@ -39,8 +99,6 @@ const { lang = 'es', extraSeconds = 0.5 } = Astro.props;
 	// null => canvas transparente (deja ver el fondo oscuro del sitio y el blob
 	// cian del cursor). Un hex (p.ej. 0x151111) pinta un fondo opaco.
 	const BACKGROUND: number | null = null;
-
-	const MSG_INTERVAL_MS = 100; // tiempo que cada mensaje del boot queda visible antes de rotar
 	/* ================================================================= */
 
 	// Ruta del GLB respetando el base path, tolerante a la barra final de BASE_URL.
@@ -48,76 +106,12 @@ const { lang = 'es', extraSeconds = 0.5 } = Astro.props;
 
 	const root = document.querySelector<HTMLElement>(".ship-hero");
 	const canvas = root?.querySelector<HTMLCanvasElement>(".ship-hero__canvas");
-	const fallback = root?.querySelector<HTMLElement>(".ship-hero__fallback");
-	const msg = root?.querySelector<HTMLElement>(".ship-hero__msg");
-	const fill = root?.querySelector<HTMLElement>(".ship-hero__fill");
 
 	// Solo actúa si el componente está en la página.
 	if (root && canvas) {
 		const prefersReduced = window.matchMedia(
 			"(prefers-reduced-motion: reduce)"
 		).matches;
-
-		const isEs = root.dataset.lang !== "en";
-		const extraMs = Math.max(0, Number(root.dataset.extraSeconds) || 0) * 1000;
-
-		const lines = isEs
-			? [
-					"INICIANDO SISTEMA…",
-					// "FR-3D CORE // hardcode labs",
-					"> montando sistema de archivos ..",
-					"> montando sistema de archivos ....",
-					"> montando sistema de archivos ......",
-					"> montando sistema de archivos ...... ok",
-					// "> calibrando fósforo CRT ..",
-					// "> calibrando fósforo CRT ....",
-					// "> calibrando fósforo CRT ......",
-					// "> calibrando fósforo CRT ...... ok",
-					"> sistema listo. BIENVENIDO.",
-			]
-			: [
-					"INITIALIZING SYSTEM…",
-					// "FR-3D CORE // hardcode labs",
-					"> mounting filesystem ..",
-					"> mounting filesystem ....",
-					"> mounting filesystem ......",
-					"> mounting filesystem ...... ok",
-					// "> calibrating CRT phosphor ..",
-					// "> calibrating CRT phosphor ....",
-					// "> calibrating CRT phosphor ......",
-					// "> calibrating CRT phosphor ...... ok",
-					"> system ready. WELCOME.",
-			];
-
-		const setState = (state: "loading" | "error" | "ready") => {
-			fallback?.setAttribute("data-state", state);
-		};
-
-		let msgIndex = 0;
-		let msgIntervalId = 0;
-		const showMessage = (i: number) => {
-			msgIndex = i;
-			if (msg) msg.textContent = lines[i];
-		};
-		const stopRotation = () => {
-			if (msgIntervalId) {
-				window.clearInterval(msgIntervalId);
-				msgIntervalId = 0;
-			}
-		};
-		const startRotation = () => {
-			showMessage(0);
-			msgIntervalId = window.setInterval(() => {
-				if (msgIndex >= lines.length - 1) {
-					stopRotation();
-					return;
-				}
-				showMessage(msgIndex + 1);
-			}, MSG_INTERVAL_MS);
-		};
-
-		setState("loading");
-		startRotation();
 
 		// Recursos a liberar en el cleanup.
 		const geometries: THREE.BufferGeometry[] = [];
@@ -127,32 +121,9 @@ const { lang = 'es', extraSeconds = 0.5 } = Astro.props;
 		let ro: ResizeObserver | null = null;
 		let rafId = 0;
 		let disposed = false;
-		let dismissTimer = 0;
 
-		// Oculta la pantalla de carga (fade-out) y desbloquea el sitio.
-		const dismissBoot = () => {
-			stopRotation();
-			document.removeEventListener("keydown", onKey);
-			setState("ready");
-		};
-		// En error NO dejamos el boot a pantalla completa bloqueando la página:
-		// mostramos el aviso un instante y luego lo ocultamos.
-		const failBoot = (text: string) => {
-			stopRotation();
-			setState("error");
-			if (msg) msg.textContent = text;
-			dismissTimer = window.setTimeout(dismissBoot, 1600);
-		};
-
-		// Único atajo para saltar: Escape (sin botón físico visible).
-		const onKey = (e: KeyboardEvent) => {
-			if (e.key !== "Escape") return;
-			e.preventDefault();
-			clearTimeout(dismissTimer);
-			dismissBoot();
-		};
-		document.addEventListener("keydown", onKey);
-
+		// Sin WebGL o sin modelo, el hero queda completo con nombre y botones:
+		// la nave simplemente no aparece.
 		try {
 			renderer = new THREE.WebGLRenderer({
 				canvas,
@@ -161,8 +132,6 @@ const { lang = 'es', extraSeconds = 0.5 } = Astro.props;
 				powerPreference: "high-performance",
 			});
 		} catch (err) {
-			// Sin WebGL: mostramos el aviso y desbloqueamos el sitio.
-			failBoot("WEBGL NO DISPONIBLE");
 			console.error("[ShipHero] WebGL no disponible:", err);
 		}
 
@@ -244,6 +213,26 @@ const { lang = 'es', extraSeconds = 0.5 } = Astro.props;
 			const speedIdle = ROTATION_SPEED;
 			const speedHover = ROTATION_SPEED * HOVER_SLOWDOWN;
 			let curSpeed = speedIdle;
+
+			// La nave solo se dibuja mientras se ve: fuera de pantalla no gasta batería.
+			let ready = false;
+			let onScreen = true;
+			const updateLoop = () => {
+				const shouldRun = ready && onScreen && !prefersReduced && !disposed;
+				if (shouldRun && !rafId) {
+					clock.getDelta(); // descarta el tiempo en pausa: la nave no da un salto
+					rafId = requestAnimationFrame(animate);
+				} else if (!shouldRun && rafId) {
+					cancelAnimationFrame(rafId);
+					rafId = 0;
+				}
+			};
+			const io = new IntersectionObserver(([entry]) => {
+				onScreen = entry.isIntersecting;
+				updateLoop();
+			});
+			io.observe(canvas);
+
 			const animate = () => {
 				if (disposed) return;
 				rafId = requestAnimationFrame(animate);
@@ -303,22 +292,13 @@ const { lang = 'es', extraSeconds = 0.5 } = Astro.props;
 					camera.lookAt(0, 0, 0);
 
 					applySize();
-					if (fill) fill.style.width = "100%";
-					// La carga real ya terminó: `extraSeconds` es la pausa antes de
-					// ocultar la pantalla (0 = sin pausa, oculta de inmediato).
-					dismissTimer = window.setTimeout(dismissBoot, extraMs);
-
-					if (prefersReduced) render(); // render estático
-					else animate();
+					ready = true;
+					render();
+					root.dataset.ready = "true"; // entra con un fundido (ver CSS)
+					updateLoop();
 				},
-				(evt) => {
-					if (evt.total > 0) {
-						const pct = Math.round((evt.loaded / evt.total) * 100);
-						if (fill) fill.style.width = `${pct}%`;
-					}
-				},
+				undefined,
 				(err) => {
-					failBoot("FALLO DE CARGA · SISTEMA DEGRADADO");
 					console.error("[ShipHero] Error al cargar el GLB:", err);
 				}
 			);
@@ -332,9 +312,7 @@ const { lang = 'es', extraSeconds = 0.5 } = Astro.props;
 				if (disposed) return;
 				disposed = true;
 				cancelAnimationFrame(rafId);
-				clearTimeout(dismissTimer);
-				stopRotation();
-				document.removeEventListener("keydown", onKey);
+				io.disconnect();
 				canvas.removeEventListener("pointerenter", onEnter);
 				canvas.removeEventListener("pointerleave", onLeave);
 				ro?.disconnect();
@@ -342,7 +320,11 @@ const { lang = 'es', extraSeconds = 0.5 } = Astro.props;
 				for (const m of materials) m.dispose();
 				renderer?.dispose();
 			};
-			window.addEventListener("pagehide", cleanup, { once: true });
+			// Si la página va a la caché de retroceso (persisted), no se destruye:
+			// al volver, la nave tiene que seguir ahí.
+			window.addEventListener("pagehide", (e) => {
+				if (!e.persisted) cleanup();
+			});
 			// Astro View Transitions (por si se activan más adelante).
 			document.addEventListener("astro:before-swap", cleanup, { once: true });
 		}
@@ -361,29 +343,38 @@ const { lang = 'es', extraSeconds = 0.5 } = Astro.props;
 		width: 100%;
 		height: 100%;
 	}
-	/* ===== Pantalla de carga a pantalla completa (arranque del sistema) =====
-	   Cubre todo el viewport mientras carga el GLB, dando el aire de que arranca
-	   todo el sistema y no solo la nave. En error se muestra un instante y se
-	   oculta para no bloquear el sitio (ver failBoot en el script). */
-	.ship-hero__fallback {
+	.ship-hero {
+		opacity: 0;
+		transition: opacity 0.6s ease;
+	}
+	.ship-hero[data-ready="true"] {
+		opacity: 1;
+	}
+
+	/* ===== Pantalla de arranque ===== */
+	.boot {
+		display: none;
 		position: fixed;
 		inset: 0;
-		z-index: 5000; /* sobre el overlay CRT (1000) y la nav; bajo el modal móvil (9999) */
-		display: flex;
+		z-index: 5000; /* sobre el overlay CRT (1000), la nav y la terminal (900) */
 		align-items: center;
 		justify-content: center;
 		background: var(--bg-field);
 		font-family: var(--font-terminal);
-		/* fade-out: primero la opacidad, luego se oculta (visibility con retardo) */
-		transition: opacity 0.55s ease, visibility 0s linear 0.55s;
+		transition:
+			opacity 0.3s ease,
+			visibility 0s linear 0.3s;
 	}
-	.ship-hero__fallback[data-state="ready"] {
+	:global(html[data-boot]) .boot {
+		display: flex;
+	}
+	:global(html[data-boot="off"]) .boot {
 		opacity: 0;
 		visibility: hidden;
 		pointer-events: none;
 	}
 	/* Scanlines + viñeta propias: refuerzan el aire de terminal en el boot. */
-	.ship-hero__fallback::before {
+	.boot::before {
 		content: "";
 		position: absolute;
 		inset: 0;
@@ -400,7 +391,7 @@ const { lang = 'es', extraSeconds = 0.5 } = Astro.props;
 				color-mix(in srgb, var(--bg-field) 85%, transparent) 100%
 			);
 	}
-	.ship-hero__boot {
+	.boot__inner {
 		position: relative;
 		z-index: 1;
 		display: flex;
@@ -410,48 +401,36 @@ const { lang = 'es', extraSeconds = 0.5 } = Astro.props;
 		padding: 2rem;
 		text-align: center;
 	}
-	.ship-hero__mark {
+	.boot__title {
 		font-family: var(--font-display);
-		font-size: clamp(1.75rem, 5vw, 2.75rem);
+		font-size: var(--fs-display);
 		letter-spacing: 0.35em;
 	}
-	.ship-hero__bar {
+	.boot__mark {
+		display: inline-block;
+		letter-spacing: 0;
+	}
+	.boot__bar {
 		width: min(70vw, 340px);
 		height: 4px;
 		background: color-mix(in srgb, var(--red-glow) 15%, transparent);
-		border: 1px solid var(--red-muted);
 		overflow: hidden;
 	}
-	.ship-hero__fill {
+	.boot__fill {
 		display: block;
-		width: 0%;
 		height: 100%;
 		background: var(--red-glow);
-		box-shadow: 0 0 8px var(--red-glow);
-		transition: width 0.25s ease;
+		transform-origin: left;
+		animation: boot-fill 1.1s var(--ease-out) both;
 	}
-	.ship-hero__msg {
-		font-size: var(--fs-body);
-		letter-spacing: 0.2em;
+	@keyframes boot-fill {
+		from { transform: scaleX(0); }
+	}
+	.boot__msg {
+		font-size: var(--fs-lead);
+		letter-spacing: 0.02em;
 		color: var(--amber-glow);
 		text-shadow: var(--text-glow-amber);
 		min-height: 1.6em;
-	}
-	.ship-hero__fallback[data-state="error"] .ship-hero__msg {
-		color: var(--red-glow);
-		text-shadow: var(--text-glow-red);
-	}
-	.ship-hero__fallback[data-state="error"] .ship-hero__fill {
-		background: var(--red-accent);
-		box-shadow: none;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.ship-hero__fallback {
-			transition: opacity 0.2s ease, visibility 0s linear 0.2s;
-		}
-		.ship-hero__fill {
-			transition: none;
-		}
 	}
 </style>

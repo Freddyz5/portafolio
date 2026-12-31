@@ -79,7 +79,7 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
     flex-direction: column;
     gap: 0.9rem;
     padding: 1.1rem 1.2rem;
-    border-radius: 5px;
+    border-radius: var(--radius-s);
     background-color: var(--bg-base);
     cursor: pointer;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -111,26 +111,30 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
   }
   .bay-tag {
     font-family: var(--font-terminal);
-    font-size: 1.05rem;
+    font-size: var(--fs-lead);
     letter-spacing: 0.05em;
     white-space: nowrap;
   }
   .bay--primary .bay-chips {
-    font-size: 1.05rem;
+    font-size: var(--fs-lead);
   }
   .bay-note {
     margin-top: auto;
     font-size: var(--fs-meta);
     letter-spacing: 0.03em;
-    color: var(--red-muted);
+    color: var(--red-text);
   }
   /* Hover mínimo: solo intensifica su propio borde rojo — no toma prestado el
      cian (esa señal es "hay datos", y una bahía no revela nada). Sin elevación.
      El anillo de foco por teclado lo pone .denied-target (Layout.astro):
      el borde/glow de aquí es sutil a propósito, no alcanza solo como indicador. */
-  .bay--primary:hover,
   .bay--primary:has(:focus-visible) {
     border-color: var(--red-glow);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bay--primary:hover {
+      border-color: var(--red-glow);
+    }
   }
 
   /* ===== Bahías secundarias ===== */
@@ -139,10 +143,14 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
   }
   /* Hover mínimo: solo borde cian + glow sutil, sin elevación ni repintado.
      El anillo de foco por teclado lo aporta .denied-target. */
-  .bay--secondary:hover,
   .bay--secondary:has(:focus-visible) {
     border-color: var(--cyan-glow);
-    box-shadow: 0 0 6px color-mix(in srgb, var(--cyan-glow) 30%, transparent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bay--secondary:hover {
+      border-color: var(--cyan-glow);
+      box-shadow: 0 0 6px color-mix(in srgb, var(--cyan-glow) 30%, transparent);
+    }
   }
   .bay--secondary h3 {
     font-family: var(--font-display);
@@ -156,10 +164,7 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
     font-family: var(--font-body);
     font-size: var(--fs-meta);
     letter-spacing: 0.1em;
-    color: var(--red-muted);
-  }
-  .bay--secondary .bay-chips {
-    font-size: 0.9rem;
+    color: var(--red-text);
   }
 
   /* El shake de "acceso denegado" (.denied/.denied-msg + @keyframes

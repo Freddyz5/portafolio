@@ -10,15 +10,15 @@ export async function getStaticPaths() {
   ];
 }
 
-const { lang } = Astro.params;
+const { lang } = Astro.params as { lang: 'es' | 'en' };
 
 const data = separateLanguages(resume, lang !== 'es' && lang !== 'en' ? 'en' : lang) as any;
 const basics = data.basics;
 ---
 
 <PortfolioLayout
-	title={`Portfolio de ${basics.name} - ${basics.label}`}
-  image={basics.image}
+	title={`${lang === 'es' ? 'Portafolio' : 'Portfolio'} · ${basics.name} - ${basics.label}`}
+  image={`og/portfolio-${lang}.jpg`}
   summary={basics.summary}
   url={basics.url}
   lang={lang}

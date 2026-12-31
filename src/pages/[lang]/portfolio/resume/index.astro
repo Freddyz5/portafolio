@@ -1,5 +1,5 @@
 ---
-import { ButtonTranslate, ResumeLayout, ResumePage } from 'src/modules/resume';
+import { ButtonTranslate, condenseResume, ResumeLayout, ResumePage } from 'src/modules/resume';
 import { separateLanguages } from '../../../../shared/utils/languageSeparator';
 import resume from 'src/content/resume.json';
 
@@ -10,18 +10,19 @@ export async function getStaticPaths() {
   ];
 }
 
-const { lang } = Astro.params;
+const { lang } = Astro.params as { lang: 'es' | 'en' };
 
 const data = separateLanguages(resume, lang !== 'es' && lang !== 'en' ? 'en' : lang) as any;
 const basics = data.basics;
 ---
 
 <ResumeLayout
-  title={`Curriculum de ${basics.name} - ${basics.label}`}
-  image={basics.image}
+  title={`${lang === 'es' ? 'Currículum' : 'Resume'} · ${basics.name} - ${basics.label}`}
+  image={`og/portfolio-${lang}.jpg`}
   summary={basics.summary}
   url={basics.url}
+  lang={lang}
 >
   <ButtonTranslate currentLang={lang} />
-  <ResumePage data={data} lang={lang as 'es' | 'en'} />
+  <ResumePage data={condenseResume(data)} lang={lang} />
 </ResumeLayout>

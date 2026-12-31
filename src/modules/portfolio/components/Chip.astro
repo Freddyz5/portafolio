@@ -4,20 +4,19 @@ interface Props {
   color?: string;
 }
 
-const { text, color = 'var(--red-muted)' } = Astro.props;
+const { text, color = 'var(--red-text)' } = Astro.props;
 ---
 
-<span>
+<span style={`--chip-color: ${color}`}>
   {text}
 </span>
 
-<style define:vars={{ color }}>
+<style>
   span {
-    color: var(--chip-color, var(--red-muted));
-    font-size: 0.75em;
-    border: 2px solid var(--chip-color, var(--red-muted));
-    border-radius: 3px;
+    color: var(--chip-color);
+    font-size: max(var(--fs-meta), 0.75em);
+    border: 1px solid color-mix(in srgb, var(--chip-color) 50%, transparent);
+    border-radius: var(--radius-s);
     padding: 0.2em 0.6em;
-    transition: color 0.3s ease, border-color 0.3s ease;
   }
 </style>

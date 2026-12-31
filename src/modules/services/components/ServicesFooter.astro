@@ -1,39 +1,95 @@
 ---
+/*
+  La puerta al portafolio: la página termina a oscuras, que es donde empieza la
+  otra. Es para quien busca el perfil técnico. El rombo viaja hasta el del
+  portafolio al cruzar (view transition; el otro extremo está en su Layout).
+*/
+import BrandMark from './BrandMark.astro';
+
 interface Props {
+  lead: string;
+  label: string;
+  hint: string;
+  href: string;
   brand: string;
   year: number;
   backToTop: string;
 }
 
-const { brand, year, backToTop } = Astro.props;
+const { lead, label, hint, href, brand, year, backToTop } = Astro.props;
 ---
 
-<footer class="cl-footer">
-  <span>&copy; {year} {brand}</span>
-  <a class="cl-footer__link" href="#top">{backToTop} &#8593;</a>
+<footer class="footer">
+  <div class="sv-wrap">
+    <a class="door" href={href}>
+      <span class="text">
+        <span>{lead}</span>
+        <span class="label">{label}</span>
+        <span>{hint}</span>
+      </span>
+      <span class="door-mark"><BrandMark size={44} /></span>
+    </a>
+    <div class="legal">
+      <span>&copy; {year} {brand}</span>
+      <a class="sv-link" href="#top">{backToTop}</a>
+    </div>
+  </div>
 </footer>
 
 <style>
-  .cl-footer {
+  .footer {
+    background: var(--sv-night);
+    color: var(--sv-blush);
+  }
+  .footer :focus-visible {
+    outline-color: var(--sv-blush);
+  }
+  .door {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 44px 36px;
+    text-decoration: none;
+  }
+  .text {
+    display: grid;
+    gap: 6px;
+  }
+  .label {
+    font-family: var(--sv-font-brand);
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: underline 1px;
+    text-underline-offset: 6px;
+  }
+  .door-mark {
+    display: flex;
+    view-transition-name: hlcs-mark;
+    transition: transform var(--sv-press);
+  }
+  .door:active .door-mark {
+    transform: scale(0.94);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .door:hover .label {
+      text-decoration-thickness: 2px;
+    }
+  }
+  .legal {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 18px var(--cl-pad);
-    border-top: var(--cl-rule) solid var(--cl-divider);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--cl-muted);
+    gap: 4px 20px;
+    padding-block: 12px 20px;
+    border-top: 1px solid rgb(255 227 222 / 0.2);
+    font-size: 1rem;
   }
-
-  .cl-footer__link {
-    color: var(--cl-muted);
-    text-decoration: none;
-  }
-
-  .cl-footer__link:hover {
-    color: var(--cl-ink);
+  @media (prefers-reduced-motion: reduce) {
+    .door:active .door-mark {
+      transform: none;
+    }
   }
 </style>

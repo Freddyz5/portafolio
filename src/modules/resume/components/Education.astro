@@ -70,4 +70,26 @@ const { education, lang } = Astro.props;
       text-align: right;
     }
   }
+
+  @media print {
+    ul {
+      gap: 0.3rem;
+    }
+    /* Centro, título y fecha en una sola línea. */
+    article {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    header {
+      display: contents;
+    }
+    footer {
+      flex: 1;
+    }
+    time {
+      order: 1;
+      min-width: 0;
+    }
+  }
 </style>

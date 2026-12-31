@@ -1,7 +1,7 @@
 ---
 /*
   ============================================================================
-  HLCS · Sistema de diseño — página pública secundaria (paso 7)
+  HLCS · Sistema de diseño — página pública secundaria
   ============================================================================
   Esta página NO redibuja ni hardcodea el sistema: se alimenta de los tokens y
   componentes REALES del sitio, para que sea imposible que se desincronice.
@@ -12,9 +12,9 @@
     el swatch y su etiqueta cambian solos.
   · El ejemplo de botón importa y renderiza el ButtonGlitch.astro REAL.
   · Las fuentes (Orbitron / IBM Plex Mono / VT323) y las utilidades .glow-*
-    son las declaradas globalmente en el Layout (paso 4).
+    son las declaradas globalmente en el Layout.
 
-  Fuente escrita de referencia: DESIGN_SYSTEM.md en el repo.
+  Fuente escrita de referencia: DesignSystem.md en el repo.
   Alcance aditivo: esta página solo USA el resto del sitio, no lo modifica.
   ============================================================================
 */
@@ -62,8 +62,9 @@ const t = {
         swatches: [
           { token: '--red-glow', role: es ? 'Identidad, acción, alerta — el rojo que enciende' : 'Identity, action, alert — the red that ignites' },
           { token: '--red-core', role: es ? 'Texto sobre fondo oscuro (blanco cálido)' : 'Text on dark background (warm near-white)' },
-          { token: '--red-accent', role: es ? 'Profundidad y estados hover' : 'Depth and hover states' },
-          { token: '--red-muted', role: es ? 'Bordes y rejillas apagadas' : 'Muted borders and grids' },
+          { token: '--red-text', role: es ? 'Texto secundario rojo: cargos, fechas, códigos' : 'Secondary red text: roles, dates, codes' },
+          { token: '--red-accent', role: es ? 'Profundidad y estados hover — nunca texto' : 'Depth and hover states — never text' },
+          { token: '--red-muted', role: es ? 'Bordes y rejillas apagadas — nunca texto' : 'Muted borders and grids — never text' },
         ],
       },
       {
@@ -78,23 +79,24 @@ const t = {
       {
         name: es ? 'Ámbar · señal' : 'Amber · signal',
         swatches: [
-          { token: '--amber-glow', role: es ? 'Señal — cursor, boot, advertencias (uso real en pasos posteriores)' : 'Signal — cursor, boot, warnings (real use in later steps)' },
+          { token: '--amber-glow', role: es ? 'Señal — cursor, terminal, boot, avisos' : 'Signal — cursor, terminal, boot, warnings' },
           { token: '--amber-core', role: es ? 'Resaltado suave de señal' : 'Soft signal highlight' },
         ],
       },
     ],
     proportion: es ? 'Proporción de uso' : 'Usage proportion',
     proportionNote: es
-      ? '~74 % fondo · 15 % rojo · 8 % cian · 3 % ámbar. El color es la excepción, no la norma.'
-      : '~74% background · 15% red · 8% cyan · 3% amber. Color is the exception, not the norm.',
+      ? '~74 % fondo · 15 % cian · 8 % rojo · 3 % ámbar. El color es la excepción, no la norma.'
+      : '~74% background · 15% cyan · 8% red · 3% amber. Color is the exception, not the norm.',
   },
   bg: {
     heading: es ? 'Fondo' : 'Background',
     lead: es
-      ? 'Una rampa cálida de tres pasos. Todo parte del reposo oscuro.'
-      : 'A warm three-step ramp. Everything starts from dark rest.',
+      ? 'Una rampa cálida de tres pasos, más una banda para separar secciones. Todo parte del reposo oscuro.'
+      : 'A warm three-step ramp, plus a band to separate sections. Everything starts from dark rest.',
     steps: [
       { token: '--bg-field', role: es ? 'Campo más profundo — viñeta, bordes' : 'Deepest field — vignette, edges' },
+      { token: '--bg-band', role: es ? 'Banda alterna entre secciones' : 'Alternate band between sections' },
       { token: '--bg-base', role: es ? 'Fondo base del cuerpo' : 'Body base background' },
       { token: '--bg-raised', role: es ? 'Superficies elevadas — paneles, tarjetas' : 'Raised surfaces — panels, cards' },
     ],
@@ -212,19 +214,19 @@ const t = {
       {
         level: es ? 'Bajo' : 'Low',
         section: es ? 'Tecnologías' : 'Technologies',
-        hover: es ? 'resaltar + shake al click' : 'highlight + shake on click',
-        click: es ? 'nada que revelar' : 'nothing to reveal',
+        hover: es ? 'solo el borde, sin elevación' : 'border only, no lift',
+        click: es ? 'shake: nada que revelar' : 'shake: nothing to reveal',
       },
     ],
     shakeHeading: es ? 'Shake de "acceso denegado"' : '"Access denied" shake',
     shakeBody: es
-      ? 'Gesto para un click sin destino (Tecnologías, paso C): la bahía se sacude, como una clave incorrecta.'
-      : 'A gesture for a click with no destination (Technologies, step C): the bay shakes, like a wrong password.',
+      ? 'Gesto para un click sin destino (Tecnologías y la foto): la bahía se sacude, como una clave incorrecta.'
+      : 'A gesture for a click with no destination (Technologies and the photo): the bay shakes, like a wrong password.',
     shakeButton: es ? 'INTENTAR_ACCESO' : 'ATTEMPT_ACCESS',
   },
   footerNote: es
-    ? 'Fuente escrita: DESIGN_SYSTEM.md · Esta página se sincroniza sola con los tokens del sitio.'
-    : 'Written source: DESIGN_SYSTEM.md · This page stays in sync with the site tokens on its own.',
+    ? 'Fuente escrita: DesignSystem.md · Esta página se sincroniza sola con los tokens del sitio.'
+    : 'Written source: DesignSystem.md · This page stays in sync with the site tokens on its own.',
 };
 ---
 
@@ -281,8 +283,8 @@ const t = {
       <h3 class="ds-h3">{t.color.proportion}</h3>
       <div class="ds-proportion-bar" role="img" aria-label={t.color.proportionNote}>
         <span class="ds-prop-seg" style="flex: 74; background: var(--bg-raised);"><i>74</i></span>
-        <span class="ds-prop-seg" style="flex: 15; background: var(--red-glow);"><i>15</i></span>
-        <span class="ds-prop-seg" style="flex: 8; background: var(--cyan-glow);"><i>8</i></span>
+        <span class="ds-prop-seg" style="flex: 15; background: var(--cyan-glow);"><i>15</i></span>
+        <span class="ds-prop-seg" style="flex: 8; background: var(--red-glow);"><i>8</i></span>
         <span class="ds-prop-seg" style="flex: 3; background: var(--amber-glow);"><i>3</i></span>
       </div>
       <p class="ds-meta">{t.color.proportionNote}</p>
@@ -436,15 +438,15 @@ const t = {
 
     <div class="ds-buttons">
       <div class="ds-button-cell">
-        <ButtonGlitch text="INICIAR" variant="primary" width="auto" />
+        <ButtonGlitch text={es ? 'INICIAR' : 'START'} variant="primary" width="auto" />
         <span class="ds-meta">{t.components.primary}</span>
       </div>
       <div class="ds-button-cell">
-        <ButtonGlitch text="CONSULTAR" variant="secondary" width="auto" />
+        <ButtonGlitch text={es ? 'CONSULTAR' : 'QUERY'} variant="secondary" width="auto" />
         <span class="ds-meta">{t.components.secondary}</span>
       </div>
       <div class="ds-button-cell">
-        <ButtonGlitch text="BLOQUEADO" variant="primary" width="auto" disabled={true} />
+        <ButtonGlitch text={es ? 'BLOQUEADO' : 'LOCKED'} variant="primary" width="auto" disabled={true} />
         <span class="ds-meta">{t.components.disabled}</span>
       </div>
     </div>
@@ -452,7 +454,7 @@ const t = {
     <div class="ds-prompt">
       <h3 class="ds-h3">{t.components.promptHeading}</h3>
       <p>{t.components.promptBody}</p>
-      <p class="ds-prompt-line"><span class="glow-amber">&gt;</span> REGISTRO_PERSONAL</p>
+      <p class="ds-prompt-line"><span class="glow-red">&gt;</span> {es ? 'REGISTRO_PERSONAL' : 'PERSONAL_RECORD'}</p>
     </div>
   </section>
 
@@ -504,7 +506,7 @@ const t = {
     });
   }
 
-  // Shake de "acceso denegado" (demo) — mismo patrón que reusará Tecnologías (paso C).
+  // Shake de "acceso denegado" (demo) — mismo gesto que Tecnologías.
   const bay = document.getElementById('ds-shake-trigger');
   if (bay) {
     bay.addEventListener('click', () => bay.classList.add('denied'));
@@ -628,7 +630,7 @@ const t = {
   }
   .ds-card {
     background: var(--bg-raised);
-    border-radius: 10px;
+    border-radius: var(--radius-m);
     padding: 1.5rem;
     border: 1px solid transparent;
   }
@@ -649,14 +651,14 @@ const t = {
     align-items: center;
     gap: 0.85rem;
     background: var(--bg-raised);
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     padding: 0.75rem;
   }
   .ds-swatch-chip {
     flex: 0 0 auto;
     width: 44px;
     height: 44px;
-    border-radius: 6px;
+    border-radius: var(--radius-s);
     border: 1px solid color-mix(in srgb, var(--cream) 20%, transparent);
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
   }
@@ -683,7 +685,7 @@ const t = {
   .ds-proportion-bar {
     display: flex;
     height: 44px;
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--red-muted) 40%, transparent);
     margin-bottom: 0.75rem;
@@ -711,11 +713,11 @@ const t = {
     gap: 0.85rem;
     background: var(--bg-raised);
     padding: 0.6rem 0.85rem;
-    border-radius: 8px;
+    border-radius: var(--radius-m);
   }
   .ds-ramp-fill {
     height: 40px;
-    border-radius: 6px;
+    border-radius: var(--radius-s);
     border: 1px solid color-mix(in srgb, var(--cream) 15%, transparent);
   }
   .ds-ramp-step .ds-swatch-role { grid-column: 1 / -1; }
@@ -728,7 +730,7 @@ const t = {
     gap: 1.25rem;
     background: var(--bg-raised);
     padding: 1rem 1.25rem;
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     flex-wrap: wrap;
   }
   .ds-voice-sample {
@@ -760,7 +762,7 @@ const t = {
     padding: 1rem 1.25rem;
     background: var(--bg-raised);
     border-left: 3px solid var(--red-glow);
-    border-radius: 4px;
+    border-radius: var(--radius-s);
     color: color-mix(in srgb, var(--red-core) 90%, transparent);
   }
 
@@ -771,7 +773,7 @@ const t = {
     gap: 2rem;
     padding: 2rem 1.25rem;
     background: var(--bg-field);
-    border-radius: 10px;
+    border-radius: var(--radius-m);
     font-family: var(--font-display);
     font-size: var(--fs-title);
     letter-spacing: 0.08em;
@@ -782,7 +784,7 @@ const t = {
     margin-top: 0.85rem;
     background: var(--bg-field);
     border: 1px solid color-mix(in srgb, var(--cyan-muted) 60%, transparent);
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     padding: 1rem 1.25rem;
     overflow-x: auto;
   }
@@ -805,17 +807,17 @@ const t = {
     color: var(--cyan-glow);
     background: var(--bg-raised);
     border: 2px solid var(--cyan-glow);
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     padding: 0.7em 1.2em;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: background-color var(--dur-ui) ease, box-shadow var(--dur-ui) ease;
     margin-bottom: 0.75rem;
   }
-  .ds-toggle:hover,
-  .ds-toggle:focus-visible {
-    background: color-mix(in srgb, var(--cyan-glow) 15%, transparent);
-    box-shadow: 0 0 18px var(--cyan-accent);
-    outline: none;
+  @media (hover: hover) and (pointer: fine) {
+    .ds-toggle:hover {
+      background: color-mix(in srgb, var(--cyan-glow) 15%, transparent);
+      box-shadow: 0 0 18px var(--cyan-accent);
+    }
   }
   .ds-toggle:focus-visible { outline: 2px solid var(--cyan-core); outline-offset: 2px; }
   .ds-toggle-dot {
@@ -825,8 +827,8 @@ const t = {
     background: var(--cyan-glow);
     box-shadow: 0 0 10px var(--cyan-glow);
   }
-  .ds-toggle[aria-pressed="false"] { color: var(--red-muted); border-color: var(--red-muted); }
-  .ds-toggle[aria-pressed="false"] .ds-toggle-dot { background: var(--red-muted); box-shadow: none; }
+  .ds-toggle[aria-pressed="false"] { color: var(--red-text); border-color: var(--red-text); }
+  .ds-toggle[aria-pressed="false"] .ds-toggle-dot { background: var(--red-text); box-shadow: none; }
 
   /* ---- Jerarquía ---- */
   .ds-checklist { list-style: none; display: grid; gap: 0.85rem; counter-reset: none; }
@@ -836,7 +838,7 @@ const t = {
     gap: 1rem;
     background: var(--bg-raised);
     padding: 0.85rem 1.1rem;
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     color: color-mix(in srgb, var(--red-core) 90%, transparent);
   }
   .ds-checklist-num {
@@ -860,7 +862,7 @@ const t = {
     position: relative;
     max-width: 340px;
     background: var(--bg-raised);
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     padding: 1.1rem 1.25rem;
     margin-top: 1rem;
     display: flex;
@@ -883,7 +885,7 @@ const t = {
     font-weight: 600;
     color: var(--red-core);
     cursor: pointer;
-    transition: color 0.3s ease;
+    transition: color var(--dur-ui) ease;
   }
 
   .ds-levels { list-style: none; display: grid; gap: 0.85rem; margin-top: 1rem; }
@@ -893,7 +895,7 @@ const t = {
     gap: 0.3rem;
     background: var(--bg-raised);
     padding: 0.85rem 1.1rem;
-    border-radius: 8px;
+    border-radius: var(--radius-m);
   }
   .ds-level-head { display: flex; align-items: baseline; gap: 0.6rem; }
   .ds-level-tag {
@@ -921,15 +923,15 @@ const t = {
     color: var(--cyan-glow);
     background: var(--bg-raised);
     border: 2px solid var(--cyan-glow);
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     padding: 0.7em 1.2em;
     cursor: pointer;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color var(--dur-ui) ease, box-shadow var(--dur-ui) ease;
   }
-  .ds-bay:hover,
-  .ds-bay:focus-visible {
-    box-shadow: 0 0 14px var(--cyan-accent);
-    outline: none;
+  @media (hover: hover) and (pointer: fine) {
+    .ds-bay:hover {
+      box-shadow: 0 0 14px var(--cyan-accent);
+    }
   }
   .ds-bay.denied {
     animation: ds-denied-shake 0.35s ease;
@@ -969,7 +971,7 @@ const t = {
     margin-top: 0.75rem;
     background: var(--bg-field);
     padding: 0.6rem 1rem;
-    border-radius: 6px;
+    border-radius: var(--radius-s);
     display: inline-block;
   }
 

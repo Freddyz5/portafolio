@@ -28,7 +28,7 @@ const { works, lang } = Astro.props;
             <header>
               <div>
                 <h3>
-                  <a href={url} title={`Ver ${name}`} target="_blank">
+                  <a href={url} target="_blank">
                     {name}
                   </a>
                 </h3>
@@ -142,6 +142,11 @@ const { works, lang } = Astro.props;
     gap: 0.3rem;
     list-style-type: circle;
     padding-left: 1rem;
+  }
+
+  /* No se corta un logro, pero la lista sí puede pasar de página: si se
+     protege entera, salta completa y deja media hoja en blanco. */
+  footer .highlights li {
     break-inside: avoid;
   }
 
@@ -151,7 +156,13 @@ const { works, lang } = Astro.props;
     gap: 0.3rem;
     list-style-type: square;
     padding-left: 1rem;
-    break-inside: avoid;
+  }
+
+  header,
+  .teamName,
+  .teamRole,
+  .teamStack {
+    break-after: avoid;
   }
 
   .teamName {
@@ -169,12 +180,21 @@ const { works, lang } = Astro.props;
   .teamStack {
     margin: 0;
     font-size: 0.8rem;
-    color: #777;
+    color: #555;
   }
 
   @media (width <= 700px) {
     time {
       text-align: right;
+    }
+  }
+
+  @media print {
+    .works {
+      gap: 0.9rem;
+    }
+    header {
+      margin-bottom: 0.4rem;
     }
   }
 </style>

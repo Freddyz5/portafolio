@@ -21,7 +21,7 @@ const { basics, works, projects, education, certificates, skills, languages } = 
 
 <>
   <main>
-    <Hero basics={basics} />
+    <Hero basics={basics} lang={lang} />
     <About summary={basics.summary} />
     <Experience works={works} lang={lang} />
     <Projects projects={projects} lang={lang} />
@@ -44,6 +44,13 @@ const { basics, works, projects, education, certificates, skills, languages } = 
   @media (width <= 700px) {
     main {
       padding: 1rem;
+    }
+  }
+
+  /* El margen lo pone @page; sin esto se sumarían los dos. */
+  @media print {
+    main {
+      padding: 0;
     }
   }
 </style>

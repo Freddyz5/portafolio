@@ -2,7 +2,7 @@
 /*
   Landing comercial para prospectos (no reclutadores), pensada para escanearse
   por QR desde el celular. Un solo archivo genera /es/services y /en/services,
-  como projects.astro y cv.astro. Documento aislado: no monta el CRT, la
+  como projects.astro. Documento aislado: no monta el CRT, la
   terminal ni el cursor de fósforo del portafolio.
 */
 import { ServicesLayout, ServicesPage } from 'src/modules/services';
@@ -17,7 +17,10 @@ const { lang } = Astro.params as { lang: 'es' | 'en' };
 const language = lang === 'en' ? 'en' : 'es';
 
 const data = separateLanguages(services, language) as any;
-const url = new URL(`${import.meta.env.BASE_URL}${language}/services`, Astro.site ?? 'https://freddyz5.github.io').href;
+const other = language === 'es' ? 'en' : 'es';
+const alternateHref = `${import.meta.env.BASE_URL}${other}/services`;
+const url = new URL(`${import.meta.env.BASE_URL}${language}/services`, Astro.site).href;
+const alternateUrl = new URL(alternateHref, Astro.site).href;
 const year = new Date().getFullYear();
 ---
 
@@ -26,6 +29,8 @@ const year = new Date().getFullYear();
   description={data.meta.description}
   lang={language}
   url={url}
+  alternateUrl={alternateUrl}
+  image={`og/services-${language}.jpg`}
 >
-  <ServicesPage data={data} year={year} lang={language} />
+  <ServicesPage data={data} year={year} lang={language} alternateHref={alternateHref} />
 </ServicesLayout>

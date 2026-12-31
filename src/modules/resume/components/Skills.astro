@@ -35,4 +35,10 @@ const { skills, lang, isDev = true } = Astro.props;
     color: #444;
     font-weight: bold;
   }
+
+  @media print {
+    .skills {
+      gap: 0.25rem;
+    }
+  }
 </style>

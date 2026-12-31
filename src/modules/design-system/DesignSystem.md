@@ -1,6 +1,6 @@
 # DESIGN_SYSTEM · HLCS (Hardcode Labs Computer Systems)
 
-> **Fuente de verdad** de la identidad visual del portafolio de Freddy Tacuri.
+> **Fuente de verdad** de la identidad visual del portafolio de Freddy Tacuri. Las secciones 00–09 son del portafolio; Services tiene la suya en la 10.
 > Cualquier página o componente nuevo se construye siguiendo estas reglas.
 > Estética: terminal de película de los 80 (referencia: Alien), CRT de fósforo.
 >
@@ -28,17 +28,18 @@ Asigna los colores por lo que *significan* y no tendrás que adivinar.
 | Token | Hex | Uso |
 |---|---|---|
 | `--red-glow` | `#FF2D0F` | Nombre, headings, prompt `>`, CTA principal, alertas |
-| `--red-accent` | `#BF0600` | Bordes, estados intermedios |
-| `--red-muted` | `#893F3B` | La mayoría del rojo en pantalla (tenue) |
+| `--red-text` | `#C4736D` | Texto secundario rojo: subtítulos, cargos, fechas, códigos (5:1 o más sobre los tres fondos) |
+| `--red-accent` | `#BF0600` | Bordes, estados intermedios. **Nunca texto** (2,9:1) |
+| `--red-muted` | `#893F3B` | Bordes y rejillas. **Nunca texto** (2,4–2,8:1) |
 | `--red-core` | `#FFE3DE` | Texto sobre fondo rojo / fill claro |
 
-**Regla:** máximo **1–2 elementos en rojo brillante por pantalla**. Todo el demás rojo es `muted` o fondo.
+**Regla:** máximo **1–2 elementos en rojo brillante por pantalla**. Todo el demás rojo es `--red-text` si se lee y `--red-muted` si es borde.
 
 ### Cian · datos / nominal — el que más trabaja
 | Token | Hex | Uso |
 |---|---|---|
 | `--cyan-glow` | `#00F7FF` | Links, acentos de datos, estados OK, hover |
-| `--cyan-accent` | `#00B8BF` | Bordes secundarios |
+| `--cyan-accent` | `#00B8BF` | Etiquetas de tecnologías, enlaces en reposo, bordes secundarios |
 | `--cyan-muted` | `#1F4345` | Bordes tenues, divisores |
 | `--cyan-core` | `#E4FBFB` | Texto de lectura de volumen |
 
@@ -65,8 +66,11 @@ El fondo **no es un color, es una rampa de 3 pasos** (da profundidad de CRT). **
 | Token | Hex | Uso |
 |---|---|---|
 | `--bg-field` | `#080404` | Fondo general |
+| `--bg-band` | `#0B0707` | Banda alterna para separar secciones (Acerca de mí) |
 | `--bg-base` | `#151111` | Paneles / cards |
 | `--bg-raised` | `#1F1616` | Elementos elevados |
+
+Auxiliares: `--cream` (borde de las muestras en `/design-system`), `--white-transparent` (rejillas de la foto y el pie) y `--cmd-console-h` (40 px que el `body` reserva para la terminal acoplada).
 
 El tinte cálido (rojizo) refuerza el mood de "alerta" y es parte de la identidad.
 
@@ -88,6 +92,11 @@ El tinte cálido (rojizo) refuerza el mood de "alerta" y es parte de la identida
 | Lead | ~18px | Subtítulos / intro |
 | Cuerpo | ~15px | Texto de lectura |
 | Meta | ~12px | Timestamps, pies, metadatos |
+
+No hay tamaños intermedios ni por debajo de 12 px. VT323 se ve pequeña: sus textos van en Cuerpo o Lead.
+
+### Radios
+`--radius-s` 4 px (chips, tarjetas, foco) · `--radius-m` 10 px (paneles, botones, campos).
 
 ---
 
@@ -145,15 +154,24 @@ Botón que "glitchea" al hover/focus (error a propósito, desdoble rojo↔cian, 
 - Siempre por interacción, nunca en loop.
 - Conserva el fallback de `prefers-reduced-motion`.
 
-### Callouts esquemáticos + línea de escaneo (hero)
-Etiquetas tipo diagnóstico (`CABINA`, `PROPULSIÓN`) y barrido ámbar. **Con moderación:** 1–2 callouts, escaneo tenue. No repartir por todo el sitio.
+### Línea de escaneo (hero)
+Barrido ámbar tenue detrás de la nave. Solo en el hero.
+
+### Chips de tecnologías
+Van en cian porque son datos: `--cyan-accent`, borde al 50 % y 12 px como mínimo.
+
+### Formularios
+La etiqueta es fija y va encima del campo, en `--red-text`. Nunca solo como texto de ayuda dentro del campo: desaparece al escribir.
 
 ### Convención de prompt
 - Prefijo `>` en rojo antes de subtítulos y líneas de sistema.
 - Nombres de sección en formato terminal: `REGISTRO_PERSONAL`, `HISTORIAL_PROFESIONAL`.
 
-### (Planeado) Navegación terminal + boot
-Feature de firma, a especificar aparte: secuencia de boot con barra de carga (voz **FR-3D**, saltable, una vez, respeta reduced-motion) + barra de comandos opcional. **Mejora progresiva:** el sitio es 100% usable sin comandos; la CLI es una capa para jugar. Cada comando tiene equivalente visible.
+### Boot
+Pantalla de arranque de la home (voz **FR-3D**). Dura **1,5 s como máximo**, se salta con un toque o Escape y sale una vez por sesión. No espera a la nave: esta entra con un fundido cuando está lista. No aparece sin JavaScript, con movimiento reducido ni al llegar a una sección concreta.
+
+### Terminal
+Barra de comandos opcional, acoplada abajo (módulo `src/modules/terminal`). **Mejora progresiva:** el sitio es 100% usable sin comandos; la CLI es una capa para jugar. Cada comando tiene equivalente visible. Se abre con `/` y sin animación, como toda acción de teclado.
 
 ---
 
@@ -167,9 +185,8 @@ El hover **no repinta** la card, solo señala que es interactiva. Cambian 3 cosa
 ```css
 /* Aplicar a toda card/panel interactivo (clase reutilizable) */
 .interactive {
-  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  transition: transform var(--dur-ui) var(--ease-out), border-color var(--dur-ui) ease, box-shadow var(--dur-ui) ease;
 }
-.interactive:hover,
 .interactive:focus-visible,
 .interactive:has(:focus-visible) {      /* paridad de teclado cuando el
                                             elemento clicable es un hijo
@@ -181,9 +198,14 @@ El hover **no repinta** la card, solo señala que es interactiva. Cambian 3 cosa
   outline: none;
 }
 /* SOLO el título se enciende; cuerpo/meta/chips no cambian */
-.interactive:hover  .card-title,
 .interactive:focus-visible .card-title,
 .interactive:has(:focus-visible) .card-title { color: var(--cyan-glow); }
+
+/* El mismo aspecto en :hover, pero solo con ratón: en táctil se queda pegado */
+@media (hover: hover) and (pointer: fine){
+  .interactive:hover { /* igual que arriba */ }
+  .interactive:hover .card-title { color: var(--cyan-glow); }
+}
 
 @media (prefers-reduced-motion: reduce){
   .interactive:hover,
@@ -194,6 +216,8 @@ El hover **no repinta** la card, solo señala que es interactiva. Cambian 3 cosa
 
 **Marcado:** la card no lleva `role="button"`, porque ocultaría sus encabezados a los lectores de pantalla. El botón real es `<button class="card-trigger">` dentro del título; el click se escucha en la card entera y el foco se dibuja en ella.
 
+**Tiempos:** `--dur-press` 160 ms al pulsar, `--dur-ui` 250 ms para el resto, `--ease-out` para lo que se mueve. Nunca `transition: all`. Única excepción a los 300 ms: el fundido de la foto (600 ms).
+
 Reposo: los títulos de card van en `--red-core` o `--cyan-core` (claros), **no** en `--red-glow`. El único rojo brillante de cada sección es su **header** — así el rojo sigue siendo escaso.
 
 ### Click = revelar (jerarquía de 3 niveles)
@@ -201,12 +225,12 @@ Reposo: los títulos de card van en `--red-core` o `--cyan-core` (claros), **no*
 |---|---|---|---|
 | **Alto** | Proyectos | resaltar | View Transition a **página completa** de detalle |
 | **Medio** | Experiencia | resaltar | la card se **morfea al centro** (`<dialog>` + `startViewTransition` en la misma página) y revela más info |
-| **Bajo** | Tecnologías | resaltar + **shake de "acceso denegado"** | nada que revelar (solo el gesto) |
+| **Bajo** | Tecnologías | solo el borde: rojo en la bahía principal, cian en las demás. Sin elevación | **shake de "acceso denegado"**: nada que revelar |
 
 El revelado del nivel medio usa **la misma familia de View Transition** que proyectos, pero destino en la misma página. `<dialog>` nativo da foco atrapado, Esc y accesibilidad; funciona en móvil (a diferencia de un revelado por hover).
 
-### Shake de "acceso denegado" (Tecnologías)
-Gesto lúdico para algo sin destino: al hacer click, la bahía "se sacude" un poco (como una clave incorrecta), fiel al mundo terminal. Corto, no se repite, respeta reduced-motion.
+### Shake de "acceso denegado" (Tecnologías y la foto)
+Gesto lúdico para algo sin destino: al hacer click, el elemento "se sacude" un poco (como una clave incorrecta), fiel al mundo terminal. Corto, no se repite, respeta reduced-motion.
 
 ```css
 @keyframes denied-shake{
@@ -249,18 +273,60 @@ bay.addEventListener('animationend', () => bay.classList.remove('denied'));
 
 ---
 
-## 10 · Tokens — copiar/pegar
+## 10 · Dos identidades, una familia
+
+El portafolio (HLCS) habla con reclutadores y equipos técnicos. **Services** (`/services`) habla con dueños de negocios, muchos desde el celular tras escanear un QR. Es **la misma pantalla, de día**: los mismos tonos con el papel cambiado. Lo que allá es fondo aquí es tinta, y lo que allá es texto claro aquí es fondo.
+
+| Se hereda | Se suaviza | Se queda en el portafolio |
+|---|---|---|
+| El rombo ◈, firma común | El rojo: de luz a tinta (`#BF0600`) | Glow, CRT, cursor y nave |
+| Los tonos cálidos | Orbitron: solo el nombre, los proyectos y la puerta | Terminal y textos en clave |
+| El cian, para el resultado de cada caso | El cian: de neón a fondo pálido | IBM Plex Mono, VT323, ámbar y glitch |
+
+**Regla de Services: rojo sólido = escribirme.** Solo el botón de WhatsApp lo lleva. Ni títulos, ni fondos, ni adornos.
+
+### Tokens `--sv-*` (en `src/modules/services/layout/ServicesLayout.astro`)
+| Token | Hex | Sale de | Uso |
+|---|---|---|---|
+| `--sv-paper` | `#FFFBFA` | — | Fondo general |
+| `--sv-blush` | `#FFE3DE` | `--red-core` | Portada, contacto, un servicio destacado |
+| `--sv-mist` | `#E4FBFB` | `--cyan-core` | Resultados, un servicio destacado |
+| `--sv-ink` | `#1F1616` | `--bg-raised` | Texto |
+| `--sv-ink-2` | `#5E4A48` | — | Texto secundario |
+| `--sv-teal` | `#1F4345` | `--cyan-muted` | Texto sobre `--sv-mist` |
+| `--sv-red` / `--sv-red-hover` | `#BF0600` / `#9E0500` | `--red-accent` | El botón |
+| `--sv-mark` | `#FF2D0F` | `--red-glow` | Solo el rombo, nunca texto |
+| `--sv-line` / `--sv-edge` | `#EBD2CD` / `#97706B` | — | Línea decorativa / límite que hay que ver (3:1) |
+| `--sv-night` | `#151111` | `--bg-base` | La puerta al portafolio |
+
+### Letra y medidas
+- **Rubik** para todo lo que se lee. Título 36–60 px / 600, secciones 28–40, texto 17/27, mínimo 16.
+- Márgenes de 20 y 32 px, secciones de 72 y 112 px, ancho máximo de 1140 px.
+- Radio 14 (botones e imágenes) y 20 (bloques). Una sola sombra, bajo la captura de la portada.
+- Botón de 56 px. La acción secundaria es un enlace subrayado, no otro botón.
+- Movimiento: al pulsar, escala 0,97 en 160 ms; color en 150 ms; barra de WhatsApp en móvil. Nada se anima al bajar.
+- Solo modo claro: el oscuro es el portafolio.
+
+### Cómo se pasa de una a otra
+Services termina en una franja oscura con el rombo; al pulsarla, el rombo viaja hasta el de la pantalla de arranque (o el del menú, si el arranque ya se vio). De vuelta, el pie del portafolio enlaza a Services.
+
+---
+
+## 11 · Tokens — copiar/pegar
 
 ```css
 :root{
   /* ROJO · identidad / alerta (escaso) */
-  --red-glow:#FF2D0F; --red-accent:#BF0600; --red-muted:#893F3B; --red-core:#FFE3DE;
+  --red-glow:#FF2D0F; --red-accent:#BF0600; --red-text:#C4736D; --red-muted:#893F3B; --red-core:#FFE3DE;
   /* CIAN · datos / nominal (workhorse) */
   --cyan-glow:#00F7FF; --cyan-accent:#00B8BF; --cyan-muted:#1F4345; --cyan-core:#E4FBFB;
   /* ÁMBAR · señal (dosis mínima) */
   --amber-glow:#FFB000; --amber-core:#FFE9C2;
   /* FONDO · rampa cálida (no usar #000) */
-  --bg-field:#080404; --bg-base:#151111; --bg-raised:#1F1616;
+  --bg-field:#080404; --bg-band:#0B0707; --bg-base:#151111; --bg-raised:#1F1616;
+  /* RADIOS · TIEMPOS */
+  --radius-s:4px; --radius-m:10px;
+  --dur-press:160ms; --dur-ui:250ms; --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
 }
 /* Fuentes: Orbitron (display) · IBM Plex Mono (cuerpo) · VT323 (terminal) */
 ```
