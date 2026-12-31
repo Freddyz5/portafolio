@@ -125,7 +125,7 @@ function project(item: any, ctx: Ctx): string {
   return (
     `<li><article>` +
     `<header><div><h3><a href="${esc(item.url)}" target="_blank">${esc(item.name)}</a></h3>` +
-    `<h4>${esc(item.status)}</h4><h5>${tech}</h5></div>` +
+    `${item.status ? `<h4>${esc(item.status)}</h4>` : ''}${tech ? `<h5>${tech}</h5>` : ''}</div>` +
     `<time>${monthYear(item.startDate, ctx)} - ${end}</time></header>` +
     `<footer>${item.summary ? `<p>${esc(item.summary)}</p>` : ''}` +
     `${highlights(item.highlights, false)}</footer>` +

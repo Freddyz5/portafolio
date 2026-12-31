@@ -27,7 +27,7 @@ const ui = UI_LABELS[lang];
   }
 
   .empty-hint {
-    color: #888;
+    color: #666;
     font-size: 13px;
     padding: 24px;
   }
@@ -38,7 +38,7 @@ const ui = UI_LABELS[lang];
   .cv-view {
     background: #efeeee;
     color: #000;
-    font-family: LatinModern, "Courier New", Courier, monospace;
+    font-family: "Courier New", Courier, monospace;
     letter-spacing: -0.025rem;
   }
   .cv-view a {
@@ -113,6 +113,7 @@ const ui = UI_LABELS[lang];
     margin-bottom: 0.9rem;
     line-height: 1.5;
     border-bottom: 1px solid #000;
+    break-after: avoid;
   }
   .cv-view .cv-about {
     color: #000;
@@ -166,6 +167,8 @@ const ui = UI_LABELS[lang];
     gap: 0.3rem;
     list-style-type: circle;
     padding-left: 1rem;
+  }
+  .cv-view .works .highlights li {
     break-inside: avoid;
   }
   .cv-view .teams {
@@ -174,7 +177,12 @@ const ui = UI_LABELS[lang];
     gap: 0.3rem;
     list-style-type: square;
     padding-left: 1rem;
-    break-inside: avoid;
+  }
+  .cv-view .works header,
+  .cv-view .teamName,
+  .cv-view .teamRole,
+  .cv-view .teamStack {
+    break-after: avoid;
   }
   .cv-view .teamName {
     line-height: 1.5;
@@ -189,7 +197,7 @@ const ui = UI_LABELS[lang];
   .cv-view .teamStack {
     margin: 0;
     font-size: 0.8rem;
-    color: #777;
+    color: #555;
   }
 
   /* projects */
@@ -406,6 +414,51 @@ const ui = UI_LABELS[lang];
     }
     .cv-main {
       padding: 0;
+    }
+    .cv-section,
+    .cv-hero {
+      max-width: none;
+      margin-bottom: 1rem;
+    }
+    .cv-hero {
+      gap: 0.4rem;
+    }
+    .cv-section > h2 {
+      margin-bottom: 0.5rem;
+    }
+    .cv-view p {
+      line-height: 1.4;
+    }
+    .cv-view .works,
+    .cv-view .projects {
+      gap: 0.9rem;
+    }
+    .cv-view .works header,
+    .cv-view .projects header {
+      margin-bottom: 0.4rem;
+    }
+    /* Centro, título y fecha en una sola línea. */
+    .cv-view :is(.edu-list, .cert-list) {
+      gap: 0.3rem;
+    }
+    .cv-view :is(.edu-list, .cert-list) article {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .cv-view :is(.edu-list, .cert-list) header {
+      display: contents;
+    }
+    .cv-view :is(.edu-list, .cert-list) footer {
+      flex: 1;
+    }
+    .cv-view :is(.edu-list, .cert-list) time {
+      order: 1;
+      min-width: 0;
+    }
+    .cv-view .skills,
+    .cv-view .langs {
+      gap: 0.25rem;
     }
     /* vista ATS */
     .ats {

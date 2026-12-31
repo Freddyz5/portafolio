@@ -28,12 +28,12 @@ const { projects, lang } = Astro.props;
             <header>
               <div>
                 <h3>
-                  <a href={url} title={`Ver ${name}`} target="_blank">
+                  <a href={url} target="_blank">
                     {name}
                   </a>
                 </h3>
-                <h4>{status}</h4>
-                <h5>{technologies && technologies.join(' • ')}</h5>
+                {status && <h4>{status}</h4>}
+                {technologies?.length > 0 && <h5>{technologies.join(' • ')}</h5>}
               </div>
 
               <time>{startYear} - {endYear}</time>
@@ -118,6 +118,15 @@ const { projects, lang } = Astro.props;
   @media (width <= 700px) {
     time {
       text-align: right;
+    }
+  }
+
+  @media print {
+    .projects {
+      gap: 0.9rem;
+    }
+    header {
+      margin-bottom: 0.4rem;
     }
   }
 </style>

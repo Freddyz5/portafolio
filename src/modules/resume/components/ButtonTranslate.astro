@@ -10,7 +10,7 @@ const otherLang = currentLang === 'es' ? 'en' : 'es';
 const currentPath = Astro.url.pathname.replace(new RegExp(`/${currentLang}(/|$)`), `/${otherLang}$1`);
 ---
 
-<a href={currentPath} class="no-print">
+<a href={currentPath} class="no-print" aria-label={currentLang === 'es' ? 'View in English' : 'Ver en español'}>
   <Translate />
 </a>
 
@@ -30,11 +30,12 @@ const currentPath = Astro.url.pathname.replace(new RegExp(`/${currentLang}(/|$)`
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
     background-color: white;
     color: black;
-    transition: all 0.3s ease-in-out;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
-  a:hover {
-    transform: scale(1.1);
-    transition: all 0.3s ease-in-out;
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      transform: scale(1.05);
+    }
   }
 </style>

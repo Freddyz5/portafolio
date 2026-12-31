@@ -36,3 +36,10 @@ const { languages, lang } = Astro.props;
     color: #444;
     font-weight: bold;
   }
+
+  @media print {
+    ul {
+      gap: 0.25rem;
+    }
+  }
+</style>
