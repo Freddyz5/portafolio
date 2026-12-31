@@ -19,8 +19,7 @@
     "animejs": "3.2.2",
     "astro": "^5.16.4",
     "hotkeypad": "^1.0.2",
-    "three": "^0.185.1",
-    "three-mesh-bvh": "^0.9.11"
+    "three": "^0.185.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.5",
