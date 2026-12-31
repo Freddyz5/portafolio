@@ -31,7 +31,7 @@ const { lang, projects } = Astro.props;
     <div class="project-detail-card" data-project-id={id} style="display: none;">
       <header>
         <SquareChevronRight width={24} height={24} />
-        <h3 style={id && `view-transition-name: project-title-${id}; view-transition-class: project-morph;`}>{name.split(" ").join("_")}</h3>
+        <h2 style={id && `view-transition-name: project-title-${id}; view-transition-class: project-morph;`}>{name.split(" ").join("_")}</h2>
         <button type="button" class="detail-close-btn">
           <span class="close-long">{lang === "es" ? "✕ Cerrar" : "✕ Close"}</span>
           <span class="close-short">{lang === "es" ? "✕" : "✕"}</span>
@@ -41,7 +41,7 @@ const { lang, projects } = Astro.props;
         <figure style={id && `view-transition-name: project-img-${id}; view-transition-class: project-morph project-media;`}>
           <img
             src={image ?? "https://images.unsplash.com/photo-1688377051459-aebb99b42bff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjeWJlcnB1bmslMjBjaXR5JTIwbmVvbnxlbnwxfHx8fDE3NjMwNzkzODd8MA&ixlib=rb-4.1.0&q=80&w=1080"}
-            alt="Project Image"
+            alt={image ? (lang === "es" ? `Vista previa de ${name}` : `Preview of ${name}`) : ""}
             width="100%"
             height="100%"
           />
@@ -49,14 +49,14 @@ const { lang, projects } = Astro.props;
         
         {description &&
           <div class="description-section section">
-            <h4>{lang === "es" ? "> INFORME_DE_LA_MISIÓN" : "> MISSION_BRIEF"}</h4>
+            <h3>{lang === "es" ? "> INFORME_DE_LA_MISIÓN" : "> MISSION_BRIEF"}</h3>
             <p>{description}</p>
           </div>
         }
 
         {highlights && highlights.length > 0 &&
           <div class="highlights-section section">
-            <h4>{lang === "es" ? "> CARACTERÍSTICAS_CLAVE" : "> KEY_FEATURES"}</h4>
+            <h3>{lang === "es" ? "> CARACTERÍSTICAS_CLAVE" : "> KEY_FEATURES"}</h3>
             <ul class="highlights">
               {highlights.map((point: unknown) => <li>{highlightText(point)}</li>)}
             </ul>
@@ -65,7 +65,7 @@ const { lang, projects } = Astro.props;
 
         {technologies && technologies.length > 0 &&
           <div class="technologies-section section">
-            <h4>{lang === "es" ? "> STACK_TECNOLÓGICO" : "> TECH_STACK"}</h4>
+            <h3>{lang === "es" ? "> STACK_TECNOLÓGICO" : "> TECH_STACK"}</h3>
             <div class="stack-tags">
               {technologies.map((tech: string) => <Chip text={tech} color="var(--cyan-accent)" />)}
             </div>
@@ -121,8 +121,9 @@ const { lang, projects } = Astro.props;
     border-radius: 6px 6px 0 0;
     z-index: 1;
   }
-  header h3 {
+  header h2 {
     font-family: var(--font-display);
+    font-size: 1.17em;
     letter-spacing: 0.06em;
     flex: 1;
     overflow-wrap: break-word;
@@ -151,7 +152,7 @@ const { lang, projects } = Astro.props;
     flex-direction: column;
     gap: 0.5rem;
   }
-  h4 {
+  h3 {
     font-family: var(--font-terminal);
     font-size: 1.4rem;
     letter-spacing: 0.02em;

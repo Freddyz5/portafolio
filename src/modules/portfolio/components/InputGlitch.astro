@@ -25,6 +25,7 @@ const { labelName, labelFor, dataText } = label || {}
 
 <div class="glitch-input-wrapper">
   <div class="input-container">
+    {!label && <label for={id} class="visually-hidden">{placeholder}</label>}
     <input
       id={id}
       name={name}

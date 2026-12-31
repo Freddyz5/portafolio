@@ -32,9 +32,9 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
 >
   <div class="bays">
     <!-- Bahía primaria: destacada (borde rojo, chips cian grandes, etiqueta ámbar) -->
-    <article class="bay bay--primary" tabindex="0" role="button" aria-label={primary.label}>
+    <article class="bay bay--primary denied-target">
       <header>
-        <h3 class="glow-red">{primary.label}</h3>
+        <h3 class="glow-red"><button type="button" class="card-trigger">{primary.label}</button></h3>
         <span class="bay-tag glow-amber">{primary.bay} · {primary.tag}</span>
       </header>
       <div class="bay-chips">
@@ -46,9 +46,9 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
 
     <!-- Bahías secundarias: tenues -->
     {secondary.map((bay) => (
-      <article class="bay bay--secondary" tabindex="0" role="button" aria-label={bay.label}>
+      <article class="bay bay--secondary denied-target">
         <header>
-          <h4>{bay.label}</h4>
+          <h3><button type="button" class="card-trigger">{bay.label}</button></h3>
           <span class="bay-code">{bay.bay}</span>
         </header>
         <div class="bay-chips">
@@ -126,10 +126,10 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
   }
   /* Hover mínimo: solo intensifica su propio borde rojo — no toma prestado el
      cian (esa señal es "hay datos", y una bahía no revela nada). Sin elevación.
-     El anillo de foco por teclado se deja al :focus-visible global (Layout.astro):
+     El anillo de foco por teclado lo pone .denied-target (Layout.astro):
      el borde/glow de aquí es sutil a propósito, no alcanza solo como indicador. */
   .bay--primary:hover,
-  .bay--primary:focus-visible {
+  .bay--primary:has(:focus-visible) {
     border-color: var(--red-glow);
   }
 
@@ -138,13 +138,13 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
     border: 1px solid color-mix(in srgb, var(--red-muted) 50%, transparent);
   }
   /* Hover mínimo: solo borde cian + glow sutil, sin elevación ni repintado.
-     El anillo de foco por teclado lo aporta el :focus-visible global. */
+     El anillo de foco por teclado lo aporta .denied-target. */
   .bay--secondary:hover,
-  .bay--secondary:focus-visible {
+  .bay--secondary:has(:focus-visible) {
     border-color: var(--cyan-glow);
     box-shadow: 0 0 6px color-mix(in srgb, var(--cyan-glow) 30%, transparent);
   }
-  .bay--secondary h4 {
+  .bay--secondary h3 {
     font-family: var(--font-display);
     font-size: var(--fs-body);
     font-weight: 500;

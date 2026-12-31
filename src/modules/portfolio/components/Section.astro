@@ -3,6 +3,8 @@ interface Props {
   id?: string | null | undefined;
   title: string;
   subTittle?: string
+  /** Nivel del encabezado: 1 solo cuando la sección da título a la página. */
+  headingLevel?: 1 | 2;
   styles?: {
     height?: string;
     backgroundColor?: string;
@@ -10,14 +12,15 @@ interface Props {
   };
 }
 
-const { id, title, subTittle, styles } = Astro.props;
+const { id, title, subTittle, headingLevel = 2, styles } = Astro.props;
+const Heading = `h${headingLevel}` as "h1" | "h2";
 ---
 
 <section id={id} style={`height: ${styles?.height}; background-color: ${styles?.backgroundColor}; box-shadow: ${styles?.boxShadow};`}>
   <header>
     {title && <div class="title-wrapper">
       <div class="experience-title-line" />
-      <h1 class="glow-red">{title}</h1>
+      <Heading class="section-title glow-red">{title}</Heading>
     </div>}
     {subTittle && <p>{">"} {subTittle}</p>}
   </header>
@@ -52,7 +55,7 @@ const { id, title, subTittle, styles } = Astro.props;
     background-color: var(--red-glow);
   }
 
-  h1 {
+  .section-title {
     font-family: var(--font-display);
     font-size: var(--fs-title);
     font-weight: 600;

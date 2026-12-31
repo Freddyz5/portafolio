@@ -53,7 +53,7 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
       </div>
     </div>
 
-    <figure id="about-photo" role="button" tabindex="0" aria-label={name}>
+    <figure id="about-photo" class="denied-target">
       <img
         class="picture normal"
         src={image.url1}
@@ -63,10 +63,10 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
       <img
         class="picture pixel"
         src={image.url2}
-        alt={image.alt}
+        alt=""
         loading="lazy"
       />
-      <figcaption>{nameSlug}</figcaption>
+      <figcaption><button type="button" class="card-trigger">{nameSlug}</button></figcaption>
       <span class="denied-msg" aria-live="polite" data-text={deniedLabel}></span>
     </figure>
   </article>
