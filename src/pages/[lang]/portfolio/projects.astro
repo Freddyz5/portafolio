@@ -1,9 +1,9 @@
 ---
 import Layout from 'src/modules/portfolio/layout/Layout.astro';
-import { separateLanguages } from '../../shared/utils/languageSeparator';
-import resume from '../../constants/resume.json';
-import ProjectPage from '../../modules/portfolio/ProjectPage.astro';
-import { PROJECT_LINKS } from '../../modules/portfolio/layout/constants/links';
+import { separateLanguages } from '../../../shared/utils/languageSeparator';
+import resume from '../../../constants/resume.json';
+import ProjectPage from '../../../modules/portfolio/ProjectPage.astro';
+import { PROJECT_LINKS } from '../../../modules/portfolio/layout/constants/links';
 
 export async function getStaticPaths() {
   return [
@@ -21,7 +21,7 @@ const { basics } = data;
 const PROJECT_LINKS_ = PROJECT_LINKS.map(link => {
   return {
     ...link,
-    href: `${BASE_URL}/${lang}/#${link.id}`
+    href: `${BASE_URL}${lang}/portfolio/#${link.id}`
   };
 });
 ---

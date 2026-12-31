@@ -19,7 +19,7 @@ const { data, year, lang } = Astro.props;
 const { contact, hero, services, work, cta, bridge, ui } = data;
 
 /* Mismo idioma al cruzar: quien lee en inglés no debe caer en la home en español. */
-const portfolioHref = `${import.meta.env.BASE_URL}/${lang}/`;
+const portfolioHref = `${import.meta.env.BASE_URL}${lang}/portfolio/`;
 
 const waHref = whatsappHref(contact.whatsapp, contact.message);
 const phoneLabel = toLocalLabel(contact.whatsapp);

@@ -2,9 +2,14 @@ import { defineConfig, envField } from 'astro/config';
 
 export default defineConfig({
   site: 'https://freddyz5.github.io',
-  base: '/portafolio',
   redirects: {
-    '/': '/portafolio/es/',
+    // El inglés es el idioma base.
+    '/': '/en/portfolio',
+    '/[lang]': '/[lang]/portfolio',
+    // Rutas anteriores.
+    '/[lang]/projects': '/[lang]/portfolio/projects',
+    '/[lang]/cv': '/[lang]/portfolio/resume',
+    '/[lang]/cv/lab': '/[lang]/portfolio/resume/lab',
   },
   env: {
     schema: {

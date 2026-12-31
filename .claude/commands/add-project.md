@@ -122,7 +122,7 @@ Reglas:
 - `url` = demo desplegado; `""` si no hay. `repo` = URL del repo si es público y el
   usuario quiere mostrarlo; `""` si es privado o no quiere exponerlo (confírmalo).
 - `image` es **opcional**. Si el usuario tiene un screenshot, colócalo en `public/` y
-  agrega `"image": "/portafolio/<archivo>"`. Si no, omítelo (usa un placeholder).
+  agrega `"image": "/<archivo>"`. Si no, omítelo (usa un placeholder).
 
 ## Paso 6 — Insertar y abrir PR
 

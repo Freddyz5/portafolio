@@ -15,7 +15,7 @@ interface Props {
 
 const { lang, summary, name, image } = Astro.props;
 
-const cvHref = `${import.meta.env.BASE_URL}/${lang}/cv`;
+const cvHref = `${import.meta.env.BASE_URL}${lang}/portfolio/resume`;
 
 const nameSlug = name.toLocaleUpperCase();
 const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";

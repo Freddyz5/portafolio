@@ -45,7 +45,8 @@ interface Props {
 const lang = (Astro.props.lang === "en" ? "en" : "es") as "es" | "en";
 const vfs = buildTree(separateLanguages(resume, lang), lang);
 
-const BASE_URL = import.meta.env.BASE_URL;
+// Sin barra final: el cliente arma `${base}/${lang}/...`.
+const BASE_URL = import.meta.env.BASE_URL.replace(/\/$/, "");
 const isEs = lang === "es";
 
 const inputAria = isEs
@@ -248,7 +249,7 @@ const hint = isEs ? "[ / ] enfocar · [ esc ] cerrar" : "[ / ] focus · [ esc ] 
 				try {
 					sessionStorage.setItem("fr3d:boot", id);
 				} catch {}
-				window.location.href = `${base}/${lang}/#${id}`;
+				window.location.href = `${base}/${lang}/portfolio/#${id}`;
 			}
 		};
 

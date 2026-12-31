@@ -24,7 +24,7 @@ const DESTINATIONS: Destination[] = [
   { id: 'experience', aliases: ['experiencia'], action: { kind: 'section', id: 'experience' } },
   { id: 'projects', aliases: ['proyectos'], action: { kind: 'section', id: 'projects' } },
   { id: 'contact', aliases: ['contacto'], action: { kind: 'section', id: 'contact' } },
-  { id: 'cv', aliases: [], action: { kind: 'page', path: 'cv' } },
+  { id: 'cv', aliases: [], action: { kind: 'page', path: 'portfolio/resume' } },
   {
     id: 'design-system',
     aliases: ['sistema-de-diseno', 'ds'],
