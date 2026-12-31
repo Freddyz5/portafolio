@@ -798,9 +798,8 @@ const hint = isEs ? "[ / ] enfocar · [ esc ] cerrar" : "[ / ] focus · [ esc ] 
 		max-height: 0;
 		opacity: 0;
 		overflow: hidden;
-		transition:
-			max-height 0.3s ease,
-			opacity 0.25s ease;
+		/* Sin transición a propósito: se abre con `/`, y una acción de teclado
+       tiene que responder al instante. */
 	}
 	.cmdbar__form:focus-within .cmdbar__prompt-line {
 		max-height: 3em;
@@ -855,18 +854,12 @@ const hint = isEs ? "[ / ] enfocar · [ esc ] cerrar" : "[ / ] focus · [ esc ] 
 	}
 	.cmdbar__hint {
 		font-family: var(--font-body);
-		font-size: 0.62rem;
+		font-size: var(--fs-meta);
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: color-mix(in srgb, var(--red-core) 50%, transparent);
+		color: color-mix(in srgb, var(--red-core) 65%, transparent);
 		white-space: nowrap;
 	}
-	@media (prefers-reduced-motion: reduce) {
-		.cmdbar__prompt-line {
-			transition: none;
-		}
-	}
-
 	.cmdbar__shell {
 		display: flex;
 		flex-direction: column;

@@ -6,35 +6,48 @@ interface Props {
 const { currentLang } = Astro.props;
 const otherLang = currentLang === 'es' ? 'en' : 'es';
 const currentPath = Astro.url.pathname.replace(new RegExp(`/${currentLang}(/|$)`), `/${otherLang}$1`);
+const label = currentLang === 'es' ? 'Ver en inglés' : 'View in Spanish';
 ---
 
-<a href={currentPath} class="nav-link"  >
-  <span class={currentLang === 'es' ? ' en' : 'lang-selected'}>en</span>
+<a href={currentPath} class="nav-link" aria-label={`${label} (en / es)`} data-lang-switch>
+  <span class:list={{ "lang-selected": currentLang === 'en' }}>en</span>
   /
-  <span class={currentLang === 'en' ? ' es' : 'lang-selected'}>es</span>
+  <span class:list={{ "lang-selected": currentLang === 'es' }}>es</span>
 </a>
+
+<script>
+  // El HTML es estático y no conoce el ?id= ni el #ancla: se añaden al vuelo
+  // para que cambiar de idioma no te saque del proyecto o la sección que lees.
+  const link = document.querySelector<HTMLAnchorElement>("[data-lang-switch]");
+  const sync = () => {
+    if (!link) return;
+    link.search = window.location.search;
+    link.hash = window.location.hash;
+  };
+  ["pointerdown", "focus", "click"].forEach((type) => link?.addEventListener(type, sync));
+</script>
 
 <style>
   .nav-link {
     text-decoration: none;
     display: flex;
     align-items: center;
+    gap: 0.4em;
     color: var(--cyan-accent);
     font-family: var(--font-body);
-		font-size: var(--fs-meta);
+    font-size: var(--fs-meta);
     padding: 0.2em 0.6em;
-		border-radius: 0.2em;
-    transition: 300ms;
-    cursor: pointer;
-    /* text-transform: lowercase; */
+    border-radius: var(--radius-s);
+    transition: color var(--dur-ui) ease;
   }
-  .nav-link:hover{
-    color: var(--cyan-glow);
-		text-shadow: var(--text-glow-cyan);
-    scale: 1.05;
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover {
+      color: var(--cyan-glow);
+      text-shadow: var(--text-glow-cyan);
+    }
   }
   .lang-selected {
     color: var(--red-glow);
-		text-shadow: var(--text-glow-red);
+    text-shadow: var(--text-glow-red);
   }
 </style>

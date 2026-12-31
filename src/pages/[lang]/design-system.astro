@@ -2,10 +2,10 @@
 /*
   Ruta pública secundaria: /[lang]/design-system (es/en).
   Documenta el sistema de diseño HLCS alimentándose de los tokens y componentes
-  REALES del sitio (ver DESIGN_SYSTEM.md). Usa el mismo Layout, glow y CRT que
+  REALES del sitio (ver DesignSystem.md). Usa el mismo Layout, glow y CRT que
   el resto del sitio. Enlazada discretamente desde el footer, ausente del nav.
 */
-import { PortfolioLayout } from 'src/modules/portfolio';
+import { PortfolioLayout, linksToHome } from 'src/modules/portfolio';
 import { DesignSystemPage } from 'src/modules/design-system';
 import { separateLanguages } from '../../shared/utils/languageSeparator';
 import resume from 'src/content/resume.json';
@@ -33,10 +33,11 @@ const summary = isEs
 
 <PortfolioLayout
   title={title}
-  image={basics.image}
+  image={`og/portfolio-${lang}.jpg`}
   summary={summary}
   url={basics.url}
   lang={lang}
+  links={linksToHome(lang)}
 >
   <DesignSystemPage lang={lang} />
 </PortfolioLayout>

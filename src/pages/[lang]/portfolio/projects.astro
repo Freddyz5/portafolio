@@ -1,5 +1,5 @@
 ---
-import { PortfolioLayout, ProjectsPage, PROJECT_LINKS } from 'src/modules/portfolio';
+import { PortfolioLayout, ProjectsPage, linksToHome } from 'src/modules/portfolio';
 import { separateLanguages } from '../../../shared/utils/languageSeparator';
 import resume from 'src/content/resume.json';
 
@@ -10,27 +10,23 @@ export async function getStaticPaths() {
   ];
 }
 
-const BASE_URL = import.meta.env.BASE_URL;
 const { lang } = Astro.params as { lang: 'es' | 'en' };
 
 const data = separateLanguages(resume, lang !== 'es' && lang !== 'en' ? 'en' : lang) as any;
 const { basics } = data;
 
-const PROJECT_LINKS_ = PROJECT_LINKS.map(link => {
-  return {
-    ...link,
-    href: `${BASE_URL}${lang}/portfolio/#${link.id}`
-  };
-});
+const title = lang === 'es'
+  ? `Proyectos · ${basics.name} - ${basics.label}`
+  : `Projects · ${basics.name} - ${basics.label}`;
 ---
 
 <PortfolioLayout
-  title={`Portfolio de ${basics.name} - ${basics.label}`}
-  image={basics.image}
+  title={title}
+  image={`og/portfolio-${lang}.jpg`}
   summary={basics.summary}
   url={basics.url}
   lang={lang}
-  links={PROJECT_LINKS_}
+  links={linksToHome(lang)}
   activeId="projects"
 >
   <ProjectsPage data={data} />

@@ -13,6 +13,7 @@ import type { Link } from './constants/links';
 
 interface Props {
   title: string;
+  /** Imagen de 1200×630 para compartir, dentro de public/. */
   image: string;
   summary: string;
   url: string;
@@ -22,6 +23,7 @@ interface Props {
 }
 
 const { title, image, summary, url, lang, links, activeId } = Astro.props;
+const shareImage = new URL(`${import.meta.env.BASE_URL}${image}`, Astro.site).href;
 ---
 
 <!doctype html>
@@ -32,20 +34,21 @@ const { title, image, summary, url, lang, links, activeId } = Astro.props;
     <meta name="description" content={summary} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
-    <link rel="preload" as="image" href={image} />
 
     <meta property="og:url" content={url} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={summary} />
-    <meta property="og:image" content="" />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="twitter:domain" content={url.split("//")[1] ?? ''} />
     <meta property="twitter:url" content={url} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={summary} />
-    <meta name="twitter:image" content="" />
+    <meta name="twitter:image" content={shareImage} />
   </head>
 
 	<body id="body">
@@ -70,9 +73,10 @@ const { title, image, summary, url, lang, links, activeId } = Astro.props;
 		--red-core: #FFE3DE;
 		--red-glow: #FF2D0F;
 		--red-accent: #BF0600;
-		--red-muted: #893F3B;
+		--red-muted: #893F3B;  /* solo bordes y rejillas: como texto no llega a 3:1 */
+		--red-text: #C4736D;   /* texto secundario rojo: 5:1 o más sobre los tres fondos */
 
-		/* ÁMBAR · señal (aplicación real —cursor, boot, warnings— en pasos posteriores) */
+		/* ÁMBAR · señal: cursor, terminal, boot y avisos */
 		--amber-glow: #FFB000;
 		--amber-core: #FFE9C2;
 
@@ -98,7 +102,6 @@ const { title, image, summary, url, lang, links, activeId } = Astro.props;
 
 		/* Auxiliares fuera del esquema red/cyan/bg — valores originales (ver inventario) */
 		--cream: #fff7ed;
-		--glitch-label-bg: #212121;
 		--white-transparent: rgba(255, 255, 255, 0);
 
 		/* TIPOGRAFÍA · 3 voces */
@@ -112,6 +115,15 @@ const { title, image, summary, url, lang, links, activeId } = Astro.props;
 		--fs-lead: 1.125rem;                     /* ~18 */
 		--fs-body: 0.9375rem;                    /* ~15 */
 		--fs-meta: 0.75rem;                      /* ~12 */
+
+		/* RADIOS · pequeño (chips, tarjetas, campos sueltos) y mediano (paneles, botones) */
+		--radius-s: 4px;
+		--radius-m: 10px;
+
+		/* TIEMPOS Y CURVAS · nada de interfaz por encima de 300 ms */
+		--dur-press: 160ms;
+		--dur-ui: 250ms;
+		--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
 		/* ===== BREAKPOINTS CANÓNICOS (convención del proyecto) =====
 		   OJO: las custom properties NO funcionan dentro de `@media`, así que estos
@@ -234,16 +246,19 @@ const { title, image, summary, url, lang, links, activeId } = Astro.props;
 
 	/* ===== Lenguaje de hover base reutilizable (paso A de interacción) =====
 		.interactive = card/panel clicable: eleva + ilumina borde y glow cian en
-		hover y en foco de teclado. .card-title = el único hijo que se enciende;
-		cuerpo, meta y chips no cambian. Ver DESIGN_SYSTEM.md · 08 Interacción.
+		hover (solo con ratón: en táctil se quedaría pegado) y en foco de teclado.
+		.card-title = el único hijo que se enciende; cuerpo, meta y chips no
+		cambian. Ver DesignSystem.md · 08 Interacción.
 		:has(:focus-visible) cubre cards cuyo elemento clicable es un hijo anidado
 		(p. ej. un <a> que cubre la card vía ::after, como en Proyectos) — mismo
 		patrón que ya usa Proyectos para su anillo de foco. Experiencia y
 		Tecnologías reusan estas dos clases sin redefinirlas. */
 	.interactive {
-		transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+		transition:
+			transform var(--dur-ui) var(--ease-out),
+			border-color var(--dur-ui) ease,
+			box-shadow var(--dur-ui) ease;
 	}
-	.interactive:hover,
 	.interactive:focus-visible,
 	.interactive:has(:focus-visible) {
 		transform: translateY(-4px);
@@ -251,10 +266,19 @@ const { title, image, summary, url, lang, links, activeId } = Astro.props;
 		box-shadow: 0 0 10px var(--cyan-glow);
 		outline: none;
 	}
-	.interactive:hover .card-title,
 	.interactive:focus-visible .card-title,
 	.interactive:has(:focus-visible) .card-title {
 		color: var(--cyan-glow);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.interactive:hover {
+			transform: translateY(-4px);
+			border-color: var(--cyan-glow);
+			box-shadow: 0 0 10px var(--cyan-glow);
+		}
+		.interactive:hover .card-title {
+			color: var(--cyan-glow);
+		}
 	}
 
 	/* ===== Botón-título de una card =====
@@ -297,19 +321,33 @@ const { title, image, summary, url, lang, links, activeId } = Astro.props;
 		promueve aquí para que Proyectos lo comparta sin duplicar CSS. */
 	.detail-close-btn {
 		font-family: var(--font-body);
-		font-size: 0.85rem;
+		font-size: var(--fs-meta);
 		color: var(--bg-field);
 		background: none;
 		border: 1px solid var(--bg-field);
-		border-radius: 4px;
+		border-radius: var(--radius-s);
 		padding: 0.3em 0.6em;
 		cursor: pointer;
-		transition: background-color 0.2s ease;
+		position: relative;
+		transition: background-color var(--dur-press) ease;
 	}
-	.detail-close-btn:hover,
+	/* Área táctil de 44 px sin agrandar el dibujo. */
+	.detail-close-btn::after {
+		content: "";
+		position: absolute;
+		inset: 50% auto auto 50%;
+		width: max(100%, 44px);
+		height: 44px;
+		transform: translate(-50%, -50%);
+	}
 	.detail-close-btn:focus-visible {
 		background-color: color-mix(in srgb, var(--bg-field) 20%, transparent);
-		outline: none;
+		outline: 2px solid var(--bg-field);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.detail-close-btn:hover {
+			background-color: color-mix(in srgb, var(--bg-field) 20%, transparent);
+		}
 	}
 
 	/* ===== Gesto de "acceso denegado" reutilizable (Tecnologías, paso C; y
@@ -341,7 +379,7 @@ const { title, image, summary, url, lang, links, activeId } = Astro.props;
 		text-align: center;
 		pointer-events: none;
 		font-family: var(--font-terminal);
-		font-size: 1.15rem;
+		font-size: var(--fs-lead);
 		letter-spacing: 0.05em;
 		color: var(--red-glow);
 		background-color: color-mix(in srgb, var(--bg-field) 88%, transparent);
@@ -363,7 +401,7 @@ const { title, image, summary, url, lang, links, activeId } = Astro.props;
 	:focus-visible {
 		outline: 2px solid var(--cyan-glow);
 		outline-offset: 2px;
-		border-radius: 4px;
+		border-radius: var(--radius-s);
 	}
 
 	/* ===== Overlay CRT global: scanlines + viñeta + flicker =====

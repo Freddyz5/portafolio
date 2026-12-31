@@ -1,291 +1,88 @@
 ---
-interface Props{
-  input: {
-    id: string | null | undefined;
-    name?: string | null | undefined;
-    type: astroHTML.JSX.HTMLInputTypeAttribute | null | undefined;
-    placeholder?: string | null | undefined;
-    required?: string | boolean | null | undefined;
-    value?: string | number | string[] | null | undefined
-    dataKey?: string | null | undefined;
-  },
-  label?: {
-    labelName: string;
-    labelFor: string | null | undefined;
-    dataText: string;
-  }
-  margin?: string | null | undefined;
+/*
+  Campo del formulario de contacto: etiqueta fija arriba, nunca dentro del campo
+  (dentro desaparece al escribir). `multiline` lo pinta como <textarea>.
+*/
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: "text" | "email";
+  autocomplete?: "name" | "email" | "off";
+  multiline?: boolean;
+  required?: boolean;
 }
 
-const { input, label, margin = "1rem" } = Astro.props
-
-const { id, name, type, placeholder, required, value, dataKey } = input
-const { labelName, labelFor, dataText } = label || {}
+const { id, name, label, type = "text", autocomplete, multiline = false, required = true } = Astro.props;
 ---
 
-<div class="glitch-input-wrapper">
-  <div class="input-container">
-    {!label && <label for={id} class="visually-hidden">{placeholder}</label>}
-    <input
-      id={id}
-      name={name}
-      type={type}
-      class="holo-input"
-      placeholder={placeholder}
-      required={required}
-      value={value}
-      data-key={dataKey}
-    />
-    {label && (
-      <label for={labelFor} class="input-label" data-text={dataText}>
-        {labelName}
-      </label>
-    )}
-    <div class="input-border"></div>
-    <div class="input-scanline"></div>
+<div class="field">
+  <label for={id}>{label}</label>
+  <div class="control">
+    {multiline
+      ? <textarea id={id} name={name} rows="4" required={required}></textarea>
+      : <input id={id} name={name} type={type} autocomplete={autocomplete} required={required} />}
+    <span class="frame" aria-hidden="true"></span>
   </div>
 </div>
 
-<style define:vars={{ margin }}>
-  /* --- Root Variables & Wrapper --- */
-  .glitch-input-wrapper {
-    --primary-color: var(--cyan-glow);
-    --secondary-color: var(--red-glow);
-    --text-color: var(--red-core);
-
-    --glitch-anim-duration: 0.4s;
-
+<style>
+  .field {
+    width: 100%;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 16px;
-    margin: var(--margin);
-    width: 100%;
+    flex-direction: column;
+    gap: 0.4rem;
   }
-
-  /* --- Container  --- */
-  .input-container {
+  label {
+    font-size: var(--fs-body);
+    color: var(--red-text);
+  }
+  .control {
     position: relative;
-    width: 100%;
   }
-
-  /* --- Input --- */
-  .holo-input {
+  input,
+  textarea {
+    display: block;
     width: 100%;
-    height: 3.5rem;
-    background: transparent;
-    border: none;
-    border-radius: 10px;
-    outline: none;
+    min-height: 3.5rem;
     padding: 0 1rem;
+    background: var(--bg-field);
+    border-radius: var(--radius-m);
+    outline: none;
     font-family: inherit;
-    font-size: 1.1rem;
-    color: var(--text-color);
+    font-size: var(--fs-lead);
+    color: var(--red-core);
     caret-color: var(--amber-glow);
-    z-index: 10;
-    transition:
-      background 0.3s ease,
-      border-color 0.3s ease;
   }
-  .holo-input::placeholder {
-    color: var(--red-muted);
-    opacity: 0.5;
+  textarea {
+    padding: 0.75rem 1rem;
+    line-height: 1.5;
+    resize: vertical;
   }
-  .holo-input:focus{
-    color: var(--cyan-core);
-  }
-
-  /* --- Floating Label --- */
-  .input-label {
+  /* El borde va en una capa aparte para que el glitch del foco no mueva el texto. */
+  .frame {
     position: absolute;
-    top: 1rem;
-    left: 1rem;
-    color: var(--text-color);
-    opacity: 0.6;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    inset: 0;
+    border: 1px solid var(--red-text);
+    border-radius: var(--radius-m);
     pointer-events: none;
-    transition: all 0.3s ease;
-    z-index: 11;
+    transition: border-color var(--dur-press) ease;
   }
-  .holo-input:focus + .input-label,
-  .holo-input:not(:placeholder-shown) + .input-label {
-    top: -1.5rem;
-    left: 0;
-    font-size: 0.8rem;
-    opacity: 1;
-    color: var(--primary-color);
+  :is(input, textarea):focus ~ .frame {
+    border-color: var(--cyan-glow);
+    box-shadow: 0 0 6px var(--cyan-glow);
+    animation: glitch-border 0.4s steps(2, end);
   }
 
-  .holo-input:focus + .input-label::before,
-  .holo-input:focus + .input-label::after {
-    content: attr(data-text);
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--glitch-label-bg);
-  }
-  .holo-input:focus + .input-label::before {
-    color: var(--secondary-color);
-    animation: glitch-label var(--glitch-anim-duration)
-      cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-  }
-  .holo-input:focus + .input-label::after {
-    color: var(--primary-color);
-    animation: glitch-label var(--glitch-anim-duration)
-      cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both;
-  }
-
-  /* --- Decorative Layers --- */
-  .input-border,
-  .input-scanline {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-  .input-border {
-    border-radius: 10px;
-    border: 1px solid var(--secondary-color);
-    opacity: 0.5;
-    transition: all 0.3s ease;
-  }
-
-  .input-scanline {
-    height: 100%;
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      var(--cyan-muted) 48%,
-      var(--cyan-glow) 50%,
-      var(--cyan-muted) 52%,
-      transparent 100%
-    );
-    opacity: 0;
-  }
-
-  /* --- Data Visualization --- */
-  .holo-input:focus {
-    border-color: transparent;
-  }
-  .holo-input:focus ~ .input-border {
-    border-radius: 10px;
-    opacity: 1;
-  }
-  .holo-input:focus ~ .corner {
-    width: 1.25rem;
-    height: 1.25rem;
-    border-width: 3px;
-    opacity: 1;
-  }
-  .holo-input:focus {
-    opacity: 1;
-  }
-  .holo-input:focus ~ .input-scanline {
-    animation: scan-vertical 4s linear infinite;
-  }
-  .holo-input:focus {
-    opacity: 1;
-  }
-
-  /* --- Keyframes --- */
-  @keyframes glitch-label {
-    0% {
-      transform: translate(0);
-      clip-path: inset(0 0 0 0);
-    }
-    20% {
-      transform: translate(-0.2rem, 0.1rem);
-      clip-path: inset(50% 0 20% 0);
-    }
-    40% {
-      transform: translate(0.1rem, -0.1rem);
-      clip-path: inset(20% 0 60% 0);
-    }
-    60% {
-      transform: translate(-0.15rem, 0.1rem);
-      clip-path: inset(80% 0 5% 0);
-    }
-    80% {
-      transform: translate(0.15rem, -0.15rem);
-      clip-path: inset(30% 0 45% 0);
-    }
-    100% {
-      transform: translate(0);
-      clip-path: inset(0 0 0 0);
-    }
-  }
-
-  @keyframes scan-vertical {
-    0% {
-      opacity: 0;
-      transform: translateY(-100%);
-    }
-    25% {
-      opacity: 0.5;
-    }
-    75% {
-      opacity: 0.5;
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(100%);
-    }
-  }
-
-  @keyframes data-pulse {
-    0%,
-    100% {
-      transform: scaleY(0.2);
-      opacity: 0.3;
-    }
-    50% {
-      transform: scaleY(1);
-      opacity: 0.8;
-    }
-  }
-  
-  /* --- Glitch effect for border --- */
-  .holo-input:focus ~ .input-border {
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-radius: 10px;
-    border: 1px solid var(--primary-color);
-    animation: glitch-border var(--glitch-anim-duration) steps(2, end) alternate;
-    opacity: 1;
-  }
-
-  /* --- Keyframes for glitch border --- */
   @keyframes glitch-border {
-    0% {
-      transform: translate(0, 0);
-      box-shadow: 0 0 3px var(--primary-color);
-    }
-    20% {
-      transform: translate(-1px, 1px);
-      box-shadow: -2px 2px 4px var(--secondary-color);
-    }
-    40% {
-      transform: translate(1px, -1px);
-      box-shadow: 2px -2px 4px var(--primary-color);
-    }
-    60% {
-      transform: translate(-1px, -1px);
-      box-shadow: -2px -2px 4px var(--secondary-color);
-    }
-    80% {
-      transform: translate(1px, 1px);
-      box-shadow: 2px 2px 4px var(--primary-color);
-    }
-    100% {
-      transform: translate(0, 0);
-      box-shadow: 0 0 3px var(--secondary-color);
-    }
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-1px, 1px); }
+    40% { transform: translate(1px, -1px); }
+    60% { transform: translate(-1px, -1px); }
+    80% { transform: translate(1px, 1px); }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    :is(input, textarea):focus ~ .frame { animation: none; }
+  }
 </style>
