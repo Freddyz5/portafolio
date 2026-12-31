@@ -17,7 +17,7 @@ const ui = UI_LABELS[lang];
 <!--
   Los estilos van `is:global` a propósito: el contenido del preview lo construye
   LabController con innerHTML, así que no lleva los atributos de scoping de Astro.
-  La "Vista CV" replica los estilos de src/modules/cv (Layout + componentes); si
+  La "Vista CV" replica los estilos de src/modules/resume (Layout + componentes); si
   cambia el diseño del CV real, hay que reflejarlo aquí y en utils/cvRenderer.ts.
 -->
 <style is:global>
@@ -33,7 +33,7 @@ const ui = UI_LABELS[lang];
   }
 
   /* ============================================================
-     Vista CV — replica de /[lang]/cv (Layout + componentes)
+     Vista CV — replica de /[lang]/portfolio/resume (Layout + componentes)
      ============================================================ */
   .cv-view {
     background: #efeeee;

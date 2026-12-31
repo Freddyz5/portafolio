@@ -9,8 +9,8 @@
   "modules": [
     "portfolio",
     "terminal",
-    "cv",
-    "cv-lab",
+    "resume",
+    "resume-lab",
     "services",
     "design-system"
   ],

@@ -1,4 +1,4 @@
-// "Vista CV": replica la estética y el markup de /[lang]/cv (src/modules/cv).
+// "Vista CV": replica la estética y el markup de /[lang]/portfolio/resume (src/modules/resume).
 // Se duplica aquí porque el lab renderiza en el cliente y no puede instanciar los
 // componentes .astro. Si cambia el diseño del CV real, hay que reflejarlo aquí y
 // en los estilos globales de components/Preview.astro.
@@ -11,7 +11,7 @@ type Ctx = { t: PreviewLabels; locale: string };
 
 // Se replica EXACTAMENTE el formateo del CV real: toLocaleString sin `timeZone` y
 // getUTCFullYear en educación. Para fechas de solo mes (p. ej. "2025-04") el
-// resultado depende de la zona horaria, igual que en /[lang]/cv.
+// resultado depende de la zona horaria, igual que en /[lang]/portfolio/resume.
 function monthYear(date: string | null | undefined, { t, locale }: Ctx): string {
   if (!date) return esc(t.present);
   const d = new Date(date);

@@ -1,7 +1,7 @@
 // Iconos del hero de la "Vista CV", como strings porque el preview se construye
 // en el cliente y no puede instanciar los componentes de src/shared/icons.
 // Son los mismos SVG (MapPin, Mail, Phone, Link, Linkedin, Github) a 18x18, que es
-// el tamaño que usa src/modules/cv/components/Hero.astro.
+// el tamaño que usa src/modules/resume/components/Hero.astro.
 export const CV_ICONS: Record<string, string> = {
   mapPin: `<svg
     xmlns="http://www.w3.org/2000/svg"

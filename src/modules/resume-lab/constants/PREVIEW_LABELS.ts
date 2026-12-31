@@ -1,7 +1,7 @@
 // Textos que se usan en el cliente al construir el preview.
 //
 // PREVIEW_LABELS: títulos de sección del CV renderizado. Replican los de
-// src/modules/cv (Skills usa el título con isDev = true, igual que /[lang]/cv).
+// src/modules/resume (Skills usa el título con isDev = true, igual que /[lang]/portfolio/resume).
 // STATUS_LABELS: mensajes de estado/error del panel.
 
 export type PreviewLabels = {
