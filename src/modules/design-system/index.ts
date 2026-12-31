@@ -1,1 +1,1 @@
-export { default as DesignSystemPage } from './DesignSystem.astro';
+export { default as DesignSystemPage } from './DesignSystemPage.astro';
