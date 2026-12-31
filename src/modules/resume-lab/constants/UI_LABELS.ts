@@ -2,6 +2,7 @@
 export type UiLabels = {
   title: string;
   hint: string;
+  inputLabel: string;
   placeholder: string;
   load: string;
   loadBase: string;
@@ -18,6 +19,7 @@ export const UI_LABELS: Record<'es' | 'en', UiLabels> = {
   es: {
     title: "CV Lab",
     hint: "Pega el JSON de una variante y previsualiza el CV. Imprime a PDF con Ctrl/Cmd+P.",
+    inputLabel: "JSON de la variante",
     placeholder: "Pega aquí el JSON de la variante…",
     load: "Cargar maestro",
     loadBase: "Cargar base",
@@ -32,6 +34,7 @@ export const UI_LABELS: Record<'es' | 'en', UiLabels> = {
   en: {
     title: "CV Lab",
     hint: "Paste a variant JSON and preview the CV. Print to PDF with Ctrl/Cmd+P.",
+    inputLabel: "Variant JSON",
     placeholder: "Paste the variant JSON here…",
     load: "Load master",
     loadBase: "Load blank",

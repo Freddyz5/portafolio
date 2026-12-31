@@ -17,6 +17,7 @@ interface Props {
   repo: string;
   projectStatus?: "active" | "finished" | "cancelled" | "personal" | "paused" ;
   showStatus?: boolean;
+  headingLevel?: 2 | 3;
 }
 
 const {
@@ -31,7 +32,10 @@ const {
   repo,
   projectStatus,
   showStatus = false,
+  headingLevel = 3,
 } = Astro.props;
+
+const Heading = `h${headingLevel}` as "h2" | "h3";
 
 // Chips visibles en la tarjeta (el stack completo se ve en el detalle).
 const STACK_LIMIT = 5;
@@ -55,7 +59,7 @@ const vtTitle = id
 <article id={id} data-project-id={id} class="project-card interactive">
   <header>
     <SquareChevronRight />
-    <h5 style={vtTitle}>{name.split(" ").join("_")}</h5>
+    <span class="file-name" style={vtTitle}>{name.split(" ").join("_")}</span>
     {showStatus && projectStatus && (
       <StatusBadge lang={lang} status={projectStatus} />
     )}
@@ -63,13 +67,13 @@ const vtTitle = id
   <figure style={vtFigure}>
     <img
       src={image ?? "https://images.unsplash.com/photo-1688377051459-aebb99b42bff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjeWJlcnB1bmslMjBjaXR5JTIwbmVvbnxlbnwxfHx8fDE3NjMwNzkzODd8MA&ixlib=rb-4.1.0&q=80&w=1080"}
-      alt="Project Image"
+      alt={image ? (lang === "es" ? `Vista previa de ${name}` : `Preview of ${name}`) : ""}
       width="100%"
       height="100%"
     />
   </figure>
   <div class="content">
-    <h4 class="card-title"><a class="card-link" href={href}>{name}</a></h4>
+    <Heading class="card-title"><a class="card-link" href={href}>{name}</a></Heading>
 
     <p>{ summary ? summary  : description }</p>
 
@@ -134,7 +138,7 @@ const vtTitle = id
     letter-spacing: 0.05em;
     transition: color 0.3s ease;
   }
-  header h5 { font-weight: 500; flex: 1; }
+  .file-name { font-size: 0.83em; font-weight: 500; flex: 1; }
   figure {
     width: 100%;
     height: 200px;
@@ -151,7 +155,7 @@ const vtTitle = id
     gap: 0.8rem;
     flex: 1;
   }
-  .content h4 {
+  .content .card-title {
     font-family: var(--font-display);
     font-size: var(--fs-lead);
     font-weight: 600;

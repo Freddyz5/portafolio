@@ -8,6 +8,8 @@ interface Props {
   showStatus?: boolean;
   title?: string;
   subTittle?: string;
+  /** 1 en la página de proyectos (es su título), 2 en la home. */
+  headingLevel?: 1 | 2;
 }
 
 const {
@@ -18,10 +20,11 @@ const {
   subTittle = lang === "es"
     ? "PRESENTACIÓN_DE_PORTAFOLIO • SISTEMAS_DE_MISIÓN_CRÍTICA"
     : "PORTFOLIO_SHOWCASE • MISSION_CRITICAL_SYSTEMS",
+  headingLevel = 2,
 } = Astro.props;
 ---
 
-<Section id="projects" title={title} subTittle={subTittle}>
+<Section id="projects" title={title} subTittle={subTittle} headingLevel={headingLevel}>
   <div class="cards-wrapper">
     {projects && projects.map(({ id, name, image, summary, description, technologies, url, repo, projectStatus }) =>
       <ProjectsCard
@@ -36,6 +39,7 @@ const {
         repo={repo}
         projectStatus={projectStatus}
         showStatus={showStatus}
+        headingLevel={headingLevel === 1 ? 2 : 3}
       />
     )}
   </div>

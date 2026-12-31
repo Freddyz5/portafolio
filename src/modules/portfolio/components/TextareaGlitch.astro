@@ -32,7 +32,7 @@ const { labelName, labelFor, dataText } = label
       data-key={dataKey}
     >{value}</textarea>
     <label for={labelFor} class="input-label" data-text={dataText}>
-      {labelName}
+      {labelName ?? <span class="visually-hidden">{dataText}</span>}
     </label>
     <div class="input-border"></div>
     <div class="input-scanline"></div>

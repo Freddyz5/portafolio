@@ -20,6 +20,7 @@ const ui = UI_LABELS[lang];
   <div id="error-box" class="box error" hidden></div>
   <div id="warn-box" class="box warn" hidden></div>
 
+  <label for="cv-input" class="visually-hidden">{ui.inputLabel}</label>
   <textarea id="cv-input" spellcheck="false" placeholder={ui.placeholder}></textarea>
 
   <div class="btns">
@@ -67,6 +68,16 @@ const ui = UI_LABELS[lang];
     background: #111;
     color: #fff;
     padding: 6px 10px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   textarea {

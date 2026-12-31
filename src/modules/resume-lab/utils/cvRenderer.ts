@@ -223,5 +223,5 @@ export function buildCVView(data: any, lang: 'es' | 'en'): string {
       )
     );
 
-  return `<div class="cv-view"><main class="cv-main">${out.join('')}</main></div>`;
+  return `<div class="cv-view"><div class="cv-main">${out.join('')}</div></div>`;
 }

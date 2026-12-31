@@ -290,7 +290,7 @@ const teamEntries = (works ?? []).flatMap((w) =>
       if (lastTrigger) {
         lastTrigger.style.removeProperty("view-transition-name");
         lastTrigger.style.removeProperty("view-transition-class");
-        lastTrigger.focus();
+        lastTrigger.querySelector<HTMLElement>(".card-trigger")?.focus();
       }
       lastTrigger = null;
     });
@@ -310,13 +310,9 @@ const teamEntries = (works ?? []).flatMap((w) =>
     closeBtn?.addEventListener("click", () => closeTeam());
 
     document.querySelectorAll<HTMLElement>(".team").forEach((teamEl) => {
+      // Toda la card es clicable; con teclado, el <button> del título dispara
+      // este mismo click.
       teamEl.addEventListener("click", () => openTeam(teamEl));
-      teamEl.addEventListener("keydown", (e: KeyboardEvent) => {
-        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
-          e.preventDefault();
-          openTeam(teamEl);
-        }
-      });
     });
   }
 </script>

@@ -3,7 +3,9 @@
 // Tecnologías (paso C de interacción) y lo reusa cualquier otro elemento
 // clicable sin nada que revelar (ej. la foto de About). Requiere que el
 // elemento tenga las clases globales .denied/.denied-msg (Layout.astro) y,
-// opcionalmente, un hijo .denied-msg con data-text para el mensaje.
+// opcionalmente, un hijo .denied-msg con data-text para el mensaje. El elemento
+// lleva dentro un <button class="card-trigger">: con teclado, Enter/Espacio
+// sobre él disparan este mismo click.
 export function wireDeniedGesture(el: HTMLElement) {
   const msg = el.querySelector<HTMLElement>(".denied-msg");
 
@@ -22,12 +24,6 @@ export function wireDeniedGesture(el: HTMLElement) {
   }
 
   el.addEventListener("click", trigger);
-  el.addEventListener("keydown", (e: KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
-      e.preventDefault();
-      trigger();
-    }
-  });
   // El shake es de un solo ciclo (no infinite): al terminar, se limpia sola.
   el.addEventListener("animationend", () => el.classList.remove("denied"));
 }

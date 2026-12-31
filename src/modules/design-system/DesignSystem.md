@@ -192,6 +192,8 @@ El hover **no repinta** la card, solo señala que es interactiva. Cambian 3 cosa
 }
 ```
 
+**Marcado:** la card no lleva `role="button"`, porque ocultaría sus encabezados a los lectores de pantalla. El botón real es `<button class="card-trigger">` dentro del título; el click se escucha en la card entera y el foco se dibuja en ella.
+
 Reposo: los títulos de card van en `--red-core` o `--cyan-core` (claros), **no** en `--red-glow`. El único rojo brillante de cada sección es su **header** — así el rojo sigue siendo escaso.
 
 ### Click = revelar (jerarquía de 3 niveles)
