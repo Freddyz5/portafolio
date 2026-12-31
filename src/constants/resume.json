@@ -1194,6 +1194,138 @@
       "url": "",
       "repo": "https://github.com/Freddyz5/jardin-zen",
       "image": "https://res.cloudinary.com/dgmgdb1hg/image/upload/c_crop,g_north_west,h_500,w_714,y_293/lngczdg3zgvmvzjdmgug.jpg"
+    },
+    {
+      "id": "proj-palsabi",
+      "featured": true,
+      "projectStatus": "active",
+      "name": {
+        "es": "Palsabi",
+        "en": "Palsabi"
+      },
+      "startDate": "2026-10",
+      "endDate": null,
+      "status": {
+        "es": "Desplegado · En evolución",
+        "en": "Live · Evolving"
+      },
+      "tags": [
+        "fullstack",
+        "architecture",
+        "product"
+      ],
+      "priority": 4,
+      "summary": {
+        "es": "Sitio web y panel de administración de una librería cristiana de Ecuador: catálogo con buscador, pedidos que se envían por WhatsApp y gestión completa del contenido desde un solo lugar.",
+        "en": "Website and admin panel for a Christian bookstore in Ecuador: a searchable catalog, orders sent through WhatsApp, and full content management from a single place."
+      },
+      "description": {
+        "es": "Palsabi es una librería cristiana de Ecuador que vende sobre todo en línea. El sitio da un lugar propio a quien la descubre en Instagram o en su stand: explora los libros, arma su pedido y lo envía por WhatsApp, donde se cierra la venta. El dueño administra libros, precios, stock, portadas y el orden de la página de inicio desde un panel privado. Lo desarrollé en solitario, con más de 400 commits, como un monorepo con dos aplicaciones (web en Astro y API REST en Hono) sobre paquetes compartidos de dominio, autenticación y base de datos, con arquitectura hexagonal y desplegado en producción.",
+        "en": "Palsabi is a Christian bookstore in Ecuador that sells mostly online. The site gives people who discover it on Instagram or at its stand a place of its own: they browse the books, put together an order, and send it through WhatsApp, where the sale is closed. The owner manages books, prices, stock, covers, and the home page order from a private panel. I developed it solo, with over 400 commits, as a monorepo with two applications (an Astro website and a Hono REST API) on top of shared domain, authentication, and database packages, using hexagonal architecture and deployed to production."
+      },
+      "highlights": [
+        {
+          "id": "hl-ps-architecture",
+          "priority": 1,
+          "tags": [
+            "architecture",
+            "backend"
+          ],
+          "text": {
+            "es": "Diseñé el monorepo con Turborepo y Bun siguiendo arquitectura hexagonal: el paquete de dominio no conoce HTTP, el framework web ni la base de datos, y recibe sus adaptadores desde la API.",
+            "en": "Designed the monorepo with Turborepo and Bun following hexagonal architecture: the domain package knows nothing about HTTP, the web framework, or the database, and receives its adapters from the API."
+          }
+        },
+        {
+          "id": "hl-ps-api",
+          "priority": 2,
+          "tags": [
+            "backend",
+            "fullstack"
+          ],
+          "text": {
+            "es": "Construí la API REST con Hono y validación con Zod, y la conecté a la web con un cliente tipado de extremo a extremo: si cambia una respuesta de la API, la web deja de compilar.",
+            "en": "Built the REST API with Hono and Zod validation, and connected it to the website through an end-to-end typed client: if an API response changes, the website stops compiling."
+          }
+        },
+        {
+          "id": "hl-ps-catalog",
+          "priority": 3,
+          "tags": [
+            "frontend",
+            "product"
+          ],
+          "text": {
+            "es": "Desarrollé la portada y el catálogo en Astro sin cargar React en las páginas públicas: filtros por categoría, buscador por título, autor o ISBN que ignora tildes, páginas compartibles por colección y pedidos de uno o varios libros con el mensaje de WhatsApp ya escrito.",
+            "en": "Developed the home page and catalog in Astro without loading React on public pages: category filters, accent-insensitive search by title, author, or ISBN, shareable collection pages, and orders for one or several books with the WhatsApp message already written."
+          }
+        },
+        {
+          "id": "hl-ps-admin",
+          "priority": 4,
+          "tags": [
+            "frontend",
+            "fullstack"
+          ],
+          "text": {
+            "es": "Implementé el panel de administración con islas de React y TanStack Query para gestionar libros, colecciones, categorías y experiencias de lectores, subir portadas a Cloudflare R2 y ordenar la página de inicio.",
+            "en": "Implemented the admin panel with React islands and TanStack Query to manage books, collections, categories, and reader experiences, upload covers to Cloudflare R2, and arrange the home page."
+          }
+        },
+        {
+          "id": "hl-ps-security",
+          "priority": 5,
+          "tags": [
+            "backend"
+          ],
+          "text": {
+            "es": "Integré la autenticación con Better Auth, con acceso limitado a correos autorizados y límites de intentos por IP y por cuenta, y añadí política de seguridad de contenido (CSP) y cabeceras de seguridad en la web y la API.",
+            "en": "Integrated authentication with Better Auth, with access restricted to authorized emails and attempt limits per IP and per account, and added a content security policy (CSP) and security headers to both the website and the API."
+          }
+        },
+        {
+          "id": "hl-ps-db",
+          "priority": 6,
+          "tags": [
+            "backend"
+          ],
+          "text": {
+            "es": "Modelé la base de datos PostgreSQL en Neon con Drizzle ORM y migraciones versionadas.",
+            "en": "Modeled the PostgreSQL database on Neon with Drizzle ORM and versioned migrations."
+          }
+        },
+        {
+          "id": "hl-ps-delivery",
+          "priority": 7,
+          "tags": [
+            "infra",
+            "testing"
+          ],
+          "text": {
+            "es": "Configuré el despliegue en Netlify con entornos de producción, desarrollo y una preview por cada pull request; escribí más de 140 pruebas automatizadas en el monorepo, los tipos y las pruebas de cada aplicación se verifican antes de publicar, y en desarrollo se omite el build de la aplicación que un cambio no afecta.",
+            "en": "Set up deployment on Netlify with production and development environments plus a preview for every pull request; I wrote over 140 automated tests across the monorepo, each application's types and tests are checked before publishing, and development builds are skipped for an application that a change does not affect."
+          }
+        }
+      ],
+      "technologies": [
+        "TypeScript",
+        "Astro",
+        "React",
+        "Tailwind CSS",
+        "TanStack Query",
+        "Hono",
+        "Zod",
+        "Better Auth",
+        "Drizzle ORM",
+        "PostgreSQL",
+        "Neon",
+        "Cloudflare R2",
+        "Turborepo",
+        "Bun",
+        "Netlify"
+      ],
+      "url": "https://palsabi.com",
+      "repo": ""
     }
   ]
 }
