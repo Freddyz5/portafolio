@@ -1,0 +1,30 @@
+{
+  "preset": "ts-hexagonal",
+  "variants": [
+    {
+      "name": "web-astro",
+      "path": "."
+    }
+  ],
+  "modules": [
+    "portfolio",
+    "terminal",
+    "cv",
+    "cv-lab",
+    "services",
+    "design-system"
+  ],
+  "layout": "standalone",
+  "decisions": {
+    "commentsLanguage": "es",
+    "urlLanguage": "en",
+    "locales": [
+      "en",
+      "es"
+    ],
+    "defaultLocale": "en",
+    "moduleCase": "kebab-case",
+    "sharedPath": "src/shared",
+    "contentFormat": "Un JSON por tema en src/content/, con { es, en } en cada campo"
+  }
+}
