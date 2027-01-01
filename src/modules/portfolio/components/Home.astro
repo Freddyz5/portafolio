@@ -63,23 +63,6 @@ const { lang, name, label } = Astro.props;
 	projectsButton?.addEventListener("click", () => {
 		document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
 	});
-
-	// Reloj de misión T+HH:MM:SS. Cuenta hacia arriba; congelado en reduced-motion.
-	const clockEl = document.querySelector<HTMLElement>(".hero-clock");
-	if (clockEl) {
-		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		let total = 3 * 3600 + 47 * 60 + 12; // base 03:47:12 (igual que el diseño)
-		const pad = (n: number) => String(n).padStart(2, "0");
-		const fmt = (s: number) =>
-			`T+${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
-		clockEl.textContent = fmt(total);
-		if (!reduce) {
-			window.setInterval(() => {
-				total += 1;
-				clockEl.textContent = fmt(total);
-			}, 1000);
-		}
-	}
 </script>
 
 <style>
@@ -94,17 +77,6 @@ const { lang, name, label } = Astro.props;
 		margin-top: 5em;
 		text-align: center;
 		scroll-margin-top: 5em;
-	}
-	/* ===== Cuerpo del hero (columna central) ===== */
-	.hero-body {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: clamp(1rem, 3vh, 2rem);
-		padding: clamp(1.5rem, 4vh, 3rem) 1rem calc(var(--cmd-console-h) + 1rem);
-		text-align: center;
 	}
 	.ship-scan {
 		position: absolute;
@@ -175,22 +147,20 @@ const { lang, name, label } = Astro.props;
 		padding-top: 1.5em;
 	}
 	@keyframes hero-scan {
-		0% { top: 8%; opacity: 0; }
+		0% { transform: translateY(8vh); opacity: 0; }
 		8% { opacity: 0.5; }
 		85% { opacity: 0.5; }
-		100% { top: 55%; opacity: 0; }
+		100% { transform: translateY(55vh); opacity: 0; }
 	}
 	@keyframes hero-cursor-blink {
 		0%, 49% { opacity: 1; }
 		50%, 100% { opacity: 0; }
 	}
 
-	/* ===== Móvil (≤600): nombre más chico, CTAs apilados, callouts ocultos y el
+	/* ===== Móvil (≤600): nombre más chico, CTAs apilados y el
 	   bloque de texto sube (menos padding) para que no desborde el 100dvh ===== */
 	@media (max-width: 600px) {
-		.callout { display: none; }
 		.button-container { flex-direction: column; width: 100%; }
-		.btn-quiet { width: 100%; }
 		h1 { font-size: 2rem; }
 		article { padding-top: 4rem; width: 88vw; }
 	}

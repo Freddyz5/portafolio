@@ -59,8 +59,22 @@ const { projects } = data;
       window.setTimeout(applyOnce, 800);
     }
 
+    const listTitle = document.title;
+
+    // Tras cerrar, el foco vuelve a la tarjeta de la que se vino: si no, cae
+    // en <body> y con teclado hay que empezar la página de cero.
+    let openedId: string | null = null;
+    function focusOpenedCard() {
+      if (!openedId) return;
+      document
+        .querySelector<HTMLElement>(`.project-card[data-project-id="${openedId}"] .card-link`)
+        ?.focus();
+      openedId = null;
+    }
+
     // Función para mostrar todos los proyectos
     function showAllProjects() {
+      document.title = listTitle;
       projectsList.style.display = 'block';
       projectDetail.style.display = 'none';
 
@@ -95,6 +109,8 @@ const { projects } = data;
       projectsList.style.display = 'none';
       projectDetail.style.display = 'flex';
       projectCard.style.display = 'block';
+      openedId = projectId;
+      document.title = `${projectCard.dataset.title} · ${listTitle}`;
     }
 
     // Manejar el botón de cerrar/volver — delegado en la sección porque hay uno
@@ -105,7 +121,10 @@ const { projects } = data;
       if (!target.closest('.detail-close-btn')) return;
       e.preventDefault();
       clearProjectIdFromURL();
-      withTransition(showAllProjects);
+      withTransition(() => {
+        showAllProjects();
+        focusOpenedCard();
+      });
     });
 
     // Verificar si hay un ID en la URL al cargar. Sin envolver: en la carga
@@ -122,8 +141,12 @@ const { projects } = data;
       withTransition(() => {
         if (projectId) {
           showProjectDetail(projectId);
+          document
+            .querySelector<HTMLElement>(`.project-detail-card[data-project-id="${projectId}"] h1`)
+            ?.focus();
         } else {
           showAllProjects();
+          focusOpenedCard();
         }
       });
     });

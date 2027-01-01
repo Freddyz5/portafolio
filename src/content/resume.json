@@ -27,7 +27,10 @@
     "image": {
       "url1": "/freddytacuri.png",
       "url2": "/freddytacuripixel.png",
-      "alt": "Foto de Freddy Tacuri"
+      "alt": {
+        "es": "Foto de Freddy Tacuri",
+        "en": "Photo of Freddy Tacuri"
+      }
     },
     "email": "freddyltacuri@gmail.com",
     "phone": "+593 99 578 1302",
@@ -898,7 +901,7 @@
       ],
       "url": "https://palsabi.com",
       "repo": "",
-      "image": "https://file.notion.com/f/f/964513da-6865-48ee-a858-33d5750fb0f1/21f1cccc-229e-46bd-bbc0-507deda77b0e/Captura_de_pantalla_2026-12-31_a_las_9.27.55_a._m..png?table=block&id=44703c94-7420-80cd-9b04-f4b36a4f0efb&spaceId=964513da-6865-48ee-a858-33d5750fb0f1&expirationTimestamp=1798754400000&signature=CnRRRkgh0IZAZDtfHU2DBWNrBP_7RmXPvQTeLKlPSbw&downloadName=Captura+de+pantalla+2026-12-31+a+las+9.27.55%E2%80%AFa.%E2%80%AFm..png"
+      "image": "/projects/palsabi-1600.webp"
     },
     {
       "id": "proj-vision-craft",

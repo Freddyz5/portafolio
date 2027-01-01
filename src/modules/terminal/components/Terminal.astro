@@ -750,7 +750,7 @@ const hint = isEs ? "[ / ] enfocar · [ esc ] cerrar" : "[ / ] focus · [ esc ] 
 		padding: 0.4em 0.6em;
 		/* Historial en la misma tipografía que el input (VT323) para coherencia. */
 		font-family: var(--font-terminal);
-		font-size: clamp(1rem, 2.6vw, 1.2rem);
+		font-size: var(--fs-lead);
 		line-height: 1.3;
 		background-color: color-mix(in srgb, var(--bg-field) 78%, transparent);
 		backdrop-filter: blur(10px);
@@ -782,7 +782,7 @@ const hint = isEs ? "[ / ] enfocar · [ esc ] cerrar" : "[ / ] focus · [ esc ] 
     align-items: center;
   }
 	.cmdbar__prompt-top {
-		font-size: clamp(0.85rem, 2.6vw, 1.05rem);
+		font-size: var(--fs-body);
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -825,7 +825,7 @@ const hint = isEs ? "[ / ] enfocar · [ esc ] cerrar" : "[ / ] focus · [ esc ] 
 	.cmdbar__prompt {
 		display: flex;
 		align-items: center;
-		font-size: clamp(0.95rem, 2.8vw, 1.15rem);
+		font-size: var(--fs-lead);
 		white-space: nowrap;
 		cursor: text;
 	}
@@ -835,7 +835,7 @@ const hint = isEs ? "[ / ] enfocar · [ esc ] cerrar" : "[ / ] focus · [ esc ] 
 		background: transparent;
 		color: var(--amber-core);
 		font-family: var(--font-terminal);
-		font-size: clamp(1rem, 3vw, 1.25rem);
+		font-size: var(--fs-lead);
 		caret-color: var(--amber-glow);
 		/* Cursor de bloque en ámbar donde el navegador lo soporta (progresivo);
        si no, cae a la barra parpadeante nativa, también en ámbar. El parpadeo
@@ -855,10 +855,10 @@ const hint = isEs ? "[ / ] enfocar · [ esc ] cerrar" : "[ / ] focus · [ esc ] 
 	}
 	.cmdbar__hint {
 		font-family: var(--font-body);
-		font-size: 0.62rem;
+		font-size: var(--fs-meta);
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: color-mix(in srgb, var(--red-core) 50%, transparent);
+		color: color-mix(in srgb, var(--red-core) 65%, transparent);
 		white-space: nowrap;
 	}
 	@media (prefers-reduced-motion: reduce) {

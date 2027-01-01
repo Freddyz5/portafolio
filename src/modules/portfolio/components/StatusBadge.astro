@@ -16,7 +16,7 @@ const LABELS: Record<Props["status"], { es: string; en: string }> = {
 
 const COLORS: Record<Props["status"], string> = {
   active: "var(--cyan-glow)",
-  finished: "var(--red-muted)",
+  finished: "var(--red-text)",
   cancelled: "var(--red-glow)",
   personal: "var(--amber-glow)",
   paused: "var(--amber-core)",
@@ -31,11 +31,11 @@ const color = COLORS[status] ?? COLORS.active;
 <style>
   .status-badge {
     font-family: var(--font-terminal);
-    font-size: 0.9em;
+    font-size: var(--fs-body);
     letter-spacing: 0.05em;
     color: var(--badge-color);
     border: 1px solid var(--badge-color);
-    border-radius: 3px;
+    border-radius: var(--radius-s);
     padding: 0.1em 0.5em;
     white-space: nowrap;
   }

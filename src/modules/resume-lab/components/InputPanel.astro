@@ -113,9 +113,11 @@ const ui = UI_LABELS[lang];
     cursor: pointer;
   }
 
-  .btns button:hover {
-    box-shadow: 2px 2px 0px 0px #555;
-    scale: 1.02;
+  @media (hover: hover) and (pointer: fine) {
+    .btns button:hover {
+      box-shadow: 2px 2px 0px 0px #555;
+      scale: 1.02;
+    }
   }
 
   #btn-clear, #btn-copy, #btn-base {
@@ -123,9 +125,11 @@ const ui = UI_LABELS[lang];
     color: #111;
   }
 
-  #btn-clear:hover {
-    box-shadow: 2px 2px 0px 0px #555;
-    scale: 1.02;
+  @media (hover: hover) and (pointer: fine) {
+    #btn-clear:hover {
+      box-shadow: 2px 2px 0px 0px #555;
+      scale: 1.02;
+    }
   }
 
   .box {

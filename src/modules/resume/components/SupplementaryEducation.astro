@@ -69,8 +69,10 @@ const { certificates, lang } = Astro.props;
     text-wrap: pretty;
   }
 
-  footer a:hover {
-    text-decoration: underline;
+  @media (hover: hover) and (pointer: fine) {
+    footer a:hover {
+      text-decoration: underline;
+    }
   }
 
   @media (width <= 700px) {

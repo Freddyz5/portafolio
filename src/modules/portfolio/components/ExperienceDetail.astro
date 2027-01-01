@@ -115,7 +115,7 @@ const teamEntries = (works ?? []).flatMap((w) =>
     max-height: min(88vh, 820px);
     background-color: var(--bg-base);
     border: 3px solid var(--red-glow);
-    border-radius: 6px;
+    border-radius: var(--radius-m);
     overflow: hidden;
   }
   .team-dialog-head {
@@ -149,9 +149,9 @@ const teamEntries = (works ?? []).flatMap((w) =>
   }
   .team-detail-context {
     font-family: var(--font-terminal);
-    font-size: 1rem;
+    font-size: var(--fs-lead);
     letter-spacing: 0.03em;
-    color: var(--red-muted);
+    color: var(--red-text);
     margin-top: 0.2rem;
   }
   .team-detail-meta {
@@ -164,6 +164,7 @@ const teamEntries = (works ?? []).flatMap((w) =>
   }
   .team-detail-date {
     font-family: var(--font-terminal);
+    font-size: var(--fs-body);
     letter-spacing: 0.04em;
   }
   .team-detail-summary {
@@ -177,9 +178,9 @@ const teamEntries = (works ?? []).flatMap((w) =>
   }
   .team-detail-section h4 {
     font-family: var(--font-terminal);
-    font-size: 1.25rem;
+    font-size: var(--fs-lead);
     letter-spacing: 0.02em;
-    color: var(--red-accent);
+    color: var(--red-label);
   }
   .stack-tags {
     display: flex;

@@ -20,12 +20,12 @@ const menuLinks = links ? links.filter((link) => !link.isIcon) : LINKS.filter((l
 	<section class="home-container">
 		<a id=`nav-${homeLink?.id}` href={homeLink?.href} class="home-link" data-nav-id={homeLink?.id}>
 			<span class="nav-mark" aria-hidden="true">◈</span>
-			<span class="nav-title">FR-3D • sistema nominal</span>
+			<span class="nav-title">FR-3D • {lang === "es" ? "sistema nominal" : "system nominal"}</span>
 		</a>
 	</section>
 
 	<section class="link-container">
-		<button id="menu" type="button" class="menu nav-link" aria-label="Menu" aria-controls="menu-list" aria-expanded="false">
+		<button id="menu" type="button" class="menu nav-link" aria-label={lang === "es" ? "Menú" : "Menu"} aria-controls="menu-list" aria-expanded="false">
 			<MenuIcon />
 		</button>
 
@@ -90,12 +90,6 @@ const menuLinks = links ? links.filter((link) => !link.isIcon) : LINKS.filter((l
 			.map((link) => ({ name: link.id, element: document.getElementById(link.id) }))
 			.filter((section) => section.element !== null);
 
-		window.addEventListener("load", () => {
-			navlinks.forEach((link) => {
-				link.children[1]?.classList.add("name-off");
-			});
-		});
-
 		window.addEventListener("scroll", () => {
 			let currentSection = "";
 			let sectionTop = 0;
@@ -116,12 +110,8 @@ const menuLinks = links ? links.filter((link) => !link.isIcon) : LINKS.filter((l
 
 				link.classList.remove("active");
 
-				link.children[1] ? link.children[1].classList.remove("name-off") : "";
-
-				if (navId === currentSection) {
-					navId === "home"
-						? link.children[1].classList.add("name-off")
-						: link.classList.add("active");
+				if (navId === currentSection && navId !== "home") {
+					link.classList.add("active");
 				}
 			});
 		});
@@ -162,6 +152,7 @@ const menuLinks = links ? links.filter((link) => !link.isIcon) : LINKS.filter((l
 	/* ===== Marca ◈ HLCS ===== */
 	.home-link {
 		width: fit-content;
+		min-height: 40px;
 		display: flex;
 		align-items: center;
 		text-decoration: none;
@@ -169,40 +160,32 @@ const menuLinks = links ? links.filter((link) => !link.isIcon) : LINKS.filter((l
 	}
 	.nav-mark {
 		font-family: var(--font-display);
-		font-size: 1.25rem;
+		font-size: var(--fs-lead);
 		line-height: 1;
 		color: var(--red-glow);
 		filter: drop-shadow(0 0 0.4rem var(--red-accent));
-		transition: 0.3s;
+		transition: transform var(--dur-ui) var(--ease-out), color var(--dur-ui) ease;
 	}
 	.nav-title {
 		font-family: var(--font-terminal);
 		color: var(--cyan-accent);
-		font-size: 1.25rem;
-		font-weight: 500;
+		font-size: var(--fs-lead);
 		letter-spacing: 0.06em;
-		transition: 0.3s;
+		transition: color var(--dur-ui) ease;
 	}
-	.cmd-console__cursor {
-    width: 0.5em;
-    height: 1em;
-    background-color: var(--amber-glow);
-    box-shadow: var(--text-glow-amber);
-    animation: cmd-console-blink 1.1s step-end infinite;
-  }
-	@keyframes cmd-console-blink {
-    0%, 49% { opacity: 1; }
-    50%, 100% { opacity: 0; }
-  }
-	.home-link:hover .nav-mark {
-		color: var(--cyan-glow);
-		filter: drop-shadow(0 0 0.5rem var(--cyan-accent));
-		transform: rotate(45deg);
-		transition: 0.3s;
+	@media (hover: hover) and (pointer: fine) {
+		.home-link:hover .nav-mark {
+			color: var(--cyan-glow);
+			filter: drop-shadow(0 0 0.5rem var(--cyan-accent));
+			transform: rotate(45deg);
+		}
+		.home-link:hover .nav-title {
+			color: var(--cyan-glow);
+			text-shadow: var(--text-glow-cyan);
+		}
 	}
-	.home-link:hover .nav-title {
-		color: var(--cyan-glow);
-		text-shadow: var(--text-glow-cyan);
+	@media (prefers-reduced-motion: reduce) {
+		.home-link:hover .nav-mark { transform: none; }
 	}
 
 	/* ===== Enlaces de navegación (texto discreto, no cajas) ===== */
@@ -230,18 +213,16 @@ const menuLinks = links ? links.filter((link) => !link.isIcon) : LINKS.filter((l
 		text-decoration: none;
 		padding: 0.35em 1em;
 		border: 1px solid transparent;
-		border-radius: 0.2em;
-		transition: 300ms;
+		border-radius: var(--radius-s);
+		transition: color var(--dur-ui) ease, border-color var(--dur-ui) ease;
 	}
-	.nav-link:hover {
-		color: var(--red-glow);
-		text-shadow: var(--text-glow-red);
-		border: 1px solid var(--red-glow);
+	@media (hover: hover) and (pointer: fine) {
+		.nav-link:hover {
+			color: var(--red-glow);
+			text-shadow: var(--text-glow-red);
+			border-color: var(--red-glow);
+		}
 	}
-	/* .name-off {
-		opacity: 0;
-		transition: 0.3s;
-	} */
 	.active {
 		color: var(--red-glow);
 		text-shadow: var(--text-glow-red);
@@ -274,7 +255,10 @@ const menuLinks = links ? links.filter((link) => !link.isIcon) : LINKS.filter((l
 		.menu {
 			display: flex;
 			align-items: center;
-			gap: 0.4em;
+			justify-content: center;
+			min-width: 44px;
+			height: 40px;
+			padding: 0;
 			color: var(--red-core);
 		}
 		.menu-list {
@@ -288,9 +272,15 @@ const menuLinks = links ? links.filter((link) => !link.isIcon) : LINKS.filter((l
 			top: 110%;
 			right: 1%;
 			padding: 0.8em 1em;
-			gap: 0.9em;
+			gap: 0;
 			border: 1px solid color-mix(in srgb, var(--red-muted) 60%, transparent);
-			border-radius: 0.5em;
+			border-radius: var(--radius-m);
+		}
+		/* :global: el enlace de idioma es la raíz de otro componente. */
+		.menu-list :global(.nav-link) {
+			min-height: 44px;
+			display: flex;
+			align-items: center;
 		}
 		.menu-list.open {
 			display: flex;

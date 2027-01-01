@@ -100,8 +100,10 @@ const { works, lang } = Astro.props;
     color: #444;
   }
 
-  article a:hover {
-    text-decoration: underline;
+  @media (hover: hover) and (pointer: fine) {
+    article a:hover {
+      text-decoration: underline;
+    }
   }
 
   article h4 {

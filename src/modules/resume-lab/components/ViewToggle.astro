@@ -35,9 +35,11 @@ const ui = UI_LABELS[lang];
     color: #fff;
   }
 
-  .view-toggle button.active:hover,
-  .view-toggle button:hover {
-    scale: 1.02;
-    box-shadow: 2px 2px 0px 0px #555;
+  @media (hover: hover) and (pointer: fine) {
+    .view-toggle button.active:hover,
+    .view-toggle button:hover {
+      scale: 1.02;
+      box-shadow: 2px 2px 0px 0px #555;
+    }
   }
 </style>

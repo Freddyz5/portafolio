@@ -1,6 +1,4 @@
 ---
-import Logo from "src/shared/icons/Logo.astro";
-
 interface Props {
 	lang: 'es' | 'en' | string;
 }
@@ -10,6 +8,7 @@ const { lang } = Astro.props;
 // Enlace discreto al sistema de diseño (contenido secundario: solo footer, nunca nav).
 const designSystemHref = `${import.meta.env.BASE_URL}${lang === 'es' ? 'es' : 'en'}/design-system`;
 const designSystemLabel = lang === 'es' ? 'Sistema de diseño' : 'Design system';
+const year = new Date().getFullYear();
 ---
 
 <footer>
@@ -19,16 +18,12 @@ const designSystemLabel = lang === 'es' ? 'Sistema de diseño' : 'Design system'
 		<p>Tacuri</p>
 	</figure>
 	<p>
-		Copyright © 2025 Freddy Tacuri -
-		<p
-			data-section="footer"
-			data-value="title"
-		>
-			{lang === 'es' ? 'Con la ayuda e inspirado por,' : 'With the help and inspired by,'}
-		</p>
+		Copyright © {year} Freddy Tacuri -
+		{lang === 'es' ? 'Con la ayuda e inspirado por,' : 'With the help and inspired by,'}
 		<a
 			href="https://www.youtube.com/c/midudev?sub_confirmation=1"
 			target="_blank"
+			rel="noopener noreferrer"
 		>
 			Midudev
 		</a>
@@ -45,7 +40,7 @@ const designSystemLabel = lang === 'es' ? 'Sistema de diseño' : 'Design system'
 		text-align: center;
 		align-items: center;
 		position: relative;
-		font-size: 13px;
+		font-size: var(--fs-meta);
 		background-image:
 			radial-gradient(
 				circle at center center,
@@ -85,31 +80,13 @@ const designSystemLabel = lang === 'es' ? 'Sistema de diseño' : 'Design system'
 	}
 	.nav-mark {
 		font-family: var(--font-display);
-		font-size: 1.25rem;
+		font-size: var(--fs-lead);
 		line-height: 1;
 		color: var(--red-glow);
 		filter: drop-shadow(0 0 0.4rem var(--red-accent));
-		transition: 0.3s;
-	}
-	svg {
-		width: 25px;
-		height: 25px;
-		stroke: var(--red-core);
-		color: var(--red-core);
-		stroke-width: 5px;
 	}
 	.logo-footer {
 		z-index: 2;
-		transition: 0.3s ease;
-		cursor: pointer;
-	}
-	.logo-footer:hover {
-		stroke: var(--cyan-glow);
-		color: var(--cyan-glow);
-		filter: drop-shadow(0 0 0.5rem var(--cyan-accent));
-		transform: rotate(45deg);
-		scale: 1.1;
-		transition: 0.3s ease;
 	}
 	p {
 		display: inline;
@@ -118,15 +95,23 @@ const designSystemLabel = lang === 'es' ? 'Sistema de diseño' : 'Design system'
 		position: relative;
 		color: var(--red-core);
 		z-index: 5;
-		transition: 0.3s ease;
+		transition: color var(--dur-ui) ease;
 	}
-	a:hover {
-		color: var(--cyan-glow);
-		text-shadow: var(--text-glow-cyan);
+	/* Área táctil más alta que la línea de texto. */
+	a::after {
+		content: "";
+		position: absolute;
+		inset: -14px -6px;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		a:hover {
+			color: var(--cyan-glow);
+			text-shadow: var(--text-glow-cyan);
+		}
 	}
 	.footer-secondary {
 		display: block;
-		margin-top: 0.6em;
+		margin-top: 1.75rem;
 		font-size: var(--fs-meta);
 	}
 	.design-system-link {
