@@ -27,6 +27,10 @@ interface Props {
 const { lang } = Astro.props;
 const es = lang === 'es';
 
+// Ejes de ButtonGlitch que recorre la muestra de Componentes.
+const BUTTON_VARIANTS = ['glitch', 'quiet'] as const;
+const BUTTON_TONES = ['red', 'muted-red', 'cyan', 'muted-cyan'] as const;
+
 // ---- Diccionario i18n (es/en) siguiendo el patrón bilingüe del repo --------
 const t = {
   meta: {
@@ -62,6 +66,8 @@ const t = {
         swatches: [
           { token: '--red-glow', role: es ? 'Identidad, acción, alerta — el rojo que enciende' : 'Identity, action, alert — the red that ignites' },
           { token: '--red-core', role: es ? 'Texto sobre fondo oscuro (blanco cálido)' : 'Text on dark background (warm near-white)' },
+          { token: '--red-label', role: es ? 'Rótulos de bloque, como "> EQUIPOS:"' : 'Block labels, such as "> TEAMS:"' },
+          { token: '--red-text', role: es ? 'Texto secundario rojo: cargos, fechas, códigos' : 'Secondary red text: roles, dates, codes' },
           { token: '--red-accent', role: es ? 'Profundidad y estados hover' : 'Depth and hover states' },
           { token: '--red-muted', role: es ? 'Bordes y rejillas apagadas' : 'Muted borders and grids' },
         ],
@@ -168,8 +174,12 @@ const t = {
     lead: es
       ? 'El ButtonGlitch real, renderizado aquí con el mismo comportamiento del sitio.'
       : 'The real ButtonGlitch, rendered here with the same behavior as the site.',
-    primary: es ? 'Acción primaria' : 'Primary action',
-    secondary: es ? 'Acción secundaria' : 'Secondary action',
+    glitch: es
+      ? 'Acción decisiva, una por vista. Glitch al pasar el ratón; con invert salta al otro color, sin él se queda en el suyo.'
+      : 'Decisive action, one per view. Glitches on hover; with invert it jumps to the other color, without it stays in its own.',
+    quiet: es
+      ? 'El resto de acciones, sin glitch. Con invert el botón va relleno.'
+      : 'Every other action, no glitch. With invert the button is filled.',
     disabled: es ? 'Deshabilitado' : 'Disabled',
     promptHeading: es ? 'Convención de prompt' : 'Prompt convention',
     promptBody: es
@@ -434,20 +444,26 @@ const t = {
     <h2 id="ds-components" class="ds-h2">{t.components.heading}</h2>
     <p class="ds-lead">{t.components.lead}</p>
 
-    <div class="ds-buttons">
-      <div class="ds-button-cell">
-        <ButtonGlitch text="INICIAR" variant="primary" width="auto" />
-        <span class="ds-meta">{t.components.primary}</span>
+    {BUTTON_VARIANTS.map((variant) => (
+      <div class="ds-button-group">
+        <h3 class="ds-h3">{variant}</h3>
+        <p class="ds-meta">{t.components[variant]}</p>
+        <div class="ds-buttons">
+          {[false, true].map((invert) =>
+            BUTTON_TONES.map((tone) => (
+              <div class="ds-button-cell">
+                <ButtonGlitch text={tone} variant={variant} tone={tone} invert={invert} width="100%" />
+                <span class="ds-meta">{`invert={${invert}}`}</span>
+              </div>
+            ))
+          )}
+          <div class="ds-button-cell">
+            <ButtonGlitch text="red" variant={variant} tone="red" width="100%" disabled={true} />
+            <span class="ds-meta">{t.components.disabled}</span>
+          </div>
+        </div>
       </div>
-      <div class="ds-button-cell">
-        <ButtonGlitch text="CONSULTAR" variant="secondary" width="auto" />
-        <span class="ds-meta">{t.components.secondary}</span>
-      </div>
-      <div class="ds-button-cell">
-        <ButtonGlitch text="BLOQUEADO" variant="primary" width="auto" disabled={true} />
-        <span class="ds-meta">{t.components.disabled}</span>
-      </div>
-    </div>
+    ))}
 
     <div class="ds-prompt">
       <h3 class="ds-h3">{t.components.promptHeading}</h3>
@@ -628,7 +644,7 @@ const t = {
   }
   .ds-card {
     background: var(--bg-raised);
-    border-radius: 10px;
+    border-radius: var(--radius-m);
     padding: 1.5rem;
     border: 1px solid transparent;
   }
@@ -649,14 +665,14 @@ const t = {
     align-items: center;
     gap: 0.85rem;
     background: var(--bg-raised);
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     padding: 0.75rem;
   }
   .ds-swatch-chip {
     flex: 0 0 auto;
     width: 44px;
     height: 44px;
-    border-radius: 6px;
+    border-radius: var(--radius-s);
     border: 1px solid color-mix(in srgb, var(--cream) 20%, transparent);
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
   }
@@ -683,7 +699,7 @@ const t = {
   .ds-proportion-bar {
     display: flex;
     height: 44px;
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--red-muted) 40%, transparent);
     margin-bottom: 0.75rem;
@@ -711,11 +727,11 @@ const t = {
     gap: 0.85rem;
     background: var(--bg-raised);
     padding: 0.6rem 0.85rem;
-    border-radius: 8px;
+    border-radius: var(--radius-m);
   }
   .ds-ramp-fill {
     height: 40px;
-    border-radius: 6px;
+    border-radius: var(--radius-s);
     border: 1px solid color-mix(in srgb, var(--cream) 15%, transparent);
   }
   .ds-ramp-step .ds-swatch-role { grid-column: 1 / -1; }
@@ -728,7 +744,7 @@ const t = {
     gap: 1.25rem;
     background: var(--bg-raised);
     padding: 1rem 1.25rem;
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     flex-wrap: wrap;
   }
   .ds-voice-sample {
@@ -760,7 +776,7 @@ const t = {
     padding: 1rem 1.25rem;
     background: var(--bg-raised);
     border-left: 3px solid var(--red-glow);
-    border-radius: 4px;
+    border-radius: var(--radius-s);
     color: color-mix(in srgb, var(--red-core) 90%, transparent);
   }
 
@@ -771,7 +787,7 @@ const t = {
     gap: 2rem;
     padding: 2rem 1.25rem;
     background: var(--bg-field);
-    border-radius: 10px;
+    border-radius: var(--radius-m);
     font-family: var(--font-display);
     font-size: var(--fs-title);
     letter-spacing: 0.08em;
@@ -782,7 +798,7 @@ const t = {
     margin-top: 0.85rem;
     background: var(--bg-field);
     border: 1px solid color-mix(in srgb, var(--cyan-muted) 60%, transparent);
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     padding: 1rem 1.25rem;
     overflow-x: auto;
   }
@@ -805,17 +821,17 @@ const t = {
     color: var(--cyan-glow);
     background: var(--bg-raised);
     border: 2px solid var(--cyan-glow);
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     padding: 0.7em 1.2em;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: background-color var(--dur-ui) ease, box-shadow var(--dur-ui) ease;
     margin-bottom: 0.75rem;
   }
-  .ds-toggle:hover,
-  .ds-toggle:focus-visible {
-    background: color-mix(in srgb, var(--cyan-glow) 15%, transparent);
-    box-shadow: 0 0 18px var(--cyan-accent);
-    outline: none;
+  @media (hover: hover) and (pointer: fine) {
+    .ds-toggle:hover {
+      background: color-mix(in srgb, var(--cyan-glow) 15%, transparent);
+      box-shadow: 0 0 18px var(--cyan-accent);
+    }
   }
   .ds-toggle:focus-visible { outline: 2px solid var(--cyan-core); outline-offset: 2px; }
   .ds-toggle-dot {
@@ -825,8 +841,8 @@ const t = {
     background: var(--cyan-glow);
     box-shadow: 0 0 10px var(--cyan-glow);
   }
-  .ds-toggle[aria-pressed="false"] { color: var(--red-muted); border-color: var(--red-muted); }
-  .ds-toggle[aria-pressed="false"] .ds-toggle-dot { background: var(--red-muted); box-shadow: none; }
+  .ds-toggle[aria-pressed="false"] { color: var(--red-text); border-color: var(--red-text); }
+  .ds-toggle[aria-pressed="false"] .ds-toggle-dot { background: var(--red-text); box-shadow: none; }
 
   /* ---- Jerarquía ---- */
   .ds-checklist { list-style: none; display: grid; gap: 0.85rem; counter-reset: none; }
@@ -836,7 +852,7 @@ const t = {
     gap: 1rem;
     background: var(--bg-raised);
     padding: 0.85rem 1.1rem;
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     color: color-mix(in srgb, var(--red-core) 90%, transparent);
   }
   .ds-checklist-num {
@@ -860,7 +876,7 @@ const t = {
     position: relative;
     max-width: 340px;
     background: var(--bg-raised);
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     padding: 1.1rem 1.25rem;
     margin-top: 1rem;
     display: flex;
@@ -883,7 +899,7 @@ const t = {
     font-weight: 600;
     color: var(--red-core);
     cursor: pointer;
-    transition: color 0.3s ease;
+    transition: color var(--dur-ui) ease;
   }
 
   .ds-levels { list-style: none; display: grid; gap: 0.85rem; margin-top: 1rem; }
@@ -893,7 +909,7 @@ const t = {
     gap: 0.3rem;
     background: var(--bg-raised);
     padding: 0.85rem 1.1rem;
-    border-radius: 8px;
+    border-radius: var(--radius-m);
   }
   .ds-level-head { display: flex; align-items: baseline; gap: 0.6rem; }
   .ds-level-tag {
@@ -921,15 +937,15 @@ const t = {
     color: var(--cyan-glow);
     background: var(--bg-raised);
     border: 2px solid var(--cyan-glow);
-    border-radius: 8px;
+    border-radius: var(--radius-m);
     padding: 0.7em 1.2em;
     cursor: pointer;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color var(--dur-ui) ease, box-shadow var(--dur-ui) ease;
   }
-  .ds-bay:hover,
-  .ds-bay:focus-visible {
-    box-shadow: 0 0 14px var(--cyan-accent);
-    outline: none;
+  @media (hover: hover) and (pointer: fine) {
+    .ds-bay:hover {
+      box-shadow: 0 0 14px var(--cyan-accent);
+    }
   }
   .ds-bay.denied {
     animation: ds-denied-shake 0.35s ease;
@@ -948,11 +964,10 @@ const t = {
 
   /* ---- Componentes ---- */
   .ds-buttons {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem;
-    align-items: flex-start;
-    margin-bottom: 2rem;
+    margin: 1rem 0 2rem;
   }
   .ds-button-cell {
     display: flex;
@@ -969,7 +984,7 @@ const t = {
     margin-top: 0.75rem;
     background: var(--bg-field);
     padding: 0.6rem 1rem;
-    border-radius: 6px;
+    border-radius: var(--radius-s);
     display: inline-block;
   }
 
@@ -984,6 +999,9 @@ const t = {
     letter-spacing: 0.05em;
   }
 
+  @media (max-width: 900px) {
+    .ds-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  }
   @media (max-width: 600px) {
     .ds-voice { gap: 0.85rem; }
     .ds-ramp-step { grid-template-columns: 48px 1fr; }

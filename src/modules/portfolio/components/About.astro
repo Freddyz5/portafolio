@@ -39,7 +39,8 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
           id="resume-btn"
           text={lang === "es" ? "Currículum" : "Resume"}
           width="100%"
-          variant="secondary"
+          variant="glitch"
+          tone="cyan"
           href={cvHref}
         />
         <ButtonGlitch
@@ -47,7 +48,7 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
           text={lang === "es" ? "Contacto" : "Contact"}
           href="#contact"
           variant="quiet"
-          tone="muted"
+          tone="muted-red"
           width="100%"
         />
       </div>
@@ -106,7 +107,7 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
     width: 450px;
     height: 400px;
     border: 2px solid color-mix(in srgb, var(--red-glow) 50%, transparent);
-    border-radius: 5px;
+    border-radius: var(--radius-s);
     cursor: pointer;
     color: var(--red-core);
     background-image:
@@ -130,11 +131,12 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
 				transparent 24px
 			),
 			linear-gradient(90deg, var(--white-transparent), var(--white-transparent));
-    transition: all 2s ease;
+    transition: border-color var(--dur-ui) ease;
   }
+  /* Aquí el hover NO se limita a ratón: al tocar la foto en un celular es la
+     única forma de pasar de la versión pixelada a la real. */
   figure:hover {
     border-color: var(--cyan-glow);
-    transition: all 2s ease;
   }
 
   figure img {
@@ -144,7 +146,7 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
     transform: translateX(-50%);
     width: 85%;
     object-fit: cover;
-    transition: all 2s ease;
+    transition: opacity 0.6s ease;
   }
   figcaption {
     position: absolute;
@@ -152,11 +154,11 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
     left: 50%;
     transform: translateX(-50%);
     font-family: var(--font-terminal);
-    font-size: 1.05rem;
+    font-size: var(--fs-lead);
     letter-spacing: 0.1em;
     white-space: nowrap;
     color: var(--red-core);
-    transition: color 2s ease;
+    transition: color var(--dur-ui) ease;
   }
 
   figure:hover figcaption {

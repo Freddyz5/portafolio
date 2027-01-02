@@ -1,15 +1,19 @@
 ---
 /**
- * ButtonGlitch — botón/enlace unificado con tres variantes.
+ * ButtonGlitch — botón/enlace unificado. Tres ejes independientes:
  *
- *  - primary   (glitch): acción decisiva. Contorno rojo, texto rojo, glitch al hover.
- *  - secondary (glitch): acción decisiva alternativa. Relleno cian, texto oscuro, glitch al hover.
- *  - quiet     (sin glitch): CTA no decisiva. Transición suave, dos tonos vía `tone`:
- *        · tone="cyan"  (default) — acento de interfaz.
- *        · tone="muted"           — rojo apagado (mantiene el rojo escaso).
+ *  - variant → comportamiento
+ *        · "glitch" (default) — acción decisiva de la vista, glitch al hover.
+ *        · "quiet"            — el resto de acciones, transición suave.
+ *  - tone → color de partida
+ *        · "red"  (default en glitch) / "cyan" (default en quiet) — color vivo.
+ *        · "muted-red" / "muted-cyan" — versión apagada, para acciones de menor peso.
+ *  - invert
+ *        · en glitch (default true)  — el glitch salta al otro color; con false
+ *          se queda en el suyo.
+ *        · en quiet  (default false) — con true el botón va relleno de su color.
  *
  * Renderiza <a> si recibe `href` y no está deshabilitado; si no, <button>.
- * El glitch se reserva a la acción decisiva de cada vista; el resto usa `variant="quiet"`.
  */
 import type { AstroComponentFactory } from "astro/dist/runtime/server";
 
@@ -22,8 +26,10 @@ interface Props {
   target?: string;
   type?: "submit" | "button" | "reset";
   width?: string;
-  variant?: "primary" | "secondary" | "quiet";
-  tone?: "cyan" | "muted";
+  variant?: "glitch" | "quiet";
+  tone?: "red" | "cyan" | "muted-red" | "muted-cyan";
+  /** glitch: salta al otro color. quiet: fondo relleno. */
+  invert?: boolean;
   disabled?: boolean;
 }
 
@@ -36,8 +42,9 @@ const {
   target,
   type = "button",
   width,
-  variant = "primary",
-  tone = "cyan",
+  variant = "glitch",
+  tone = variant === "quiet" ? "cyan" : "red",
+  invert = variant === "glitch",
   disabled = false,
 } = Astro.props;
 
@@ -48,7 +55,8 @@ const iconSize = variant === "quiet" ? 18 : 24;
 const cls = [
   "glitch-btn",
   `glitch-btn--${variant}`,
-  variant === "quiet" ? `tone-${tone}` : "",
+  `tone-${tone}`,
+  invert ? "is-inverted" : "",
   disabled ? "is-disabled" : "",
   className ?? "",
 ]
@@ -104,23 +112,32 @@ const styleAttr = `width:${resolvedWidth}`;
     gap: 0.5rem;
 
     font-family: var(--font-display);
-    font-size: 1rem;
+    font-size: var(--fs-body);
     letter-spacing: 0.12em;
     text-decoration: none;
     cursor: pointer;
-    border-radius: 10px;
+    border-radius: var(--radius-m);
     position: relative;
     overflow: hidden;
-    transition: all 0.3s;
+    transition:
+      transform var(--dur-press) var(--ease-out),
+      background-color var(--dur-ui) ease,
+      border-color var(--dur-ui) ease,
+      box-shadow var(--dur-ui) ease,
+      color var(--dur-ui) ease;
   }
 
   .glitch-btn:not(.is-disabled):active {
     transform: scale(0.97);
   }
 
-  /* ---- Variantes con glitch (primary / secondary) ---- */
-  .glitch-btn--primary,
-  .glitch-btn--secondary {
+  /* ---- Variante glitch ----
+     --secondary-color es el color al que llega el glitch: el propio, o el otro
+     con invert. --ghost-color es el texto de la primera capa; sin invert va
+     oscuro porque en el color propio no se vería sobre su mismo fondo. */
+  .glitch-btn--glitch {
+    --secondary-color: var(--primary-color);
+    --ghost-color: var(--bg-color);
     padding: 0.8em;
     font-weight: 700;
     background-color: transparent;
@@ -128,34 +145,57 @@ const styleAttr = `width:${resolvedWidth}`;
     border: 2px solid var(--primary-color);
   }
 
-  .glitch-btn--primary {
+  .glitch-btn--glitch.tone-red {
     --primary-color: var(--red-glow);
-    --secondary-color: var(--cyan-glow);
+    --other-color: var(--cyan-glow);
   }
 
-  .glitch-btn--secondary {
+  .glitch-btn--glitch.tone-cyan {
     --primary-color: var(--cyan-glow);
-    --secondary-color: var(--red-glow);
+    --other-color: var(--red-glow);
+  }
+
+  .glitch-btn--glitch.tone-muted-red {
+    --primary-color: var(--red-label);
+    --other-color: var(--cyan-accent);
+  }
+
+  .glitch-btn--glitch.tone-muted-cyan {
+    --primary-color: var(--cyan-accent);
+    --other-color: var(--red-label);
+  }
+
+  /* En glitch, el cian parte relleno y el rojo en contorno */
+  .glitch-btn--glitch:is(.tone-cyan, .tone-muted-cyan) {
     background-color: var(--primary-color);
     color: var(--bg-color);
   }
 
-  .glitch-btn--primary:not(.is-disabled):hover,
-  .glitch-btn--primary:not(.is-disabled):focus,
-  .glitch-btn--secondary:not(.is-disabled):hover,
-  .glitch-btn--secondary:not(.is-disabled):focus {
+  .glitch-btn--glitch.is-inverted {
+    --secondary-color: var(--other-color);
+    --ghost-color: var(--primary-color);
+  }
+
+  .glitch-btn--glitch:not(.is-disabled):focus-visible {
     background-color: var(--primary-color);
     color: var(--bg-color);
     box-shadow: 0 0 25px var(--secondary-color);
     border-color: var(--secondary-color);
-    outline: none;
+    outline: 2px solid var(--red-core);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .glitch-btn--glitch:not(.is-disabled):hover {
+      background-color: var(--primary-color);
+      color: var(--bg-color);
+      box-shadow: 0 0 25px var(--secondary-color);
+      border-color: var(--secondary-color);
+    }
   }
 
-  /* Capa glitch (solo variantes con glitch) */
-  .glitch-btn--primary::before,
-  .glitch-btn--primary::after,
-  .glitch-btn--secondary::before,
-  .glitch-btn--secondary::after {
+  /* Capa glitch */
+  .glitch-btn--glitch::before,
+  .glitch-btn--glitch::after {
     content: attr(data-text);
     position: absolute;
     top: 0;
@@ -170,60 +210,89 @@ const styleAttr = `width:${resolvedWidth}`;
     transition: opacity 0.2s ease;
   }
 
-  .glitch-btn--primary:not(.is-disabled):hover::before,
-  .glitch-btn--primary:not(.is-disabled):focus::before,
-  .glitch-btn--secondary:not(.is-disabled):hover::before,
-  .glitch-btn--secondary:not(.is-disabled):focus::before {
-    opacity: 1;
-    color: var(--primary-color);
-    animation: glitch-anim var(--glitch-anim-duration)
-      cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-  }
-  .glitch-btn--primary:not(.is-disabled):hover::after,
-  .glitch-btn--primary:not(.is-disabled):focus::after,
-  .glitch-btn--secondary:not(.is-disabled):hover::after,
-  .glitch-btn--secondary:not(.is-disabled):focus::after {
-    opacity: 1;
-    color: var(--bg-color);
-    animation: glitch-anim var(--glitch-anim-duration)
-      cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both;
+  /* Solo con ratón: en táctil el hover se queda pegado, y con teclado el foco
+     se indica con color y anillo, sin animar. */
+  @media (hover: hover) and (pointer: fine) {
+    .glitch-btn--glitch:not(.is-disabled):hover::before {
+      opacity: 1;
+      color: var(--ghost-color);
+      animation: glitch-anim var(--glitch-anim-duration)
+        cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+    .glitch-btn--glitch:not(.is-disabled):hover::after {
+      opacity: 1;
+      color: var(--bg-color);
+      animation: glitch-anim var(--glitch-anim-duration)
+        cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both;
+    }
   }
 
-  /* ---- Variante quiet (sin glitch) ---- */
+  /* ---- Variante quiet (sin glitch) ----
+     Misma forma que glitch. Cada tono solo define sus colores; las reglas de
+     abajo los aplican. */
   .glitch-btn--quiet {
-    padding: 0.8em 1.4em;
-    font-weight: 500;
-    text-transform: uppercase;
+    padding: 0.8em;
+    font-weight: 700;
+    color: var(--quiet-text);
     background-color: transparent;
-    border: 1px solid transparent;
-    transition: background-color 0.25s ease, border-color 0.25s ease,
-      box-shadow 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
+    border: 2px solid var(--quiet-line);
   }
 
-  /* Tono cian (interfaz) */
+  /* En reposo es idéntico a glitch + red, solo cambia el hover */
+  .glitch-btn--quiet.tone-red {
+    --quiet-text: var(--red-glow);
+    --quiet-line: var(--red-glow);
+    --quiet-line-hover: var(--red-glow);
+    --quiet-fill: var(--red-glow);
+  }
+  .glitch-btn--quiet.tone-muted-red {
+    --quiet-text: var(--red-core);
+    --quiet-line: var(--red-muted);
+    --quiet-line-hover: var(--red-accent);
+    --quiet-fill: var(--red-label);
+  }
   .glitch-btn--quiet.tone-cyan {
-    color: var(--cyan-glow);
-    border-color: var(--cyan-accent);
+    --quiet-text: var(--cyan-glow);
+    --quiet-line: var(--cyan-accent);
+    --quiet-line-hover: var(--cyan-glow);
+    --quiet-fill: var(--cyan-glow);
   }
-  .glitch-btn--quiet.tone-cyan:not(.is-disabled):hover,
-  .glitch-btn--quiet.tone-cyan:not(.is-disabled):focus-visible {
-    background-color: color-mix(in srgb, var(--cyan-glow) 8%, transparent);
-    border-color: var(--cyan-glow);
-    box-shadow: 0 0 14px 4px var(--cyan-glow);
-    text-shadow: var(--text-glow-cyan);
+  /* --cyan-muted casi no se ve como borde; esta mezcla pesa como --red-muted */
+  .glitch-btn--quiet.tone-muted-cyan {
+    --quiet-text: var(--cyan-core);
+    --quiet-line: color-mix(in srgb, var(--cyan-accent) 50%, var(--bg-base));
+    --quiet-line-hover: var(--cyan-accent);
+    --quiet-fill: var(--cyan-accent);
   }
 
-  /* Tono muted (rojo apagado, sin bloom → respeta el rojo escaso) */
-  .glitch-btn--quiet.tone-muted {
-    color: var(--red-core);
-    border-color: var(--red-muted);
+  .glitch-btn--quiet:is(.tone-red, .tone-muted-red) {
+    --quiet-glow: var(--red-glow);
+    --quiet-text-glow: var(--text-glow-red);
   }
-  .glitch-btn--quiet.tone-muted:not(.is-disabled):hover,
-  .glitch-btn--quiet.tone-muted:not(.is-disabled):focus-visible {
-    background-color: color-mix(in srgb, var(--red-glow) 8%, transparent);
-    border-color: var(--red-accent);
-    box-shadow: 0 0 14px 4px var(--red-glow);
-    text-shadow: var(--text-glow-red);
+  .glitch-btn--quiet:is(.tone-cyan, .tone-muted-cyan) {
+    --quiet-glow: var(--cyan-glow);
+    --quiet-text-glow: var(--text-glow-cyan);
+  }
+
+  /* Relleno (invert) */
+  .glitch-btn--quiet.is-inverted {
+    color: var(--bg-color);
+    background-color: var(--quiet-fill);
+    border-color: var(--quiet-fill);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .glitch-btn--quiet:not(.is-disabled):hover {
+      background-color: color-mix(in srgb, var(--quiet-glow) 8%, transparent);
+      border-color: var(--quiet-line-hover);
+      box-shadow: 0 0 14px 4px var(--quiet-glow);
+      text-shadow: var(--quiet-text-glow);
+    }
+    .glitch-btn--quiet.is-inverted:not(.is-disabled):hover {
+      background-color: var(--quiet-glow);
+      border-color: var(--quiet-glow);
+      text-shadow: none;
+    }
   }
 
   /* ---- Estado deshabilitado ---- */
@@ -231,17 +300,16 @@ const styleAttr = `width:${resolvedWidth}`;
   .glitch-btn:disabled {
     cursor: not-allowed;
   }
-  .glitch-btn--primary.is-disabled,
-  .glitch-btn--secondary.is-disabled,
-  .glitch-btn--primary:disabled,
-  .glitch-btn--secondary:disabled {
+  .glitch-btn--glitch.is-disabled,
+  .glitch-btn--glitch:disabled {
     box-shadow: none;
     border-color: var(--primary-color);
     opacity: 0.6;
   }
   .glitch-btn--quiet.is-disabled,
   .glitch-btn--quiet:disabled {
-    opacity: 0.45;
+    opacity: 0.7;
+    border-style: dashed;
   }
   .glitch-btn.is-disabled::before,
   .glitch-btn.is-disabled::after,
@@ -278,26 +346,23 @@ const styleAttr = `width:${resolvedWidth}`;
     }
   }
 
+  /* Mismos selectores que arriba: con uno más corto, esta regla perdía por
+     especificidad y el glitch seguía corriendo. Queda el cambio de color. */
   @media (prefers-reduced-motion: reduce) {
-    .glitch-btn:hover::before,
-    .glitch-btn:focus::before,
-    .glitch-btn:hover::after,
-    .glitch-btn:focus::after {
+    .glitch-btn--glitch:not(.is-disabled):hover::before,
+    .glitch-btn--glitch:not(.is-disabled):hover::after {
       animation: none;
       opacity: 0;
     }
-
-    .glitch-btn:hover {
-      opacity: 1;
+    .glitch-btn:not(.is-disabled):active {
+      transform: none;
     }
   }
 
   @media (max-width: 600px) {
-    .glitch-btn--quiet {
-      width: 100% !important;
-    }
     .glitch-btn {
-      font-size: min(3.5vw, 1rem);
+      width: 100% !important;
+      font-size: min(3.8vw, var(--fs-body));
     }
   }
 </style>

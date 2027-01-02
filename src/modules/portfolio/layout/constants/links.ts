@@ -32,29 +32,10 @@ export const LINKS: Array<Link> = [
   }
 ]
 
-export const PROJECT_LINKS: Array<Link> = [
-  {
-    id: 'home',
-    name: { es: 'Inicio', en: 'Home' },
-    href: '',
-    isIcon: true
-  },
-  {
-    id: 'experience',
-    name: { es: 'Experiencia', en: 'Experience' },
-    href: '',
-    isIcon: false
-  },
-  {
-    id: 'projects',
-    name: { es: 'Proyectos', en: 'Projects' },
-    href: '',
-    isIcon: false
-  },
-  {
-    id: 'contact',
-    name: { es: 'Contacto', en: 'Contact' },
-    href: '',
-    isIcon: false
-  }
-];
+/** Los mismos enlaces, vistos desde otra página: apuntan a la home del idioma. */
+export function linksToHome(lang: 'es' | 'en'): Array<Link> {
+  return LINKS.map((link) => ({
+    ...link,
+    href: `${import.meta.env.BASE_URL}${lang}/portfolio/${link.href}`,
+  }));
+}

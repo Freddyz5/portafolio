@@ -5,6 +5,8 @@ import Github from 'src/shared/icons/Github.astro';
 import Link from 'src/shared/icons/Link.astro';
 import ButtonGlitch from 'src/shared/components/ButtonGlitch.astro';
 import { highlightText } from 'src/shared/utils/highlightText';
+import { imageSrcset, imageUrl } from 'src/shared/utils/imageUrl';
+import { FALLBACK_IMAGE } from '../constants/images';
 
 interface Projects {
   id?: string | null | undefined;
@@ -28,19 +30,24 @@ const { lang, projects } = Astro.props;
 
 <section id="project-detail" style="display: none;">
   {projects && projects.map(({ id, name, image, description, highlights, technologies, url, repo }) => (
-    <div class="project-detail-card" data-project-id={id} style="display: none;">
+    <div class="project-detail-card" data-project-id={id} data-title={name} style="display: none;">
       <header>
         <SquareChevronRight width={24} height={24} />
-        <h2 style={id && `view-transition-name: project-title-${id}; view-transition-class: project-morph;`}>{name.split(" ").join("_")}</h2>
-        <button type="button" class="detail-close-btn">
+        <h1 tabindex="-1" style={id && `view-transition-name: project-title-${id}; view-transition-class: project-morph;`}>{name.split(" ").join("_")}</h1>
+        <button type="button" class="detail-close-btn" aria-label={lang === "es" ? "Cerrar" : "Close"}>
           <span class="close-long">{lang === "es" ? "✕ Cerrar" : "✕ Close"}</span>
-          <span class="close-short">{lang === "es" ? "✕" : "✕"}</span>
+          <span class="close-short">✕</span>
         </button>
       </header>
       <article>
-        <figure style={id && `view-transition-name: project-img-${id}; view-transition-class: project-morph project-media;`}>
+        {/* El fondo es la misma imagen que ya cargó la tarjeta: evita un hueco vacío durante el morph. */}
+        <figure style={`background-image: url("${imageUrl(image ?? FALLBACK_IMAGE)}");${id ? ` view-transition-name: project-img-${id}; view-transition-class: project-morph project-media;` : ""}`}>
           <img
-            src={image ?? "https://images.unsplash.com/photo-1688377051459-aebb99b42bff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjeWJlcnB1bmslMjBjaXR5JTIwbmVvbnxlbnwxfHx8fDE3NjMwNzkzODd8MA&ixlib=rb-4.1.0&q=80&w=1080"}
+            src={imageUrl(image ?? FALLBACK_IMAGE, 1600)}
+            srcset={imageSrcset(image ?? FALLBACK_IMAGE)}
+            sizes="(max-width: 900px) 90vw, 1080px"
+            loading="lazy"
+            decoding="async"
             alt={image ? (lang === "es" ? `Vista previa de ${name}` : `Preview of ${name}`) : ""}
             width="100%"
             height="100%"
@@ -49,14 +56,14 @@ const { lang, projects } = Astro.props;
         
         {description &&
           <div class="description-section section">
-            <h3>{lang === "es" ? "> INFORME_DE_LA_MISIÓN" : "> MISSION_BRIEF"}</h3>
+            <h2 class="block-title">{lang === "es" ? "> INFORME_DE_LA_MISIÓN" : "> MISSION_BRIEF"}</h2>
             <p>{description}</p>
           </div>
         }
 
         {highlights && highlights.length > 0 &&
           <div class="highlights-section section">
-            <h3>{lang === "es" ? "> CARACTERÍSTICAS_CLAVE" : "> KEY_FEATURES"}</h3>
+            <h2 class="block-title">{lang === "es" ? "> CARACTERÍSTICAS_CLAVE" : "> KEY_FEATURES"}</h2>
             <ul class="highlights">
               {highlights.map((point: unknown) => <li>{highlightText(point)}</li>)}
             </ul>
@@ -65,36 +72,35 @@ const { lang, projects } = Astro.props;
 
         {technologies && technologies.length > 0 &&
           <div class="technologies-section section">
-            <h3>{lang === "es" ? "> STACK_TECNOLÓGICO" : "> TECH_STACK"}</h3>
+            <h2 class="block-title">{lang === "es" ? "> STACK_TECNOLÓGICO" : "> TECH_STACK"}</h2>
             <div class="stack-tags">
-              {technologies.map((tech: string) => <Chip text={tech} color="var(--cyan-accent)" />)}
+              {technologies.map((tech: string) => <Chip text={tech} />)}
             </div>
           </div>
         }
 
         <div class="links-section">
           <ButtonGlitch
-            id="code"
             width="30%"
             variant="quiet"
-            tone="muted"
+            tone="muted-red"
             icon={Github}
             href={repo}
             target="_blank"
-            text={lang === "es" ? "Ver Código" : "View Code"}
+            text={repo ? (lang === "es" ? "Ver Código" : "View Code") : (lang === "es" ? "Código privado" : "Private code")}
             disabled={repo ? false : true}
           />
-          <ButtonGlitch
-            id="demo"
-            width="30%"
-            variant="quiet"
-            tone="cyan"
-            icon={Link}
-            href={url}
-            target="_blank"
-            text={lang === "es" ? "Ver Demo" : "View Demo"}
-            disabled={url ? false : true}
-          />
+          {url && (
+            <ButtonGlitch
+              width="30%"
+              variant="quiet"
+              tone="cyan"
+              icon={Link}
+              href={url}
+              target="_blank"
+              text={lang === "es" ? "Ver Demo" : "View Demo"}
+            />
+          )}
         </div>
       </article>
     </div>
@@ -118,16 +124,20 @@ const { lang, projects } = Astro.props;
     background-color: var(--red-glow);
     color: var(--bg-field);
     padding: 0.6rem 1rem;
-    border-radius: 6px 6px 0 0;
+    border-radius: var(--radius-m) var(--radius-m) 0 0;
     z-index: 1;
   }
-  header h2 {
+  header h1 {
     font-family: var(--font-display);
-    font-size: 1.17em;
+    font-size: var(--fs-lead);
+    line-height: 1.3;
     letter-spacing: 0.06em;
     flex: 1;
-    overflow-wrap: break-word;
-    word-break: break-all;
+    overflow-wrap: anywhere;
+  }
+  /* Recibe el foco por código al volver con el botón del navegador. */
+  header h1:focus {
+    outline: none;
   }
   article {
     width: 100%;
@@ -137,14 +147,16 @@ const { lang, projects } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    border-radius: 0 0 6px 6px;
+    border-radius: 0 0 var(--radius-m) var(--radius-m);
     z-index: 1;
   }
   figure {
     width: 100%;
     height: 500px;
-    border-radius: 2px;
+    border-radius: var(--radius-s);
     border: var(--red-muted) 2px solid;
+    background-size: cover;
+    background-position: center;
     overflow: hidden;
   }
   .section {
@@ -152,11 +164,11 @@ const { lang, projects } = Astro.props;
     flex-direction: column;
     gap: 0.5rem;
   }
-  h3 {
+  .block-title {
     font-family: var(--font-terminal);
-    font-size: 1.4rem;
+    font-size: var(--fs-lead);
     letter-spacing: 0.02em;
-    color: var(--red-accent);
+    color: var(--red-label);
   }
   .highlights {
     list-style-type: "▸ ";
@@ -173,6 +185,10 @@ const { lang, projects } = Astro.props;
   .links-section {
     display: flex;
     gap: 1rem;
+  }
+  /* El 30 % no alcanza en tablet: el botón crece con su texto en vez de partirlo */
+  .links-section :global(.glitch-btn) {
+    min-width: max-content;
   }
   .close-short {
     display: none;

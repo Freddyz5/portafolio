@@ -28,11 +28,17 @@ Asigna los colores por lo que *significan* y no tendrás que adivinar.
 | Token | Hex | Uso |
 |---|---|---|
 | `--red-glow` | `#FF2D0F` | Nombre, headings, prompt `>`, CTA principal, alertas |
-| `--red-accent` | `#BF0600` | Bordes, estados intermedios |
-| `--red-muted` | `#893F3B` | La mayoría del rojo en pantalla (tenue) |
+| `--red-label` | `#E04F45` | Rótulos de bloque: `> EQUIPOS:`, `> STACK_TECNOLÓGICO` (4,5:1 o más) |
+| `--red-text` | `#C4736D` | Texto secundario: subtítulos, cargos, fechas, códigos (5:1 o más) |
+| `--red-accent` | `#BF0600` | Bordes, estados intermedios (como texto no llega a 4,5:1) |
+| `--red-muted` | `#893F3B` | Bordes y rejillas |
 | `--red-core` | `#FFE3DE` | Texto sobre fondo rojo / fill claro |
 
 **Regla:** máximo **1–2 elementos en rojo brillante por pantalla**. Todo el demás rojo es `muted` o fondo.
+
+**Chips de tecnologías:** texto `--chip-text` (`#A89490`, gris cálido) con borde `--red-muted` al 70 %. Van apagados a propósito: hay muchos por tarjeta y en color saturan.
+
+**Jerarquía del texto rojo:** `--red-glow` (título) > `--red-label` (rótulo) > `--red-text` (dato). Cada nivel con su color: un rótulo nunca usa el mismo rojo que un cargo o una fecha.
 
 ### Cian · datos / nominal — el que más trabaja
 | Token | Hex | Uso |
@@ -139,7 +145,25 @@ Sigue en orden y la jerarquía sale sola:
 ## 07 · Componentes con carácter
 
 ### ButtonGlitch
-Botón que "glitchea" al hover/focus (error a propósito, desdoble rojo↔cian, intensidad marcada: ±5px, 0.5s).
+Botón único del sitio. Tres props independientes; la forma es siempre la misma.
+
+| Prop | Valores | Qué decide |
+|---|---|---|
+| `variant` | `glitch` (por defecto), `quiet` | Si glitchea al hover o solo se ilumina. |
+| `tone` | `red`, `cyan`, `muted-red`, `muted-cyan` | El color de partida. Por defecto `red` en glitch y `cyan` en quiet. |
+| `invert` | `true`, `false` | En glitch (por defecto `true`), salta al otro color. En quiet (por defecto `false`), va relleno. |
+
+En reposo, `glitch` va en contorno con los rojos y relleno con los cianes.
+
+**Qué tono usar:** `red` para la acción más importante; `cyan` para acciones normales de interfaz; `muted-red` y `muted-cyan` para las de menor peso, sobre todo junto a otra más importante.
+
+```astro
+<ButtonGlitch variant="glitch" tone="red" text="Enviar" />
+<ButtonGlitch variant="quiet" tone="cyan" invert text="Ver proyectos" />
+<ButtonGlitch variant="quiet" tone="muted-red" text="Ver Código" />
+```
+
+El glitch es un error a propósito: desdoble rojo↔cian, intensidad marcada (±5px, 0.5s), solo al pasar el ratón. Con teclado, el foco se indica con color y anillo.
 - **Solo en acciones decisivas** (CTA principal, submit, descarga de CV).
 - **Máximo uno glitcheando por vista.**
 - Siempre por interacción, nunca en loop.
@@ -167,9 +191,8 @@ El hover **no repinta** la card, solo señala que es interactiva. Cambian 3 cosa
 ```css
 /* Aplicar a toda card/panel interactivo (clase reutilizable) */
 .interactive {
-  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  transition: transform var(--dur-ui) var(--ease-out), border-color var(--dur-ui) ease, box-shadow var(--dur-ui) ease;
 }
-.interactive:hover,
 .interactive:focus-visible,
 .interactive:has(:focus-visible) {      /* paridad de teclado cuando el
                                             elemento clicable es un hijo
@@ -181,9 +204,14 @@ El hover **no repinta** la card, solo señala que es interactiva. Cambian 3 cosa
   outline: none;
 }
 /* SOLO el título se enciende; cuerpo/meta/chips no cambian */
-.interactive:hover  .card-title,
 .interactive:focus-visible .card-title,
 .interactive:has(:focus-visible) .card-title { color: var(--cyan-glow); }
+
+/* El mismo aspecto en :hover, pero solo con ratón: en táctil se queda pegado */
+@media (hover: hover) and (pointer: fine){
+  .interactive:hover { /* igual que arriba */ }
+  .interactive:hover .card-title { color: var(--cyan-glow); }
+}
 
 @media (prefers-reduced-motion: reduce){
   .interactive:hover,
@@ -254,13 +282,16 @@ bay.addEventListener('animationend', () => bay.classList.remove('denied'));
 ```css
 :root{
   /* ROJO · identidad / alerta (escaso) */
-  --red-glow:#FF2D0F; --red-accent:#BF0600; --red-muted:#893F3B; --red-core:#FFE3DE;
+  --red-glow:#FF2D0F; --red-accent:#BF0600; --red-label:#E04F45; --red-text:#C4736D; --red-muted:#893F3B; --red-core:#FFE3DE;
   /* CIAN · datos / nominal (workhorse) */
   --cyan-glow:#00F7FF; --cyan-accent:#00B8BF; --cyan-muted:#1F4345; --cyan-core:#E4FBFB;
   /* ÁMBAR · señal (dosis mínima) */
   --amber-glow:#FFB000; --amber-core:#FFE9C2;
   /* FONDO · rampa cálida (no usar #000) */
   --bg-field:#080404; --bg-base:#151111; --bg-raised:#1F1616;
+  /* RADIOS · TIEMPOS */
+  --radius-s:4px; --radius-m:10px;
+  --dur-press:160ms; --dur-ui:250ms; --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
 }
 /* Fuentes: Orbitron (display) · IBM Plex Mono (cuerpo) · VT323 (terminal) */
 ```

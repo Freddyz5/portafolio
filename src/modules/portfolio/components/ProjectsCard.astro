@@ -4,6 +4,8 @@ import Chip from "../components/Chip.astro";
 import Github from "src/shared/icons/Github.astro";
 import Link from "src/shared/icons/Link.astro";
 import StatusBadge from "./StatusBadge.astro";
+import { imageSrcset, imageUrl } from "src/shared/utils/imageUrl";
+import { FALLBACK_IMAGE } from "../constants/images";
 
 interface Props {
   id?: string | null | undefined;
@@ -34,6 +36,8 @@ const {
   showStatus = false,
   headingLevel = 3,
 } = Astro.props;
+
+const cover = image ?? FALLBACK_IMAGE;
 
 const Heading = `h${headingLevel}` as "h2" | "h3";
 
@@ -66,7 +70,11 @@ const vtTitle = id
   </header>
   <figure style={vtFigure}>
     <img
-      src={image ?? "https://images.unsplash.com/photo-1688377051459-aebb99b42bff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjeWJlcnB1bmslMjBjaXR5JTIwbmVvbnxlbnwxfHx8fDE3NjMwNzkzODd8MA&ixlib=rb-4.1.0&q=80&w=1080"}
+      src={imageUrl(cover)}
+      srcset={imageSrcset(cover)}
+      sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 370px"
+      loading="lazy"
+      decoding="async"
       alt={image ? (lang === "es" ? `Vista previa de ${name}` : `Preview of ${name}`) : ""}
       width="100%"
       height="100%"
@@ -78,7 +86,7 @@ const vtTitle = id
     <p>{ summary ? summary  : description }</p>
 
     <div class="stack-tags">
-      {shown.map((tech: string) => <Chip text={tech} color="var(--cyan-accent)" />)}
+      {shown.map((tech: string) => <Chip text={tech} />)}
       {extra > 0 && <span class="stack-more">+{extra}</span>}
     </div>
 
@@ -86,25 +94,20 @@ const vtTitle = id
       {repo ? (
         <a href={repo} target="_blank" rel="noopener noreferrer" class="repo">
           <Github width="18" height="18" />
-          Code
+          {lang === "es" ? "Código" : "Code"}
         </a>
       ) : (
-        <span class="repo disabled">
+        <span class="repo private">
           <Github width="18" height="18" />
-          Code
+          {lang === "es" ? "Código privado" : "Private code"}
         </span>
       )}
 
-      {url ? (
+      {url && (
         <a href={url} target="_blank" rel="noopener noreferrer" class="url">
           <Link width="18" height="18" />
           Demo
         </a>
-      ) : (
-        <span class="url disabled">
-          <Link width="18" height="18" />
-          Demo
-        </span>
       )}
     </div>
   </div>
@@ -114,7 +117,7 @@ const vtTitle = id
   article {
     --card-border: var(--red-muted);
     --card-body: var(--red-core);
-    --card-meta: var(--red-muted);
+    --card-meta: var(--red-text);
     --card-link: var(--cyan-accent);
 
     position: relative;
@@ -122,7 +125,7 @@ const vtTitle = id
     width: 100%;
     background: var(--bg-base);
     border: 1px solid var(--card-border);
-    border-radius: 5px;
+    border-radius: var(--radius-s);
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -138,14 +141,14 @@ const vtTitle = id
     letter-spacing: 0.05em;
     transition: color 0.3s ease;
   }
-  .file-name { font-size: 0.83em; font-weight: 500; flex: 1; }
+  .file-name { font-size: var(--fs-meta); font-weight: 500; flex: 1; }
   figure {
     width: 100%;
     height: 200px;
     overflow: hidden;
   }
   img {
-    transition: transform 0.4s ease;
+    transition: transform var(--dur-ui) var(--ease-out);
   }
   .content {
     width: 100%;
@@ -199,7 +202,7 @@ const vtTitle = id
   }
   .stack-more {
     font-family: var(--font-terminal);
-    font-size: 0.85em;
+    font-size: var(--fs-body);
     letter-spacing: 0.05em;
     color: var(--card-meta);
     padding: 0.1em 0.3em;
@@ -213,6 +216,10 @@ const vtTitle = id
     margin-top: auto;
     align-self: flex-start;
   }
+  .links a,
+  .links .private {
+    min-height: 44px;
+  }
   .links a {
     display: flex;
     align-items: center;
@@ -221,31 +228,26 @@ const vtTitle = id
     color: var(--card-link);
     transition: color 0.3s ease, text-shadow 0.3s ease;
   }
-  .links a:hover {
-    color: var(--cyan-glow);
-    text-shadow: var(--text-glow-cyan);
-    text-decoration: underline;
-  }
-  .links .disabled {
+  .links .private {
     display: flex;
     align-items: center;
     gap: 0.3rem;
     color: var(--card-meta);
-    cursor: not-allowed;
-    opacity: 0.6;
-    pointer-events: none;
-    transition: color 0.3s ease;
   }
-  article:hover img,
-  article:focus-within img {
-    transform: scale(1.04);
+  @media (hover: hover) and (pointer: fine) {
+    .links a:hover {
+      color: var(--cyan-glow);
+      text-shadow: var(--text-glow-cyan);
+      text-decoration: underline;
+    }
+    article:hover img {
+      transform: scale(1.04);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    article:hover img,
-    article:focus-within img {
+    article:hover img {
       transform: none;
     }
-    img { transition: none; }
   }
 </style>
