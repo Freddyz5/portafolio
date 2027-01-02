@@ -31,10 +31,12 @@ Asigna los colores por lo que *significan* y no tendrás que adivinar.
 | `--red-label` | `#E04F45` | Rótulos de bloque: `> EQUIPOS:`, `> STACK_TECNOLÓGICO` (4,5:1 o más) |
 | `--red-text` | `#C4736D` | Texto secundario: subtítulos, cargos, fechas, códigos (5:1 o más) |
 | `--red-accent` | `#BF0600` | Bordes, estados intermedios (como texto no llega a 4,5:1) |
-| `--red-muted` | `#893F3B` | Bordes, rejillas y chips de tecnologías |
+| `--red-muted` | `#893F3B` | Bordes y rejillas |
 | `--red-core` | `#FFE3DE` | Texto sobre fondo rojo / fill claro |
 
 **Regla:** máximo **1–2 elementos en rojo brillante por pantalla**. Todo el demás rojo es `muted` o fondo.
+
+**Chips de tecnologías:** texto `--chip-text` (`#A89490`, gris cálido) con borde `--red-muted` al 70 %. Van apagados a propósito: hay muchos por tarjeta y en color saturan.
 
 **Jerarquía del texto rojo:** `--red-glow` (título) > `--red-label` (rótulo) > `--red-text` (dato). Cada nivel con su color: un rótulo nunca usa el mismo rojo que un cargo o una fecha.
 

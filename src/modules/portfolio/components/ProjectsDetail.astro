@@ -74,7 +74,7 @@ const { lang, projects } = Astro.props;
           <div class="technologies-section section">
             <h2 class="block-title">{lang === "es" ? "> STACK_TECNOLÓGICO" : "> TECH_STACK"}</h2>
             <div class="stack-tags">
-              {technologies.map((tech: string) => <Chip text={tech} color="var(--cyan-accent)" />)}
+              {technologies.map((tech: string) => <Chip text={tech} />)}
             </div>
           </div>
         }

@@ -38,7 +38,7 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
         <span class="bay-tag glow-amber">{primary.bay} · {primary.tag}</span>
       </header>
       <div class="bay-chips">
-        {primary.items.map((t) => <Chip text={t} color="var(--cyan-glow)" />)}
+        {primary.items.map((t) => <Chip text={t} />)}
       </div>
       <p class="bay-note">{primary.note}</p>
       <span class="denied-msg" aria-live="polite" data-text={deniedLabel}></span>
@@ -52,7 +52,7 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
           <span class="bay-code">{bay.bay}</span>
         </header>
         <div class="bay-chips">
-          {bay.items.map((t) => <Chip text={t} color="var(--cyan-accent)" />)}
+          {bay.items.map((t) => <Chip text={t} />)}
         </div>
         <span class="denied-msg" aria-live="polite" data-text={deniedLabel}></span>
       </article>
@@ -115,9 +115,6 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
     letter-spacing: 0.05em;
     white-space: nowrap;
   }
-  .bay--primary .bay-chips {
-    font-size: 1.05rem;
-  }
   .bay-note {
     margin-top: auto;
     font-size: var(--fs-meta);
@@ -165,9 +162,6 @@ const deniedLabel = lang === "es" ? "> ACCESO_DENEGADO" : "> ACCESS_DENIED";
     font-size: var(--fs-meta);
     letter-spacing: 0.1em;
     color: var(--red-text);
-  }
-  .bay--secondary .bay-chips {
-    font-size: 0.9rem;
   }
 
   /* El shake de "acceso denegado" (.denied/.denied-msg + @keyframes

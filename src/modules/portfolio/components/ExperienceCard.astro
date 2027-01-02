@@ -78,7 +78,7 @@ const STACK_LIMIT = 5;
               {t.summary && <p class="team-summary">{t.summary}</p>}
               {stack.length > 0 && (
                 <div class="team-stack">
-                  {shown.map((s) => <Chip text={s} color="var(--cyan-accent)" />)}
+                  {shown.map((s) => <Chip text={s} />)}
                   {extra.length > 0 && <span class="stack-more">+{extra.length}</span>}
                 </div>
               )}

@@ -86,7 +86,7 @@ const vtTitle = id
     <p>{ summary ? summary  : description }</p>
 
     <div class="stack-tags">
-      {shown.map((tech: string) => <Chip text={tech} color="var(--cyan-accent)" />)}
+      {shown.map((tech: string) => <Chip text={tech} />)}
       {extra > 0 && <span class="stack-more">+{extra}</span>}
     </div>
 

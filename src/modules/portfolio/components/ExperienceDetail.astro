@@ -72,7 +72,7 @@ const teamEntries = (works ?? []).flatMap((w) =>
               <div class="team-detail-section">
                 <h4>{lang === "es" ? "> STACK_COMPLETO" : "> FULL_STACK"}</h4>
                 <div class="stack-tags">
-                  {stack.map((s: string) => <Chip text={s} color="var(--cyan-accent)" />)}
+                  {stack.map((s: string) => <Chip text={s} />)}
                 </div>
               </div>
             )}
