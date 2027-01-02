@@ -186,6 +186,10 @@ const { lang, projects } = Astro.props;
     display: flex;
     gap: 1rem;
   }
+  /* El 30 % no alcanza en tablet: el botón crece con su texto en vez de partirlo */
+  .links-section :global(.glitch-btn) {
+    min-width: max-content;
+  }
   .close-short {
     display: none;
   }

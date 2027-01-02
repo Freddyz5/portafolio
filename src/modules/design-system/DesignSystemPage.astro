@@ -27,11 +27,11 @@ interface Props {
 const { lang } = Astro.props;
 const es = lang === 'es';
 
-// ---- Diccionario i18n (es/en) siguiendo el patrón bilingüe del repo --------
 // Ejes de ButtonGlitch que recorre la muestra de Componentes.
 const BUTTON_VARIANTS = ['glitch', 'quiet'] as const;
 const BUTTON_TONES = ['red', 'muted-red', 'cyan', 'muted-cyan'] as const;
 
+// ---- Diccionario i18n (es/en) siguiendo el patrón bilingüe del repo --------
 const t = {
   meta: {
     kicker: es ? 'Sistema de diseño' : 'Design system',
