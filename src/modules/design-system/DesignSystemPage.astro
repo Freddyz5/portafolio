@@ -28,6 +28,10 @@ const { lang } = Astro.props;
 const es = lang === 'es';
 
 // ---- Diccionario i18n (es/en) siguiendo el patrón bilingüe del repo --------
+// Ejes de ButtonGlitch que recorre la muestra de Componentes.
+const BUTTON_VARIANTS = ['glitch', 'quiet'] as const;
+const BUTTON_TONES = ['red', 'muted-red', 'cyan', 'muted-cyan'] as const;
+
 const t = {
   meta: {
     kicker: es ? 'Sistema de diseño' : 'Design system',
@@ -170,8 +174,12 @@ const t = {
     lead: es
       ? 'El ButtonGlitch real, renderizado aquí con el mismo comportamiento del sitio.'
       : 'The real ButtonGlitch, rendered here with the same behavior as the site.',
-    primary: es ? 'Acción primaria' : 'Primary action',
-    secondary: es ? 'Acción secundaria' : 'Secondary action',
+    glitch: es
+      ? 'Acción decisiva, una por vista. Glitch al pasar el ratón; con invert salta al otro color, sin él se queda en el suyo.'
+      : 'Decisive action, one per view. Glitches on hover; with invert it jumps to the other color, without it stays in its own.',
+    quiet: es
+      ? 'El resto de acciones, sin glitch. Con invert el botón va relleno.'
+      : 'Every other action, no glitch. With invert the button is filled.',
     disabled: es ? 'Deshabilitado' : 'Disabled',
     promptHeading: es ? 'Convención de prompt' : 'Prompt convention',
     promptBody: es
@@ -436,20 +444,26 @@ const t = {
     <h2 id="ds-components" class="ds-h2">{t.components.heading}</h2>
     <p class="ds-lead">{t.components.lead}</p>
 
-    <div class="ds-buttons">
-      <div class="ds-button-cell">
-        <ButtonGlitch text="INICIAR" variant="glitch" tone="red" width="auto" />
-        <span class="ds-meta">{t.components.primary}</span>
+    {BUTTON_VARIANTS.map((variant) => (
+      <div class="ds-button-group">
+        <h3 class="ds-h3">{variant}</h3>
+        <p class="ds-meta">{t.components[variant]}</p>
+        <div class="ds-buttons">
+          {[false, true].map((invert) =>
+            BUTTON_TONES.map((tone) => (
+              <div class="ds-button-cell">
+                <ButtonGlitch text={tone} variant={variant} tone={tone} invert={invert} width="100%" />
+                <span class="ds-meta">{`invert={${invert}}`}</span>
+              </div>
+            ))
+          )}
+          <div class="ds-button-cell">
+            <ButtonGlitch text="red" variant={variant} tone="red" width="100%" disabled={true} />
+            <span class="ds-meta">{t.components.disabled}</span>
+          </div>
+        </div>
       </div>
-      <div class="ds-button-cell">
-        <ButtonGlitch text="CONSULTAR" variant="glitch" tone="cyan" width="auto" />
-        <span class="ds-meta">{t.components.secondary}</span>
-      </div>
-      <div class="ds-button-cell">
-        <ButtonGlitch text="BLOQUEADO" variant="glitch" tone="red" width="auto" disabled={true} />
-        <span class="ds-meta">{t.components.disabled}</span>
-      </div>
-    </div>
+    ))}
 
     <div class="ds-prompt">
       <h3 class="ds-h3">{t.components.promptHeading}</h3>
@@ -950,11 +964,10 @@ const t = {
 
   /* ---- Componentes ---- */
   .ds-buttons {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem;
-    align-items: flex-start;
-    margin-bottom: 2rem;
+    margin: 1rem 0 2rem;
   }
   .ds-button-cell {
     display: flex;
@@ -986,6 +999,9 @@ const t = {
     letter-spacing: 0.05em;
   }
 
+  @media (max-width: 900px) {
+    .ds-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  }
   @media (max-width: 600px) {
     .ds-voice { gap: 0.85rem; }
     .ds-ramp-step { grid-template-columns: 48px 1fr; }

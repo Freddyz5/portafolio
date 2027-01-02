@@ -145,7 +145,25 @@ Sigue en orden y la jerarquía sale sola:
 ## 07 · Componentes con carácter
 
 ### ButtonGlitch
-Botón que "glitchea" al hover/focus (error a propósito, desdoble rojo↔cian, intensidad marcada: ±5px, 0.5s).
+Botón único del sitio. Tres props independientes; la forma es siempre la misma.
+
+| Prop | Valores | Qué decide |
+|---|---|---|
+| `variant` | `glitch` (por defecto), `quiet` | Si glitchea al hover o solo se ilumina. |
+| `tone` | `red`, `cyan`, `muted-red`, `muted-cyan` | El color de partida. Por defecto `red` en glitch y `cyan` en quiet. |
+| `invert` | `true`, `false` | En glitch (por defecto `true`), salta al otro color. En quiet (por defecto `false`), va relleno. |
+
+En reposo, `glitch` va en contorno con los rojos y relleno con los cianes.
+
+**Qué tono usar:** `red` para la acción más importante; `cyan` para acciones normales de interfaz; `muted-red` y `muted-cyan` para las de menor peso, sobre todo junto a otra más importante.
+
+```astro
+<ButtonGlitch variant="glitch" tone="red" text="Enviar" />
+<ButtonGlitch variant="quiet" tone="cyan" invert text="Ver proyectos" />
+<ButtonGlitch variant="quiet" tone="muted-red" text="Ver Código" />
+```
+
+El glitch es un error a propósito: desdoble rojo↔cian, intensidad marcada (±5px, 0.5s), solo al pasar el ratón. Con teclado, el foco se indica con color y anillo.
 - **Solo en acciones decisivas** (CTA principal, submit, descarga de CV).
 - **Máximo uno glitcheando por vista.**
 - Siempre por interacción, nunca en loop.
