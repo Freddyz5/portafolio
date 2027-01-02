@@ -28,12 +28,16 @@ const { lang, name, label } = Astro.props;
 				id="projects-button"
 				text={lang === "es" ? "Ver proyectos >" : "View projects >"}
 				width="90%"
-				variant="secondary"
+				variant="quiet"
+				tone="cyan"
+				invert={true}
 			/>
 			<ButtonGlitch
 				id="contact-button"
 				text={lang === "es" ? "Iniciar el contacto" : "Start contact"}
 				width="90%"
+				variant="glitch"
+				tone="red"
 			/>
 		</div>
 	</article>
